@@ -553,3 +553,47 @@ def test_r004_through_the_cli_reads_the_index_and_stages_the_rename(
     report = next((populated_root / "reports" / "repairs").glob("apply-R004-*.csv")).read_text(encoding="utf-8-sig")
     assert ",renamed," in report and "resources/images/a.png" in report
     assert "No version needs R004" in invoke("repair", "apply", "R004", "--target-dir", str(old_case)).output
+
+
+# -- R005: <madcap:…> tags make AEM serve the page empty (Phase 90) ------------------
+
+R005 = repairs.get("R005")
+
+
+def test_r005_is_registered_with_its_ticket() -> None:
+    assert R005 is not None and R005.ticket == "DOCOPS-344" and not R005.optional
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        # iProcess Engine 11.10.0 "Lists", in a raw table.
+        ("<p>Version (for example, i10.0-<madcap:conditionaltext>u</madcap:conditionaltext>"
+         "(<madcap:conditionaltext>4</madcap:conditionaltext>)).</p>",
+         "<p>Version (for example, i10.0-u(4)).</p>"),
+        # Reward 22.3.0 Analytics User Guide: the tag wraps another element.
+        ("<td> In <madcap:conditionaltext><span>TIBCO Reward</span></madcap:conditionaltext> analytics</td>",
+         "<td> In <span>TIBCO Reward</span> analytics</td>"),
+        # EMS 10.5.1: a cross-reference keeps its text; its .htm target does not exist on AEM.
+        ('<td>See <madcap:xref href="FTL_Server_Cluster_Security.htm">FTL Server Cluster Security</madcap:xref>.</td>',
+         "<td>See FTL Server Cluster Security.</td>"),
+        # Attributes, upper case and a line break inside the start tag.
+        ('<td><MadCap:conditionalText\n data-mc-conditions="x">A</MadCap:conditionalText></td>',
+         "<td>A</td>"),
+        # In prose too, but never inside a code span.
+        ("Use <madcap:conditionaltext>this</madcap:conditionaltext> and `<madcap:xref>` as typed.",
+         "Use this and `<madcap:xref>` as typed."),
+    ],
+)
+def test_r005_removes_madcap_tags_keeping_their_words(before: str, after: str) -> None:
+    fixed, count = R005.fix(_lines(before))
+
+    assert fixed == _lines(after)
+    assert count == R005.detect(_lines(before)) > 0
+    assert R005.fix(fixed) == (fixed, 0)
+
+
+def test_r005_leaves_fenced_code_alone() -> None:
+    text = _lines("```", "<madcap:conditionaltext>kept</madcap:conditionaltext>", "```")
+
+    assert R005.fix(text) == (text, 0)

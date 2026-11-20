@@ -64,7 +64,7 @@ from docushift.reporting.findings import FindingsRun
 # function, and two copies of the naming rule is exactly the failure it forbids.
 from docushift.sync import apirefs
 from docushift.transforms import csh as csh_transform
-from docushift.transforms import escapes, fragments, inline_tags, links
+from docushift.transforms import escapes, fragments, inline_tags, links, madcap_tags
 from docushift.transforms.assets import AssetCopier, Counts
 from docushift.utils import textfile
 from docushift.utils.csvio import release_year
@@ -1370,6 +1370,7 @@ def _render(document: Document, inline_tags_rewrite: bool = False) -> str:
     `inline_tags_rewrite` (`config/converter.yaml`, off by default) first writes
     `<samp>` and `<var>` as code and emphasis, R003's rule (DOCOPS-371): AEM drops
     them with their text. The walk already does so in Markdown; this reaches raw HTML.
+    Any `<madcap:…>` tag left in the body is removed, its words kept (Phase 90).
     """
     lines: list[str] = []
     if document.title:
@@ -1378,7 +1379,8 @@ def _render(document: Document, inline_tags_rewrite: bool = False) -> str:
         lines.append(f"{key}: {_scalar(document.frontmatter[key])}")
     if document.csh:
         lines.append(f"csh: {csh_transform.frontmatter_value(document.csh)}")
-    body = document.body
+    # Flare's own tags make AEM serve the page empty (Phase 90, R005's rule).
+    body = madcap_tags.fix_markdown(document.body, frontmatter=False).text
     if inline_tags_rewrite:
         body = inline_tags.fix_markdown(body, frontmatter=False).text
     body = escapes.fix_markdown(body, frontmatter=False).text.rstrip("\n")
