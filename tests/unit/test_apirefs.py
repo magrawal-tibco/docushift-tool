@@ -194,22 +194,19 @@ def test_a_placed_tree_is_not_current_when_a_root_was_added_or_removed(tmp_path:
 # -- the published address, shared by the copy and the rewrite ------------------
 
 
-def test_the_url_is_the_placement_path_with_the_host_in_front() -> None:
-    """One function for both, so a link cannot point at a folder that was not made."""
+def test_the_url_is_the_served_path_with_the_host_in_front() -> None:
+    """Phase 93: the site serves a resources tree at /us/en/<product>/resources/."""
     assert apirefs.published_url(
         "https://docs.example.com/", "en-us-tib-messaging-userdocs-resources",
         "en-us", "tibco-ems", "10-4-0", "java",
-    ) == (
-        "https://docs.example.com/en-us-tib-messaging-userdocs-resources"
-        "/en-us/tibco-ems/api-references/10-4-0/java"
-    )
+    ) == "https://docs.example.com/us/en/tibco-ems/resources/api-references/10-4-0/java"
 
 
-def test_an_unset_host_leaves_the_path_alone_rather_than_inventing_one() -> None:
-    """Empty is the shipped state; a leading slash would be a guess about the root."""
+def test_an_unset_host_gives_the_site_rooted_path() -> None:
+    """Phase 93 (DOCOPS-388): the repository path was a broken relative link on the site."""
     assert apirefs.published_url(
         "", "en-us-tib-messaging-userdocs-resources", "en-us", "tibco-ems", "10-4-0", "java",
-    ) == "en-us-tib-messaging-userdocs-resources/en-us/tibco-ems/api-references/10-4-0/java"
+    ) == "/us/en/tibco-ems/resources/api-references/10-4-0/java"
 
 
 
@@ -258,16 +255,14 @@ def test_the_url_uses_the_name_the_whole_version_fell_back_to(tmp_path: Path) ->
     ]
 
 
-def test_an_unset_host_maps_to_a_tree_rooted_path(tmp_path: Path) -> None:
-    """The shipped state: the path is derivable and a missing prefix is fixable."""
+def test_an_unset_host_maps_to_a_site_rooted_path(tmp_path: Path) -> None:
+    """The shipped state: the path the site serves the tree at (Phase 93)."""
     tree = tmp_path / "10.4.0"
     root = javadoc(tree / "html" / "api-docs" / "java")
 
     urls = apirefs.url_map(tree, [root], "", *PUBLISH[1:])
 
-    assert urls[root] == (
-        "en-us-tib-messaging-userdocs-resources/en-us/tibco-ems/api-references/10-4-0/java"
-    )
+    assert urls[root] == "/us/en/tibco-ems/resources/api-references/10-4-0/java"
 
 
 def test_a_recorded_root_that_is_gone_is_not_a_key(tmp_path: Path) -> None:

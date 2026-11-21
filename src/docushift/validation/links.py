@@ -55,6 +55,7 @@ import posixpath
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from dataclasses import replace as dataclass_replace
 from pathlib import Path, PurePosixPath
 
 from docushift.reporting.findings import Finding
@@ -332,6 +333,11 @@ def _check_file(
             context.external.add(reference.raw.strip())
             continue
         if classified.kind is refs.ReferenceKind.ROOTED:
+            served = _served_resources(context, reference.raw.strip())
+            if served is not None:
+                report.tree_rooted += 1
+                _check_tree_rooted(context, served, reference.line, report, issue)
+                continue
             # `/foo/bar` cannot be resolved inside an output root and
             # `transforms/links.py` already treats it as external. Counted with
             # the absolute ones so the report's arithmetic closes.
@@ -433,6 +439,32 @@ def _nearer_twin(
     twin_line, anchor = twins[-1]
     return (f"#{fragment} lands on the heading at line {target_line}, an earlier topic's; "
             f"the same heading nearer this link is #{anchor} (line {twin_line})")
+
+
+_SERVED = re.compile(r"/(?P<country>[a-z]{2})/(?P<language>[a-z]{2})/(?P<slug>[^/?#]+)/resources/(?P<rest>.*)")
+
+
+def _served_resources(context: LinkContext, raw: str) -> "refs.Reference | None":
+    """A site-rooted link into a `-resources` tree, as that tree's path (Phase 93).
+
+    `/us/en/<product>/resources/<rest>` is served from `<x>-resources/en-us/<product>/<rest>`
+    (`apirefs.published_url`). The tree is the `-resources` tree in this target that
+    holds `en-us/<product>`; with none, the first one is named, so the link is reported
+    as broken rather than skipped. `None` for any other rooted link (counted as before).
+    """
+    match = _SERVED.match(raw)
+    if match is None:
+        return None
+    relative = refs.classify(raw[1:])
+    if relative.kind is not refs.ReferenceKind.RELATIVE:
+        return None
+    rest = relative.path.split("/", 4)[4] if relative.path.count("/") >= 4 else ""
+    inner = f"{match['language']}-{match['country']}/{match['slug']}"
+    trees = sorted(tree for tree in context.trees if tree.endswith("-resources"))
+    assert context.paths is not None
+    tree = next((t for t in trees if context.paths.actual(f"{t}/{inner}") is not None),
+                trees[0] if trees else "-resources")
+    return dataclass_replace(relative, path=f"{tree}/{inner}/{rest}")
 
 
 def _check_tree_rooted(

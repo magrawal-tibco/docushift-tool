@@ -338,6 +338,32 @@ def test_the_same_link_is_broken_once_the_api_tree_is_moved_aside(tmp_path: Path
     assert report.tree_rooted == 1
 
 
+def test_a_served_resources_link_resolves_to_the_resources_tree(tmp_path: Path) -> None:
+    """Phase 93: /us/en/<product>/resources/... is the resources tree's en-us/<product>/..."""
+    target = tmp_path / "target"
+    api = publish(target, tree=RESOURCES, doc_class="api-references", segment="1-0-0")
+    (api / "index.html").write_text("<html></html>", encoding="utf-8")
+    publish(target, {"html/guide.md":
+                     f"[api](/us/en/{SLUG}/resources/api-references/1-0-0/index.html)\n"})
+
+    report, _ = links_of(target, only_docs(target))
+
+    assert report.findings == []
+    assert report.tree_rooted == 1
+
+
+def test_a_served_resources_link_to_a_missing_page_is_broken(tmp_path: Path) -> None:
+    target = tmp_path / "target"
+    api = publish(target, tree=RESOURCES, doc_class="api-references", segment="1-0-0")
+    (api / "index.html").write_text("<html></html>", encoding="utf-8")
+    publish(target, {"html/guide.md":
+                     f"[api](/us/en/{SLUG}/resources/api-references/1-0-0/gone.html)\n"})
+
+    report, _ = links_of(target, only_docs(target))
+
+    assert codes(report.findings) == ["LINK_BROKEN"]
+
+
 def only_docs(target: Path) -> VersionFolder:
     """The `online-help` folder of a fixture that also publishes an API tree."""
     found = [

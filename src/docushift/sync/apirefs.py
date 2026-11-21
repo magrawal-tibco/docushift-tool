@@ -41,6 +41,9 @@ _DROPPED_SEGMENTS = CONTAINER_SEGMENTS | {"bpmhelp"}
 # the docs tree's, and this one is the reason the second tree exists.
 API_REFERENCES = "api-references"
 
+# The site serves a `-resources` tree's product folder under `/<locale>/<product>/resources/`.
+SERVED_RESOURCES = "resources"
+
 
 @dataclass(frozen=True)
 class ApiRoot:
@@ -178,25 +181,31 @@ def select(tree: Path, roots: Iterable[Path]) -> list[ApiRoot]:
     return _named(kept)
 
 
+def served_locale(locale: str) -> str:
+    """The site's locale segment: `en-us` -> `us/en` (Phase 93)."""
+    language, _, country = locale.partition("-")
+    return f"{country}/{language}" if country else language
+
+
 def published_url(base: str, tree_name: str, locale: str, slug: str,
                   segment: str, name: str) -> str:
-    """Where a placed API tree lives once it is published.
+    """Where a placed API tree is served once it is published.
 
-    One function for the copy's destination and the rewrite's target, so the two
-    cannot disagree -- and it composes the tree name from the caller's
-    `resources_tree_name()`, so a link cannot point at a repository that was never
-    created.
+    One function for the rewrite's target and the converter's currency key, so the
+    two cannot disagree.
 
-    An empty `base` yields the tree-rooted path with no scheme and no host. That is
-    the shipped state and a deliberate choice (6e): the path is the part this tool
-    can derive, a link missing only its prefix is fixable by search-and-replace when
-    the AEM host is known, and a link that was never emitted is not recoverable at
-    all. The path is percent-encoded here and the base is not -- the base is a URL
-    the config validated, and the path is folder names this tool invented.
+    **The served form, not the repository path (Phase 93, DOCOPS-388).** The tree
+    is committed at `<tree_name>/<locale>/<slug>/api-references/...` but served at
+    `/us/en/<slug>/resources/api-references/...` (Digital Platform, 21 Nov 2026).
+    The repository path, written until then because the site's form was not known
+    (6e), is a broken relative link on the site. `tree_name` is kept in the
+    signature: the caller's `resources_tree_name()` still decides whether there is
+    a resources tree at all. An empty `base` yields the site-rooted path; the path
+    is percent-encoded here and the base is not.
     """
-    path = f"{tree_name}/{locale}/{slug}/{API_REFERENCES}/{segment}/{name}"
+    path = f"{served_locale(locale)}/{slug}/{SERVED_RESOURCES}/{API_REFERENCES}/{segment}/{name}"
     encoded = links.encode(path)
-    return f"{base.rstrip('/')}/{encoded}" if base else encoded
+    return f"{base.rstrip('/')}/{encoded}" if base else f"/{encoded}"
 
 
 def url_map(tree: Path, roots: Iterable[Path], base: str, tree_name: str,

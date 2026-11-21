@@ -921,7 +921,7 @@ def test_a_link_into_an_api_tree_becomes_its_published_url(tmp_path: Path) -> No
     }, api_roots=("doc/javadoc",), publish=True)
 
     assert (
-        "[the API](https://docs.example.com/en-us-tib-x-userdocs-resources"
-        "/en-us/prod/api-references/1-0-0/javadoc/index.html#field-detail)"
+        "[the API](https://docs.example.com/us/en/prod/resources"
+        "/api-references/1-0-0/javadoc/index.html#field-detail)"
     ) in result.body("getting-started.md")
     assert "TOPIC_LINK_DANGLING" not in result.codes()

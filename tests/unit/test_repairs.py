@@ -597,3 +597,40 @@ def test_r005_leaves_fenced_code_alone() -> None:
     text = _lines("```", "<madcap:conditionaltext>kept</madcap:conditionaltext>", "```")
 
     assert R005.fix(text) == (text, 0)
+
+
+# -- R007: API reference links written as the resources repo's path (Phase 93) ---------
+
+R007 = repairs.get("R007")
+_REPO = "en-us-tib-streaming-userdocs-resources/en-us/tibco-streaming/api-references/11-1-4"
+_SITE = "/us/en/tibco-streaming/resources/api-references/11-1-4"
+
+
+def test_r007_is_registered_with_its_ticket() -> None:
+    assert R007.ticket == "DOCOPS-388" and R007.phase == "93"
+
+
+def test_r007_rewrites_markdown_and_html_links() -> None:
+    page = (f"See [Java]({_REPO}/java/index.html) and [`Foo`]({_REPO}/java/a/Foo.html#m).\n"
+            f'<td><a href="{_REPO}/cpp/index.html">C++</a></td>\n')
+    fixed, count = R007.fix(page)
+    assert count == 3 and R007.detect(page) == 3
+    assert f"]({_SITE}/java/index.html)" in fixed
+    assert f"]({_SITE}/java/a/Foo.html#m)" in fixed
+    assert f'href="{_SITE}/cpp/index.html"' in fixed
+    assert R007.fix(fixed) == (fixed, 0)
+
+
+def test_r007_leaves_code_and_non_api_paths_alone() -> None:
+    page = (f"Type `{_REPO}/java/index.html` here.\n\n```\n[a]({_REPO}/java/index.html)\n```\n"
+            "[zip](en-us-tib-streaming-userdocs-resources/en-us/tibco-streaming/archives/x.zip)\n")
+    assert R007.fix(page) == (page, 0)
+
+
+def test_r007_uses_the_shortened_product_folder() -> None:
+    """Phase 80 shortened some folders; a link written before that lands on the folder that exists."""
+    long = "tibco-messaging-schema-repository-for-apache-kafka-enterprise-edition"
+    page = f"[J](en-us-tib-messaging-userdocs-resources/en-us/{long}/api-references/2-0-0/java/index.html)\n"
+    fixed, count = R007.fix(page)
+    assert count == 1
+    assert "](/us/en/tibco-messaging-schema-repository-kafka-ee/resources/api-references/2-0-0/" in fixed
