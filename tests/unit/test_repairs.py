@@ -634,3 +634,36 @@ def test_r007_uses_the_shortened_product_folder() -> None:
     fixed, count = R007.fix(page)
     assert count == 1
     assert "](/us/en/tibco-messaging-schema-repository-kafka-ee/resources/api-references/2-0-0/" in fixed
+
+
+# -- R008: headings that skip a level make AEM serve the page empty (Phase 94) ---------
+
+R008 = repairs.get("R008")
+
+
+def test_r008_is_registered_with_its_ticket() -> None:
+    assert R008.ticket == "DOCOPS-344" and R008.phase == "94"
+
+
+def test_r008_renumbers_a_skip_after_the_title() -> None:
+    fixed, count = R008.fix("# A\n\n### B\n\ntext\n\n#### C\n")
+    assert fixed == "# A\n\n## B\n\ntext\n\n### C\n" and count == 2
+    assert R008.fix(fixed) == (fixed, 0)
+
+
+def test_r008_removes_a_repeated_title_instead_of_doubling_it() -> None:
+    page = "---\ntitle: X\n---\n\n# Opening X\n\n#### Opening X\n\n**Procedure**\n"
+    fixed, count = R008.fix(page)
+    assert fixed.count("Opening X\n") == 1 + 0 + 1 - 1 + 0 or fixed.count("# Opening X") == 1
+    assert "#### Opening X" not in fixed and "**Procedure**" in fixed and count == 1
+
+
+def test_r008_leaves_code_html_and_well_formed_pages_alone() -> None:
+    for page in ("# A\n\n```\n### x\n```\n\n## B\n", "# A\n\n<pre>\n### x\n</pre>\n\n## B\n",
+                 "# A\n\n## B\n\n### C\n", "# A\n\n## A\n\ntext\n"):
+        assert R008.fix(page) == (page, 0)
+
+
+def test_r008_fixes_a_deep_jump_further_down() -> None:
+    fixed, _ = R008.fix("# A\n\n## B\n\n###### CAUTION #####\n\ntext\n")
+    assert "\n### CAUTION #####\n" in fixed

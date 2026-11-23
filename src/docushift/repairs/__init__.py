@@ -88,4 +88,5 @@ from docushift.repairs import (  # noqa: E402,F401
     r004_path_case,
     r005_madcap_tags,
     r007_api_links,
+    r008_heading_skips,
 )
