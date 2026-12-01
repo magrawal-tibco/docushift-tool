@@ -25,8 +25,8 @@
 #
 # Format: a small subset of YAML (one-line values; quote a value holding ": " or "#").
 
-go_live: 2026-11-30
-old_site_off: 2026-11-30
+go_live: 2026-12-14
+old_site_off: 2026-12-31
 
 # Who owns a Jira issue when it is not the area's own team. A logged problem kind
 # follows its issue's owner here (closeout plan §4: AEM-side items).
@@ -51,7 +51,7 @@ jira_owner:
 bu_health:
   IBI:
     status: at risk
-    reason: "42% checked on staging, waiting for Digital Platform to put 10 products on staging; 1 Critical and 5 High UAT rows open"
+    reason: "All 202 versions checked in English, every finding understood (WebFOCUS finished 27 Nov); all 7 ibi guide repos on the production list. Open with Digital Platform: some pictures not in the picture library (WebFOCUS, UAT row 22). Translated help (27 versions): brought up to date 27 Nov, checks paused 30 Nov."
 
 areas:
   - id: migration
@@ -69,10 +69,10 @@ areas:
     name: Publishing to the new site
     team: TechDocs
     status: on track
-    note: Release 2 went out overnight Wed 18 in 7 waves to 21 TIBCO repos with no errors; the 4 largest (BusinessConnect, BusinessWorks, Streaming, Platform) and the BW plug-ins follow in smaller pieces; first ibi update since the freeze went out Fri 20 (Data Intelligence and iWay Service Manager, 11 versions) and showed on staging within the hour.
+    note: "Every pending fix is on wip. 26 Nov: text and pictures the converter dropped put back on 28 pages in 8 repos (21 versions), all built and re-checked by 27 Nov morning. Production list v3 drafted per Digital Platform's rule (a repo is ready unless a content problem is open); after the re-checks BPM, BusinessWorks, BW plug-ins and Platform moved to ready (27 Nov); Flogo, Foresight, Fulfillment and General still have a content finding open; 3 repos wait on a decision about empty pages."
     plan: "§3, §2"
-    next: 2026-11-23
-    next_step: Send the other ibi fixes to staging one repository at a time
+    next: 2026-11-27
+    next_step: Fix the 29 pages where a heading inside a list empties the rest of the page; then send production list v3
     jira: [DOCOPS-313]
     measure: publishing
 
@@ -80,10 +80,10 @@ areas:
     name: Checking the new site (staging)
     team: TechDocs
     status: on track
-    note: Newest TIBCO versions are checked page by page on staging; ibi checks resumed Fri 20; the 10 versions refused earlier are re-checked, and the last 22 WebFOCUS versions are running; older versions follow after go-live.
+    note: "Checks now run in English only and re-read only pages rebuilt since the last check (WebFOCUS Client: 3 h instead of 6). TIBCO: every version with online help checked, every finding understood (27 Nov 06:38); the 94 left have only PDFs. ibi: all 202 checked (WebFOCUS finished 27 Nov 16:12), every WebFOCUS finding understood; Reporting Server 9.3.3 has 1 page to look at."
     plan: "§3, §4"
-    next: 2026-11-20
-    next_step: Sort the WebFOCUS check results
+    next: 2026-11-30
+    next_step: Re-check DI/ISM and Reporting Server for production; look at the Reporting Server 9.3.3 page
     jira: [DOCOPS-338, DOCOPS-257, DOCOPS-10, DOCOPS-149]
     measure: staging_checks
 
@@ -91,10 +91,10 @@ areas:
     name: Problems found by the checks
     team: TechDocs
     status: on track
-    note: Each kind of problem gets one Jira issue; the backslash repair (confirmed on staging Mon), the list fix and the picture-link letter-case fix (about 21,000 links) went out with release 2; AEM-side problems are in the UAT sheet.
+    note: "Found on staging 26 Nov: a heading split over two lines in a table empties the page (EDISIM, fixed and live); a heading inside a list item drops the rest of the page (test on Activation Service confirmed 27 Nov; 29 more pages in 8 repos); pictures answer 404 in the picture library on 10 TIBCO repos, FOCUS and WebFOCUS (UAT rows); the converter dropped text on 28 pages (put back). Empty pages logged per repo in the UAT sheet."
     plan: "§7a, §8"
-    next: 2026-11-20
-    next_step: Read the re-check of what release 2 changed
+    next: 2026-11-27
+    next_step: Heading-in-list fix on the 29 pages; then the converter fixes for the dropped-text shapes
     jira_labels: [verify-issue]
     measure: problems
     waiting_on:
@@ -105,19 +105,19 @@ areas:
   - id: go-live-blockers
     name: Go-live blockers on the new site
     team: Digital Platform
-    status: blocked
-    note: AEM cuts product folder names after 50 characters, so we are renaming 116 product folders (Phase 80); every family but the BW plug-ins is renamed, and the BW plug-in renames (approved Mon) go out after release 2's main waves; 9 versions are still not served at all; pages under a heading row are hidden from the menu.
+    status: at risk
+    note: "Product folder names cut at 50 characters: 114 of 116 renamed and served (BW plug-ins and Product and Service Catalog EBX 1.0.0 included). Versions not served on staging: 2, down from 61 (MCP Client 5.0.0 and Product and Service Catalog EBX 1.1.0, whose landing page shows but none of its pages; both reported to Digital Platform 27 Nov). Still open with Digital Platform: pages under a heading row are left out of the staging menu (seen in about 115 versions); the pages are served, readers cannot reach them from the menu. Per Digital Platform's rule these AEM-side issues do not hold repos back from production."
     plan: "§4"
-    next: 2026-11-20
-    next_step: "Go / no-go: served, or a date from Digital Platform"
+    next: 2026-11-30
+    next_step: "Digital Platform: serve the last 4 versions and answer the heading-row menu question, or we lift those pages one level in our menus"
     jira: [DOCOPS-346, DOCOPS-351]
     waiting_on:
       - team: Digital Platform
-        what: Keep full product folder names in the address (50-character limit), and serve the 9 missing versions
-        due: 2026-11-20
+        what: Serve the 4 versions still missing on staging
+        due: to confirm
       - team: Digital Platform
         what: Show pages under heading rows in the staging menu, or agree that we restructure our menus
-        due: 2026-11-20
+        due: to confirm
 
   - id: karan
     name: Which Integration versions to publish (Karan's list)
@@ -155,15 +155,15 @@ areas:
     name: Old links keep working (redirects)
     team: Digital Platform
     status: at risk
-    note: Go-live needs the new site to load our redirect maps, or a date for it; no date is recorded yet (to confirm). Old addresses for help with no map are collected while the old site is up.
+    note: "310 old addresses and help buttons tried on staging (Fri 20): 86 open the right page and every bad address is handled safely; about a quarter of the misses wait on our release 2 merge, the rest (old product pages, Go links, /emp/ addresses, translated ibi help, some help buttons) are with Digital Platform."
     plan: "§4, §3"
-    next: 2026-11-20
-    next_step: "Go / no-go: redirect maps loaded, or a date"
+    next: 2026-11-24
+    next_step: Digital Platform answers the redirect findings; we retest after the release 2 merge
     jira: [DOCOPS-271, DOCOPS-322, DOCOPS-354, DOCOPS-279]
     waiting_on:
       - team: Digital Platform
-        what: Load the redirect maps on the new site, or give a date
-        due: 2026-11-20
+        what: "Redirect rules for old product pages, Go links, versions not migrated, /emp/ and letter-case addresses; fix the help-button misses (reports/redirects/findings-2026-11-21.md)"
+        due: 2026-11-24
       - team: TechDocs
         what: Collect old addresses for help with no redirect map
         due: 2026-11-27
@@ -182,7 +182,7 @@ areas:
     name: Product teams' own requirements
     team: Engineering
     status: on track
-    note: Messaging, iProcess, Scribe and Streaming need more than conversion, and the publishing pipeline is being joined to PRISM and the product builds; most finish after 30 Nov.
+    note: Messaging, iProcess, Scribe and Streaming need more than conversion, and the publishing pipeline is being joined to PRISM and the product builds; most finish after go-live (14 Dec).
     plan: "§5"
     next: to confirm
     next_step: Each team's next step, noted as it moves
@@ -193,9 +193,9 @@ areas:
     name: Translated help
     team: TechDocs
     status: on track
-    note: Checks of the translated help are planned after 30 Nov.
+    note: Checks of the translated help are planned after go-live (14 Dec).
     plan: "§5"
-    next: after 30 Nov
+    next: after 14 Dec
     next_step: Check the translated help on the new site
     jira: [DOCOPS-148, DOCOPS-253]
 
@@ -203,9 +203,9 @@ areas:
     name: Writers' spot-checks
     team: TechDocs
     status: on track
-    note: Writers spot-check the migrated help after 30 Nov.
+    note: Writers spot-check the migrated help after go-live (14 Dec).
     plan: "§3"
-    next: after 30 Nov
+    next: after 14 Dec
     next_step: Writers spot-check each family
     jira: [DOCOPS-137, DOCOPS-151]
 

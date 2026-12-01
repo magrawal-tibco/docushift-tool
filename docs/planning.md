@@ -3018,6 +3018,377 @@ name.
 
 ---
 
+### Phase 97: Translated ibi Help in the English Layout, Version by Version — **Approved 2026-12-01 (user: "fix the translated guide converter problems"; "the translated structure matches the English version … one version at a time, starting with the latest"); DOCOPS-414 (249, 370)**
+
+**Why.** Two things, done in one rebuild so no page is touched twice:
+
+- **Layout.** English ibi help was given TOC-shaped folders and title-named pages in Phase 63; the
+  translated help (`loc-ibi-webfocus-userdocs`, `loc-ibi-wf-reporting-server-userdocs`) was left in
+  the Flare layout ("until `reframe` gains `--locale`"). A French page and its English page have
+  unrelated addresses, the menus differ, and English triage does not carry over.
+- **Converter problems found by the 28–30 Nov checks:**
+  1. *Note text lost.* The translation tool writes note text, or words of it, inside the note-label
+     span (`<span class="autonumber"><span class="noteHead">Remarquer: </span>TEXT</span>`,
+     `<span class="autonumber">minorGrid</span>`); `flare.py` `inline_override` drops every
+     `autonumber` span. 420 notes on 274 pages, 9.3.5–9.3.7 (`scratch/locale_note_label_text.py`).
+  2. *Accented and Japanese section links miss.* `anchors.py` `slugify_heading` folds NFKD and drops
+     the marks (`ストアードプロシージャー` → `ストアートフロシーシャー`, `Créer` → `creer`); staging keeps
+     them (served ids `…バーチャライゼーション`, `création-d'en-têtes…`).
+  3. *Topics converted before DOCOPS-349* (`4202b6d`, 12 Nov): the translations were converted
+     22 Oct, so `dev-reporting-apps/INDEX.htm` (SET INDEX) and its kind are missing. Current code keeps them.
+
+**Measured 1 Dec.** English's `reframed/…/rename-map.csv` maps each source page (`en-us/<flare path>.md`)
+to its English place. The translated pages carry the same Flare paths, so the English map places them:
+
+| WebFOCUS Client | translated pages | placed by the English map | not placed |
+|---|---|---|---|
+| 9.3.8 fr/de/es (ja) | 3,311 (3,420) | 2,809 | 502 (611): 252 (361) `unfiled/`, 231 `using-functions/`+`functions/` |
+| 9.3.7 | 2,743 (2,846) | 2,703 | 40 (143), nearly all `unfiled/` |
+| 9.3.5 | 2,801 (2,789) | 2,671 (2,669) | 130 (120), mostly `unfiled/` |
+
+**Plan.**
+1. **Converter fixes**, each with a unit test from a real source snippet: `inline_override` drops only
+   the label children (`noteHead*`, `sectionhead`) of an `autonumber` span and keeps the rest;
+   `slugify_heading` keeps diacritics and voicing marks (NFC, no ASCII fold). Measure first how many
+   English anchors would change in a future English conversion; English is not rebuilt here.
+2. **`reframe --locale`, layout borrowed from English.** For a translated version: convert the source
+   with the fixed converter, then place each page at its English `new_path` (same folders, same file
+   names, so the address differs from English only by language), build `toc.yml` from the English
+   menu with the translated page titles, rewrite links and pictures to the new paths, and write
+   `301.yml` (old-site URLs → new pages). Pages English does not have: kept under their nearest
+   placed parent from the translated menu; `unfiled/` stays unfiled, as in English.
+3. **Compare before publishing** (no sync over repo fixes): every page of the new tree against the repo
+   page it replaces (text, pictures, links). The fixes listed in the repo log (Phase 71 label, R002,
+   R005, menu title, 301 shape) must come out the same; any other difference is listed and decided
+   before the push. `docushift validate` clean. The conversion and reframe are workspace runs: given
+   to the user as `!` commands, checked read-only after.
+4. **One version at a time, newest first** (user, 1 Dec), to keep AEM's load low. Unit = one version
+   in one language; order: Client 9.3.8 fr (pilot), de, es, ja; Reporting Server 9.3.8 ja; App Studio
+   9.3.8 ja; then 9.3.7, 9.3.6, 9.3.5, 9.3.0. Per unit: commit on `content-fix` (new folders in, old
+   Flare folders out), PR to `wip` by standard merge (ibi: `GH_TOKEN` for Mayur-Agrawal_citrix);
+   the next unit opens only once staging shows the previous one. AEM does not unpublish deleted folders:
+   each PR's old folders go to Digital Platform as an unpublish list.
+5. **Check each unit on staging** (English-style batch line with `--locale`), triage, and delete the
+   translated triage entries of 30 Nov that no longer apply.
+
+**Effort.** Steps 1–3: two to three days (`reframe --locale` is new; the pilot proves it).
+Step 4: about 27 units (Client 9.3.0 ja, 9.3.5–9.3.8 × 4 languages; Reporting Server and App Studio
+ja); at one unit per staging rebuild, roughly one to two units a day, so the translated rollout runs
+past go-live on 14 Dec. Jira: one sub-task under DOCOPS-249 for the phase; dated notes per unit.
+
+**Decided (user, 1 Dec).** Approved. One rollout unit is one language of one version. The
+translated help goes live on 14 Dec **as it is** (option A, user, 1 Dec); each unit then switches to
+the English layout one by one, newest first.
+
+---
+
+### Phase 96: Dropped Text and Pictures in the Held Repos — Patch the Pages, Then the Converter — **Approved 2026-11-26 (user: patch pages, then converter); DOCOPS-370 (373, 336)**
+
+**Why.** Eight repos are held off the production list for text or pictures our converter dropped
+(user, 26 Nov: content gaps are major). Of the 77 findings triaged to DOCOPS-370/373/336, checked
+against `wip` on 26 Nov (`reports/dropped-text-findings-2026-11-26.csv`):
+
+- **28 pages in 8 repos still miss text or a picture in `wip`**: BusinessWorks 7, BPM 7, Flogo 5,
+  BW plug-ins 3, Platform 3, Fulfillment, General, Foresight 1 each.
+- 9 Foresight pictures are already fixed in `wip` (finding older than the fix).
+- 28 are staging or menu findings (General's doubled headings, Transaction Insight 5.5.0's sections
+  inside a step): staging check first; fix only what is still wrong.
+
+The shapes, from the triage reasons: a list, table, code block or procedure title placed directly
+inside a list, outside any item (BW installation requirements, Flogo Oracle SQL, Activation
+Service, Control Plane procedure titles, Offer and Price Engine docker); a picture in unusual
+inline markup (menu cascade icon, `<p>` inside `<ul>`, icon inside `<code>`); DITA table
+descriptions (BPM); and one link whose letter case differs from the file (EDISIM).
+
+**Plan.**
+1. **Patch the 28 pages on `content-fix`** (go-live first). For each page: take the missing text or
+   picture from the original package, put it back in the right place in the Markdown, and change
+   nothing else on the page (no rebuild or sync of the version). One commit per repo, listing the pages.
+   `docushift validate` clean before the commit.
+2. **Re-check the 28 pages** locally (the same sentence/picture test as above) and, after the PR to
+   `wip` (one per repo, standard merge) is built, on staging with the browser.
+3. **Staging-side findings** (General, Transaction Insight 5.5.0): open each page; fix on our side only
+   what is ours (as EDISIM), log the rest per repo in the UAT sheet.
+4. **Converter, after the patches**: one fix per shape above, each with a unit test from the real
+   source snippet, so new and delta conversions do not drop them again. Not re-run on published
+   versions (the patches cover them).
+5. Re-run `scratch/production_readiness.py`; repos with no content finding left move to the ready list.
+
+**Effort.** Steps 1–3: about a day (28 pages, 8 repos, 8 PRs, 8 version groups rebuilt). Step 4:
+1–2 days, after go-live if needed. Jira: dated notes on DOCOPS-370/373/336 per step.
+
+---
+
+### Phase 95: Faster Staging Checks — English First, Refetch Only What Changed — **Approved 2026-11-26 (user: "implement your suggested options"; English only for now, translations later); DOCOPS-249**
+
+**Why.** One WebFOCUS Client version took 6–12 h: with no `--locale` it is five checks (en-us and four
+translations, ~2,800 pages and ~5,000 pictures each), every page and picture fetched again
+(`--refresh`) at 1 request a second, then compared one page at a time.
+
+1. **English only for now.** The batch writers (`scratch/overnight_batch.py`, `scratch/weekend_batches.py`)
+   write `--locale en-us verify ...`; `--all-locales` writes the old line. The running ibi batch's
+   remaining lines get the same prefix. Translations are checked later.
+2. **`--refresh-rebuilt`.** Per version, the staging landing page is fetched fresh and its "Last
+   published" day read. Staging rebuilt it on or after the day our cache last fetched it: the
+   version is fetched again (as `--refresh`). Otherwise every page comes from `cache/verify/` with no
+   request. No date, or nothing cached: fetched again. "Last published" is per page, so a fix to one
+   page can leave the landing page's day alone: a commit to the version folder (checked-out branch or
+   `origin/wip`) since the cache, less 2 days for a slow staging build, also means fetch again.
+   Not covered: a Digital Platform fix that republishes pages other than the landing page with no
+   commit of ours; re-check those with `--refresh`. The batch writers use it instead of `--refresh`.
+3. **`--changed-only`** (with 2, for re-checks after our own merges): in a rebuilt version, only the pages
+   and pictures whose files changed in git since the version's last check (`verify_result.commit_id`)
+   are fetched again; the menu is always fetched. Not for a version Digital Platform rebuilt for a fix of
+   theirs: their change touches pages ours did not. Opt-in, never written by the batch writers.
+4. **Local comparison.** `text.present` built the whole page's text anew for every sentence; it is built
+   once per page now. More processes were left out: one run already holds 4–8 GB and memory is short
+   overnight.
+
+Tests: `tests/unit/test_verify_*` for the fetch decision, the changed-page set and `present`.
+
+---
+
+### Phase 91: `sync` Never Undoes a Fix Made in the Repo After the Workspace Was Built — **Planned 2026-11-21; awaiting approval; DOCOPS-96**
+
+**Problem (user, 20 Nov: "make sure any of the old planned fixes do not break any fixes done after those fixes were planned").** Since early November most fixes went straight into the published repos on `content-fix`: R001 note labels, R002 escapes, R004 and Phase 83 letter case, doubled headings by patch (Phase 76 step 6), menu titles (`docs_list_title`), Phase 80 folder renames, and Phase 89's 301 rows. `sync` copies the workspace tree over the version folder, so re-publishing any version whose repo was patched after its workspace tree was built silently reverts those patches. The rule so far is a habit ("never re-sync a published version to fix one thing"), not a check. On 21 Nov, 61 versions have a workspace tree newer than the repo, and several were patched in the repo after that tree was built:
+- WebFOCUS Client 9.3.0–9.3.8: tree 13 Nov; repo patched 17, 18 and 20 Nov.
+- FOCUS 9.3.x: tree 13 Nov; repo patched after.
+- Data Intelligence and iWay Service Manager: tree 19 Nov; repo patched and merged by PR #3 on 20 Nov.
+- 16 TIBCO versions: trees 15 Nov.
+
+A `sync` of any of them today would undo letter case, escapes, titles or headings.
+
+**Plan.**
+1. **Find the repo's later fixes, per version.** Before writing a version, `sync` asks git which commits touched that version folder after the workspace tree was built (`_built_at`). It is one `git log --since=<built> --name-only -- <folder>` per version, on the repo's current branch. Any file such a commit changed, and that the copy would change again, is a **repo fix**.
+2. **Refuse, by default.** A version with repo fixes is not written: outcome `REFUSED_REPO_FIXES`, finding `SYNC_WOULD_UNDO_REPO_FIX` (error). The finding names the commits (hash and subject) and how many files each would lose. Versions without repo fixes sync as today. `--dry-run` lists the same.
+3. **Override only with the evidence.** `--over-repo-fixes` writes anyway. It prints each overwritten commit's subject first and records the list in the run's findings, so a re-publish that undoes a fix is a decision someone saw.
+4. **Maps keep added rows.** `301.yml` and `csh.yml` are merged, not replaced. A repo row the workspace map lacks is kept and counted (`SYNC_MAP_ROW_KEPT`, note), and only rows for the same old URL take the workspace's target. This protects Phase 89's 460 rows, and any row added by hand.
+5. **Afterwards, prove nothing was undone.** `repair census` (R001, R002 exact, R004), `validate` and the 301 row counts are run on every version a sync touched. The R002 census gets an `--exact` switch, because without it every version never recorded as fixed reads `needed` from code-sample matches. That is how R002 showed 305 versions `needed` on 21 Nov.
+6. **Tests.**
+   - A repo commit after the build on a page: refused, finding names the commit.
+   - The same with `--over-repo-fixes`: written, overwritten commit listed.
+   - A commit before the build: synced.
+   - A 301 row present only in the repo: kept.
+   - A version outside git: unchanged behaviour.
+
+**Not in scope.** Carrying repo fixes back into the workspace. Each later fix is either already in the converter (R002, titles, case, `&amp;`) and appears on the next conversion, or stays a repo patch. Applying the older pending fixes is listed in `reports/fix-order-audit-2026-11-21.md`, each with how it is applied safely.
+
+**Time.** About half a day.
+
+### Phase 94: Pages Whose Headings Skip a Level Are Served Empty — **Approved 2026-11-23 (user); R008; DOCOPS-344**
+
+**Problem.** AEM serves a page with its title only when its Markdown headings skip a level: H1 straight to H3 or deeper, or a jump of two or more levels further down (Digital Platform's note on UAT ibi row 11, for Data Intelligence; EDISIM 6.21.0 Installation, H2 -> H6). Measured 23 Nov: 49 of 52 measurable skip pages are empty on staging (about 700 characters, the page frame); the 3 others restart at a second H1.
+
+**Scope (wip, 23 Nov).** 174 pages flagged by `scratch/heading_skips.py`; 162 skip in prose (12 only had `#` lines in code or HTML). 38 versions in 8 repos: Foresight, Streaming, Fulfillment, FOCUS, General, Flogo, Reporting Server, BW plug-ins. 680 heading markers change level.
+
+**Fix: repair R008.**
+1. Headings in prose only (`escapes.split_markdown`, as R002/R005/R007): code, raw HTML and front matter untouched.
+2. Renumber with the converter's own rule (`transforms.headings.compact`: a stack, each heading at most one below its parent; the page's shallowest level kept).
+3. A heading that repeats the H1's words directly under it (no text between) is removed: 58 pages ("# X" then "#### X", an old procedure heading), else renumbering would show the title twice. None of the 58 removed anchors is linked from a menu, redirect or page (checked).
+4. Anchors come from heading words, so menus, redirects and links are unchanged. Repo and workspace alike (`repair apply`); validate; one commit per repo; PRs; each fixed page measured on staging after its build.
+
+**Risk.** 38 rebuilds and their re-checks (Foresight and General drop to "pending re-check" meanwhile). The skips came from page merging; a full re-sync could bring them back (not done after go-live; root cause to fix in reframe later).
+
+### Phase 93: API Reference Links Point at the Repository, Not the Site — **Requested 2026-11-21 (user: fix in every repo with API references, before the merges); R007; DOCOPS-388**
+
+**Problem.** Guides link to their API references as `en-us-tib-<family>-userdocs-resources/en-us/<product>/api-references/<version>/...`: the path in the resources repository, left host-less on purpose (§6e) until the site's address form was known. On the site that is a broken relative link. Digital Platform's sample (21 Nov) gives the form: `/us/en/<product>/resources/api-references/<version>/...` (staging serves `/us/en/tibco-streaming/resources/api-references/11-1-3/java/index.html`).
+
+**Scope (content-fix, 21 Nov).** 9 TIBCO repos, about 3,270 links in Markdown only: ActiveSpaces 24, BPM 2,552, BusinessConnect 4, BusinessEvents 18, EMS 306, FTL 42, General 16, Messaging 2, Streaming 305. No ibi repo.
+
+**Steps.**
+1. `apirefs.published_url` writes the served form (`/us/en/<product>/resources/api-references/...`), so a new conversion links correctly.
+2. Validate resolves a `/us/en/<product>/resources/...` link to the `-resources` repo's `en-us/<product>/...`, case-exactly, so a link to a page that is not there is still an error.
+3. Repair R007 rewrites the existing links (outside code) in repo and workspace; `repair census` / `apply`; validate before and after.
+4. Committed on `content-fix` per repo, before that repo's weekend merge (one build per version).
+
+**Later (DOCOPS-387).** Old API-reference addresses on docs.tibco.com → new, as a list for Digital Platform.
+
+### Phase 92: Oversized Merges to `wip` in FOCUS-Sized Steps — **Approved 2026-11-21 (user: a PR per step, the 4 oversized repos); DOCOPS-313**
+
+**Problem.** Digital Platform's staging queue takes one change set per push of up to about 15 MB (FOCUS's merge, 13.6 MB of page text, was the measure; 21 Nov). Four repos wait with far more: Streaming 75.8 MB of text, WebFOCUS 66.7, BW plug-ins 49.4, Platform 35.6. Two single commits cannot be split by commit: Streaming's R001 (57.8 MB) and WebFOCUS's letter-case renames (18,438 files).
+
+**Fix.** `scratch/stepwise_merge.py <repo>`:
+1. **Target:** the tree `git merge-tree --write-tree origin/wip origin/content-fix` gives, so Digital Platform's own `wip` commits are kept (Streaming has two).
+2. **Units:** every path that differs between `origin/wip` and the target, grouped by product and version (`en-us/<product>/<doc class>/<version>/…`). A product moved to its publish name (`config/publish-names.yaml`) counts as one product, so its old and new folders move in the same step. Product-level files go with that product's last step.
+3. **Steps:** units packed in order up to `--max-mb` (default 12) of page text (`.md`, `.yml`). A unit larger than the limit is a step of its own.
+4. **Each step** is built with git's index alone (no checkout, so letter case and deletions are exact): read `origin/wip`, set each path to the target's blob or remove it, commit on `origin/wip`, push branch `stepwise/<repo>-<n>`, PR to `wip`, standard merge commit. The next step starts from the new `origin/wip`.
+5. **Last:** the ordinary PR `content-fix` → `wip`, which joins `content-fix`'s history. GitHub will still list files (it compares with the old common base), so the proof that nothing was missed is that the merge changes nothing: the tree of `git merge-tree --write-tree origin/wip origin/content-fix` equals `wip`'s tree before it is merged.
+
+Dry run first (`--plan`): the steps, their versions, text size and builds. Steps are merged one at a time, each after staging shows the previous one.
+
+### Phase 90: MadCap Tags Left in Pages Make AEM Serve an Empty Article — **Approved 2026-11-21 (test on Reward first); R005 built; Reward 22.3.0 on `wip` (PR #1, 01:28); applied on `content-fix` in all 14 repos 21 Nov (302 pages more, EMS xrefs as in-page links; validate unchanged); `wip` waits for the user; DOCOPS-344**
+
+**Problem.** 314 published pages (71 versions, 14 repos) still carry Flare's own tags inside the parts of a page kept as raw HTML: 1,798 `<madcap:conditionaltext>…</madcap:conditionaltext>` wrappers around a word or phrase, and 25 `<madcap:xref href="…">text</madcap:xref>` cross-references. AEM serves such a page with its title and an empty article. Found 20–21 Nov from the re-check of 7 TIBCO repos: the MadCap pages are exactly the empty pages logged under DOCOPS-344 (EMS "FTL Server Cluster" in 10.4.3–10.5.1, 4 of 4; BusinessEvents "Domain Object Override Settings" 6.3.2/6.4.0, 2 of 2; Reward 22.3.0, 7 of 7 including the Analytics User Guide the user found), and an unrelated control page (iProcess Engine 11.10.0 "Lists") is empty too. Scribe "Tools" has no MadCap tag and stays an AEM item. List: `cache/madcap-pages-2026-11-21.txt`, per version `cache/madcap-versions-2026-11-21.txt`.
+
+| Repo | Versions | Pages |
+|---|---|---|
+| iProcess | 5 | 121 |
+| Flogo | 8 | 63 |
+| MFT | 8 | 35 |
+| BW plug-ins | 9 | 21 |
+| BusinessWorks | 5 | 19 |
+| General (Reward) | 2 | 16 |
+| ibi WebFOCUS | 9 | 14 |
+| ibi Reporting Server | 8 | 8 |
+| EMS, Platform | 4 each | 4 each |
+| Foresight, Messaging | 3 each | 3 each |
+| BusinessEvents | 2 | 2 |
+| Hawk | 1 | 1 |
+
+**Fix.**
+1. Repair **R005** (`repairs/r005_madcap_tags.py`, DOCOPS-344): `conditionaltext` is unwrapped (its words stay, `i10.0-<madcap:conditionaltext>u</madcap:conditionaltext>` → `i10.0-u`); `xref` keeps its link text as plain text (its `href` names an old `.htm` file or a Word bookmark, neither of which exists on AEM). Nothing else on the page changes; code blocks are left alone; a second run is a no-op. Tests on the cases above.
+2. The converter applies the same rule, so a new conversion leaves no MadCap tag (validate: `MADCAP_TAG_LEFT`).
+3. Applied on `content-fix`, one commit for the fix across all repos (no per-product split); `validate` per repo. For repos with a merge still pending (BW plug-ins, WebFOCUS, Platform, BusinessConnect), it rides in that PR at no extra build.
+4. To `wip` by PR on the user's go-ahead: about 71 builds, of which 22 (BW plug-ins, WebFOCUS, Platform) are in versions already scheduled. Then a staging look at the pages above and a re-check of the affected versions; DOCOPS-344 note, and its MadCap rows leave `reports/verify/aem-content-missing.csv`.
+
+### Phase 89: Two ibi Gaps Before Cutover: Four 9.3.8 Redirect Maps, and "&amp;" Shown as "&" — **Approved 2026-11-20; in progress; DOCOPS-322, DOCOPS-360**
+
+**Problem 1: old release-notes addresses would 404 (A5 in `reports/verify/triage-ibi2b-2026-11-19.md`).** Four `9-3-8/301.yml` files were written on 5 Nov (`d71782d0`), before the docsite page lists were cached, so they lack page rows:
+
+| Version | Rows missing |
+|---|---|
+| App Studio 9.3.8 | 323: every page; only the 4 document rows exist |
+| WebFOCUS Client 9.3.8 | 66: the release notes (`relnotes/en-us/Release-Notes-93x/…`, `_templates/…`) |
+| Reporting Server 9.3.8 | 66: the same release notes |
+| DSML Services 9.3.8 | 5: every page |
+
+The old site goes off 30 Nov.
+
+**As found (20 Nov): the cause was not timing.** Rebuilding today, with the lists cached, still wrote no page rows. Each 9.3.8 package holds two help systems: the main help (`<wrapper>/html/` → `doc/html/`) and the release notes (`<wrapper>/en-us/` → `relnotes/en-us/`). `origins.derive` accepts one mapping, so App Studio (257 vs 66 topics) and DSML Services (5 of 6; a stray draft page is not on the old site) got none, and Client and Reporting Server lost the release notes. The fix is Phase 82's per-version rules in `config/origin-urls.yaml`, two prefixed rules per version (one template for DSML). Rows were built with `scratch/phase89_origins.py`: the same `origins.build` reframe calls, fed from the version's `redirects.yml`, `state.db` read-only and the cached sitemap, so reframe was not re-run. `scratch/phase89_merge_301.py` added only missing rows: App Studio 323, Client 66, Reporting Server 66, DSML Services 5. No existing row changed. One Client row was left out because its target (`set-parameter-syntax/index.md`, DOCOPS-349) is not in the repo. `validate`: 0 errors. On `content-fix`: webfocus `0163d34c`, reporting server `8e19979b`.
+
+**Problem 2: a literal entity name is shown as its character (A4, DOCOPS-360).** When the source text itself reads `&amp;` (the HTML is `&amp;amp;`), pages converted before 12 Nov wrote `&amp;` into the Markdown, and AEM renders it as `&`. XMLDECOD reads "For &, the result is &.", and the table row `| ampersand | & | &amp; |` shows `&` twice. The converter has escaped this since `fix/angle-brackets` (12 Nov: `markdown._ENTITY_AMP`), so only published pages are wrong. Found so far: XMLDECOD/XMLENCOD in Client 9.3.0–9.3.1 and Reporting Server 9.3.1–9.3.6 and 9.3.8 (20), 4 iWay Service Manager 9.3.0 pages, and FOCUS (batch 1). Neither problem is fixed on `content-fix`.
+
+**Plan.** Both follow the rule that nothing is re-synced over a published version to fix one thing (user, 19 Nov). Each fix writes only the lines it means to change, and is checked by a diff against the repo.
+1. **Redirect maps.**
+   - Sync the four versions into a scratch worktree of each repo's `content-fix` (`C:/tmp/r89/<repo>`).
+   - Copy only `9-3-8/301.yml` back into the real repo.
+   - Check by diff: rows are only added (expected 323 / 66 / 66 / 5), none removed. Every new target exists on `content-fix`. `verify --refresh` for the four versions reads `REDIRECT_UNMAPPED` 0.
+2. **Entity names: count first.** `scratch/census_entity_text.py` (read-only):
+   - For every published Flare/DITA page in the ibi and TIBCO repos, find source text that literally shows an entity name (visible text matching `&name;` or `&#n;` after parsing).
+   - Then find the same run in the page's Markdown outside code blocks and inline code.
+   - Output: a CSV of version, page, line and run, plus counts per version.
+   - The FOCUS and iWay cases above set the expected range. If the count is far wider (over ~500 pages), stop and report before step 3.
+3. **Entity names: repair R006.**
+   - On each counted line, write the run's `&` as `&amp;` (`&amp;` → `&amp;amp;`), as the converter does now.
+   - Lines inside HTML blocks (tables the converter wrote as HTML) are already correct and left alone. So is code.
+   - Registered like R002/R004 (`repair census`, `repair apply`, a ledger in `reports/repairs/`).
+   - Applied on `content-fix` per repo, one commit each. Spotfire repos only if the census finds pages there.
+4. **Check.** `validate` on each touched version. A diff showing only `&` → `&amp;` changes. After the repos reach `wip` and staging rebuilds, `verify` re-reads the pages: XMLDECOD shows "For &amp;, the result is &."
+5. **Tests:** R006 on a page with the run in prose, in a GFM table, in inline code and in a code block (only the first two change), and on a page converted after 12 Nov (no change).
+
+**Step 2 as found (21 Nov).** **1,312 places in 291 source pages, 71 published versions**: under the bar. The runs are of many kinds: `&gt;` 185, `&omega;` 150, `&lt;` 142, `&amp;` 132, `&quot;` 125, `&le;` 114, Greek letters, `&#160;`. The largest versions are BPM 4.2.0/4.3.0, Statistica and Workbench 14.x, and Reporting Server 9.3.x. CSV: `C:/tmp/r89/entity-census.csv`.
+
+**Step 3 changed (awaiting approval): R006 works from the census, not from the Markdown alone.** A text-only rule cannot tell a literal `&lt;` from the `&lt;` that R002 and the converter write for `<`, so it would damage correct text. Instead, for each census row:
+- **Find the page.** Map the source page to its published Markdown: the `state.db` output map, then the version's `redirects.yml` for merged pages, then the publish name.
+- **Find the sentence.** Look for the row's text with the run written unescaped, in prose (not code, not raw HTML).
+- **Escape only that run** (`&` → `&amp;`), and only when the sentence is found exactly as often as the source has it. Anything else is reported, not changed.
+
+The repo and `reframed/` get the same edit, as `repair apply` does. There is a ledger per version in `reports/repairs/`. Two Spotfire versions are among the 71; they go last, per the priorities.
+
+**Not in scope.** Publishing to `wip`: it goes with each repo's next PR, under the ibi freeze rule. The other A-items in the triage (blank pages, menu rows) belong to Digital Platform.
+
+**Time.** About half a day: redirect maps 1 h, census 1 h, R006 with tests 2 h, apply and check 1 h.
+
+**Jira.** Notes on DOCOPS-322 (maps) and DOCOPS-360 (R006); no new issue.
+
+### Phase 88: Old Addresses and Help Buttons Tried on Staging, by Scenario — **Approved 2026-11-20; in progress; DOCOPS-322, DOCOPS-273**
+
+**Problem.** The redirects work on staging (user, 20 Nov: BusinessWorks 5.16.1 opened from `stg-docs.tibco.com/pub/...` lands on the new page). Our checks have never requested an old address on staging. `verify` (Phase 60) checks that each version has a `301.yml`, that its rows point at real pages, and that those pages are served, but it never asks staging to *follow* a row. The UAT sheet's `tibco-url-redirect` tab has 25 hand-picked samples: 7 pass, 1 fails (`/dyno/` assets), 17 untested or "version not on staging". Help buttons (context-sensitive help, CSH) have not been tried on staging at all; Phases 61–62 (DOCOPS-272/273) were planned in October and wait on how the site serves them.
+
+**Rules to test against (user, 20 Nov).**
+- A version the new site does not have (removed, never existed, or not published yet) lands on the **product page**.
+- Every result records **which mechanism redirected it** (see step 4).
+
+**Plan.**
+1. **Sample list** (`reports/redirects/samples-<date>.csv`), each row with a scenario, the old address and the expected new one:
+   - **The sheet's 25 rows**, as they are.
+   - **Per version on staging** (the versions `verify` found served): its landing page (`Default.htm` / `index.html`), 3 topic rows and 1 asset row (PDF or `.txt`) drawn at random from its `301.yml`, with a recorded seed. About 545 versions, about 2,700 addresses.
+   - **Scenario samples, 3–5 each**, drawn from our own records:
+
+     | # | Scenario | Expected |
+     |---|---|---|
+     | S1 | Version landing page | the version's home page |
+     | S2 | Topic page, plain path (`doc/html/x/y.htm`) | the `301.yml` row |
+     | S3 | Topic in a `#` link (`Default.htm#x/y.htm?TocPath=…`) | the `301.yml` row for `x/y.htm` (browser step) |
+     | S4 | Each help format: Flare, WebWorks (BW 5.15), DITA, DocBook, Streaming's HTML | the `301.yml` row |
+     | S5 | PDF and `.txt`, with and without `?id=` | the DAM path |
+     | S6 | Old path prefixes `/pub/`, `/emp/`, `/dyno/` | same as `/pub/` (`/dyno/` fails today) |
+     | S7 | Products whose folder was shortened to 50 characters (Phase 80) | the new folder |
+     | S8 | Product slug with `_` on the old site and `-` on the new | the `301.yml` row |
+     | S9 | A page with no `301.yml` row, in a served version | the version's home page |
+     | S10 | API reference (`doc/api/...`) | the site-wide rule |
+     | S11 | Old product pages (`/products/<x>`) | the new product page (user, 20 Nov) |
+     | S12 | ibi on `stg-docs.ibi.com`, Spotfire, Japanese (`ja-JP`) | the `301.yml` row on that site |
+     | S13 | Version not on the new site: Karan's 80 removals, retired versions, versions not published yet | the product page |
+     | S14 | Address variants: upper case, trailing `/`, extra `?` parameters, `%20` vs space | as the plain address |
+     | S15 | Go URLs (`/go/<short>/<version>/doc/html`, `/go/<short>/latest/...`), the form products build their Help links on; from `reports/redirects/go-urls-2026-10-26.csv` (2,634 Go URLs; 899 rows have several targets, DOCOPS-279). Digital Platform has the Go redirects on the new site; where a Go URL has a `/pub/` and an `/emp/` target, `/pub/` is the one (user, 20 Nov) | where its `/pub/` target now lands; `latest` lands on the newest version |
+   - **Negative cases, 2–3 each.** These check that a bad address fails safely:
+
+     | # | Case | Expected |
+     |---|---|---|
+     | N1 | Product that never existed (`/pub/no-such-product/1.0.0/...`) | the site's "not found" page, status 404 |
+     | N2 | Real product, version that never existed (`9.9.9`) | the product page |
+     | N3 | Real version, page that never existed | the version's home page |
+     | N4 | A real page under the wrong version's folder (a 6.x page under 5.x) | the version's home page, never another version's page |
+     | N5 | Old ibi address on the TIBCO site, and the reverse | the right site's page, or "not found"; never another product's page |
+     | N6 | Addresses trying to leave the site: `?url=https://example.com`, `//example.com/`, `%2F%2Fexample.com` | stays on the docs site (no open redirect) |
+     | N7 | `../` and `%2e%2e` in the path, double `//`, a very long address, odd characters | "not found" with 404; never a server error (5xx) or a file listing |
+     | N8 | A page the old site had but we did not publish (orphans, Phase 43) | the version's home page |
+
+     No result may land on the old site (`docs.tibco.com`) or loop.
+2. **Help buttons (CSH).** Each converted version records its help identifiers in `csh.yml` (identifier → page and anchor).
+   - **Measure the forms first** (Phase 61 step 1). For each help format, find which old address shape the products call: Flare `Default.htm#cshid=<id>`, `Default_CSH.htm#<alias>`, and the WebWorks and DITA maps. Read them from the packages and `csh.yml`, and count them per format and product.
+   - **The new site's form (user, 20 Nov):** `<host>/content/<bu>/us/en/<product>/<doc-class>/<version>/csh#cshid=<id>` and the same without `/content` (`<host>/<bu>/us/en/...`). Both must work, for example `https://stg-docs.ibi.com/ibi/us/en/ibi-ai-assistant/online-help/9-3-8/csh#cshid=abc`. Each identifier is tried in **both new forms**, through its **Go URL** (`/go/<short>/<version>/doc/html#cshid=<id>`, when the version has one) and through its **old address** (redirected, with the browser carrying `#cshid=` across), and all three must land on the `csh.yml` target.
+   - **Samples:** for each version that has a `csh.yml` and is on staging, 3 identifiers at random, plus every form found above at least 3 times. The expected landing is the identifier's page and anchor in `csh.yml`.
+   - **Negative:** an identifier that does not exist (lands on the version's home page), and an empty `cshid=`.
+   - **Old side, for comparison:** while the old site is up (until 30 Nov), open the same identifiers on `docs.tibco.com` and record the topic each opens. That proves `csh.yml` matches what the product opened before (Phase 62 step 1).
+
+   The identifier sits after `#`, which a browser never sends to the server. CSH works only if the site's page script handles it, as it does for `#` topic links (S3), so every CSH sample runs in the browser step.
+3. **Run.**
+   - **Server step** (`scratch/redirect_check.py`): swaps the old host for the staging host, requests each address, follows up to 8 redirects one hop at a time, and records every hop, the final address and the status. It runs through the tool's `Fetcher`, so it gets the 1-request-a-second limit and the refusal handling of Phase 85.
+   - **Browser step** (S3 and all CSH): opens each address in the installed Chrome without a window, waits for the page script, and records the final address and anchor. It needs the Playwright package installed in the project environment, using the installed Chrome with no browser download (decision 3). Same request limit.
+   - Both steps are read-only. Scenarios and negatives take a few minutes; the full per-version sample takes about 50 minutes; CSH depends on the counts from step 2. Each run goes to the user as a `!` command, or runs here if the user allows the staging requests.
+4. **Result per address:**
+   - **pass:** lands on the expected page (and anchor), status 200;
+   - **wrong page:** status 200 but a different page;
+   - **not found:** 404 or the site's 404 page;
+   - **not redirected:** stays on the old address;
+   - **loop:** more than 8 redirects;
+   - **unsafe:** leaves the docs site, or returns a server error (5xx);
+   - **not testable yet:** the product itself is not on staging.
+
+   For a fragment (`#heading`), the check confirms the heading exists on the landed page, as `verify` does today.
+
+   **How it was redirected**, recorded for every result:
+   - **`301.yml`**: the landing equals the version's map row for this address;
+   - **CSH map**: the landing equals the `csh.yml` target;
+   - **site-wide rule**: a server rule not tied to a version (`doc/api`, `/products/`, `/dyno/`);
+   - **version fallback**: no map row, so it landed on the version's home page;
+   - **product fallback**: the version is not on the site, so it landed on the product page;
+   - **none**.
+
+   This is read from what our maps hold for the address and where it landed. If the site marks the mechanism in a response header, the header is recorded too and wins. A pass by the wrong mechanism is flagged, for example a mapped page that lands on the home page by fallback.
+
+**Reporting.**
+- `reports/redirects/redirect-check-<date>.csv` and `.html`: one row per address with its scenario (S, N or CSH), old address, address tried, expected, landed, hops, status, result, **how redirected** and note. The HTML is filterable, like the verify reports.
+- `reports/redirects/summary-<date>.md`: plain words for the business reader. It gives:
+  - one line per scenario (passed / tried / not testable yet);
+  - a count by how each address was redirected;
+  - the negative cases as safe or unsafe;
+  - help buttons per product;
+  - the failures grouped by kind, each with 2–3 examples.
+- `reports/redirects/uat-rows-<date>.csv`: paste-ready rows for the `tibco-url-redirect` tab, in its own columns: Old URL, New Expected URL/Comments, New Actual Redirected URL, Test Pass/fail, Comments. The Comments column says how the address was redirected. It holds the 25 existing rows with results filled in, the scenario, negative and CSH samples, and **one row per failure kind**, not every failure.
+- The status page's redirects area gets the counts by hand (`config/status-areas.yaml`), and the status is rebuilt and published.
+- Jira: on approval, a dated note on DOCOPS-322 (redirects), and DOCOPS-273 (CSH verify) moved to In Progress. A failure kind on Digital Platform's side becomes a UAT row, not a Jira issue.
+
+**Decided (user, 20 Nov).** Old product pages go to the new product page. Start with the sheet, scenarios and negatives; the full per-version sample follows overnight. Playwright is installed for the browser step, on Chrome, or Edge if Chrome is restricted.
+
+**Not in scope.** Fixing what fails: each failure kind goes to its owner. Map gaps are ours (`301.yml`, `csh.yml`). The server and page-script rules (`/dyno/`, `/products/`, the fallbacks, `#` handling) are Digital Platform's. Building `csh-301.yml` (Phase 61) waits on the CSH results: if the page script already handles the identifiers, it may not be needed. Live-site checks after go-live are a re-run with the live host.
+
+**Time.** Server step and report about 2 h; CSH measurement about 1 h; browser step about 1 h. Runs: minutes for the scenarios, about 50 min for the full sample.
+
+---
+
 ### Phase 87: One Structure for Data Virtualization's Five Help Systems, Drafted by AI — **Planned 2026-11-19; awaiting approval**
 
 **Problem (user, 19 Nov).** Data Virtualization ships five help systems (Adapters, Business Directory, Deployment Manager, Studio = the user guides, Web UI). The tool laid each one out as its own TOC and put them side by side, which reads badly (measured on 8.9.0, 10,152 menu entries):

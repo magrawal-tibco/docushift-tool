@@ -17,6 +17,116 @@
 # no longer raising the finding.
 
 triage:
+  # ---- Translated WebFOCUS (fr-fr, de-de, es-es, ja-jp), checks 28-30 Nov. The translated guides keep
+  # the Flare folder names (910-crlang/, adapter-admin/, srvadmin/ ...), which no English page uses, so
+  # these path patterns touch the translations only. Sorted by scratch/locale_dropped_classify.py.
+  #
+  # Ours: the translation tool put note text (or single words) inside <span class="autonumber">, the
+  # note-label span; the converter drops that span whole (flare.py inline_override), so the text goes.
+  - code: VERIFY_TEXT_DROPPED
+    decision: logged
+    ticket: DOCOPS-370
+    slug: ibi-webfocus-client
+    version: "9.3.[5-8]"
+    path: "report-caster/FTP_task_type.md"
+    reason: &loc-label >-
+      Translated source writes note text, or words in it, inside the note-label span
+      (<span class="autonumber"><span class="noteHead">Remarquer: </span>TEXT</span>, or
+      <span class="autonumber">minorGrid</span>); the converter drops the label span whole, so the
+      text is lost. Converter fix: drop only the noteHead label, keep the rest; then re-convert the
+      translated versions.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "securityAdmin/admin_console22.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "securityAdmin/authn_authz29.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "html5charts/chart_specific_props114.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "html5charts/narrative_properties.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "ol-analytic-process/olap14.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "describing-data-lang/fds78.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "designer-user/Running_Datasets_Against_Saved_Models_explainability_920.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "embedded-bi-user/8203_demo_app4.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "designer-user/hub_workspaces.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "infoAssist/Nav_Rpt_Chart69.md", reason: *loc-label}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "dm-user/Silent_Install.md", reason: *loc-label}
+  # Checker: the text is in our page. Code samples carry translation-tool tags (<g1>, "</2") the
+  # checker cannot match through; &DD in a code sample is read as the entity "ⅅ"; MadCap variables,
+  # a raw <MadCap:variable/> and the "Résultat" label glued to the next sentence break the match.
+  - code: VERIFY_TEXT_DROPPED
+    decision: logged
+    ticket: DOCOPS-366
+    slug: ibi-webfocus-client
+    version: "9.3.[5-8]"
+    path: "910-crlang/cr2[78]_*.md"
+    reason: &loc-checker >-
+      Translated page: the reported text is in our Markdown. The source has translation-tool tags
+      inside code samples (<g1>, "</2"), &DD read as an entity, MadCap variable markup or a glued
+      "Résultat" label, so the checker's sentence match fails. Checked 30 Nov.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "910-crlang/fml[45][0-9].md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "rwprimer/08PRM58.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "dev-reporting-apps/enhanceui47.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "dev-reporting-apps/files129.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "dev-reporting-apps/codiingui3[1356].md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "embedded-bi-user/02REST_WS13_8202_8203.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "deferred/deferred_tickets11.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "designer-user/framework_navigate_8207.md", reason: *loc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "designer-user/Link_Tile_8207.md", reason: *loc-checker}
+  # Ours: Japanese section links lose voicing marks (ブ -> フ, ジ -> シ): slugify_heading folds NFKD and
+  # drops the combining marks, AEM keeps them, so the link misses the heading.
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: ours
+    ticket: DOCOPS-249
+    slug: ibi-webfocus-reporting-server
+    version: "9.3.*"
+    path: "*#*[ぁ-ヿ一-鿿]*"
+    reason: >-
+      Japanese heading link: utils/anchors.py slugify_heading folds NFKD and drops the voicing
+      marks (ストアードプロシージャー -> ストアートフロシーシャー); AEM keeps them, so the link
+      misses. Fix: keep combining marks (NFC) for non-Latin text; re-convert ja-jp.
+  # Source: the link names an id the translated target page does not define (Flare WS... ids,
+  # DITA concept_/task_/topic_ GUIDs, rwprimer d..PRM.. bookmarks); broken on the old site too.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "adapter-admin/*#*", reason: &loc-nobookmark "Translated page: the link names an id the target source page does not define (Flare WS ids, DITA GUIDs, PRM bookmarks); broken on the old site too. Checked 30 Nov."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "srvadmin/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "dm-user/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "dm-functions/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "db2-extender/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "server-install/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "hyperstage-postgresql/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "resource-analyzer-admin-user/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "rwprimer/*#d*PRM*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "install-goldenKeys/*#*", reason: *loc-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "*#top", reason: "Flare 'back to top' link (#top); browsers scroll to the top of the page for #top with no id. Works."}
+  # AEM: staging serves translated pages at their menu path (create-rep-wf-lang/cr21_sql283/
+  # cr21_sql288.html), not at the folder path 301.yml names (910-crlang/cr21_SQL288.html).
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "910-crlang/*", reason: &loc-menupath "Staging serves the translated page at its menu path, not at the folder path the 301 row names; as Transaction Insight 6.0.0. AEM side."}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "describing-data-lang/*", reason: *loc-menupath}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "dev-reporting-apps/*", reason: *loc-menupath}
+  # Ours: dev-reporting-apps/INDEX.htm is a real topic (the SET INDEX parameter, 275 words) that the
+  # fr-fr/de-de 9.3.5 conversion did not publish; as DOCOPS-349 (real topics named index.htm dropped).
+  - {code: VERIFY_TOPIC_MISSING, decision: ours, ticket: DOCOPS-249, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "*dev-reporting-apps/INDEX*", reason: &loc-index "Translated 9.3.5: dev-reporting-apps/INDEX.htm (SET INDEX parameter) is a real topic the conversion did not publish, as DOCOPS-349 (index.htm topics). Re-convert with the 349 fix covering INDEX.htm."}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: ours, ticket: DOCOPS-249, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "*dev-reporting-apps/INDEX*", reason: *loc-index}
+  - {code: VERIFY_REDIRECT_UNMAPPED, decision: ours, ticket: DOCOPS-249, slug: ibi-webfocus-client, version: "9.3.[5-8]", path: "*dev-reporting-apps/INDEX*", reason: *loc-index}
+
+  # ---- Checker pairing, 26 Nov (user spotted it): Streaming 11.2.1 has two pages titled
+  # "Configuration" and two each titled "Engines" / "Nodes". verify paired the long Architect and
+  # Runtime Admin pages with the short concept pages' menu rows (inde-4/...), so it reported them
+  # nearly empty. Each is served in full at its own row: inde-12/configuration.html 7,847 chars,
+  # inde-18/rtadm-engine.html 15,988, inde-18/rtadm-node.html 38,974. First here so it wins.
+  - code: VERIFY_PUBLISHED_TEXT_DIFF
+    decision: logged
+    ticket: DOCOPS-366
+    slug: tibco-streaming
+    version: "11.2.1"
+    path: "architect/configuration.md"
+    reason: &stream-pairing >-
+      verify compared this page with a same-titled concept page (title pairing); staging serves it in
+      full at its own menu row (checked in a browser 26 Nov). Checker fix: pair same titles by position
+      in the menu, as for DOCOPS-352.
+  - {code: VERIFY_PUBLISHED_TEXT_DIFF, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-engine.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_TEXT_DIFF, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-node.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "architect/configuration.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-engine.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-node.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "architect/configuration.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-engine.md*", reason: *stream-pairing}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-streaming, version: "11.2.1", path: "rtadmin/rtadm-node.md*", reason: *stream-pairing}
   - code: VERIFY_PUBLISHED_ALT_DROPPED
     decision: platform
     ticket: DOCOPS-255
@@ -615,9 +725,14 @@ triage:
       The page repeats its title as a second heading, so the old menu entry pairs with
       #<title>-1, a row toc.yml does not have; the page is in the menu. Clears with
       DOCOPS-336.
-  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-336, slug: tibco-foresight-hipaa-validator-desktop, version: "9.2.0", path: "*.md#*-1", reason: *doubled}
-  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-336, slug: tibco-patterns, version: "6.2.0", path: "*.md#*-1", reason: *doubled}
-  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-336, slug: tibco-patterns, version: "6.2.0", path: "*utilities/nsc-commands*", reason: *doubled}
+  # Checked on staging in a browser (user, 30 Nov): these entries show in the staging menu and
+  # open the right section, so nothing is missing for a reader.
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: accepted, slug: tibco-foresight-hipaa-validator-desktop, version: "9.2.0", path: "*.md#*-1", reason: &doubled-served "Doubled heading pairs the old entry with #<title>-1; the entry shows in the staging menu and opens the right section (user, browser, 30 Nov)."}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: accepted, slug: tibco-patterns, version: "6.2.0", path: "*.md#*-1", reason: *doubled-served}
+  - {code: VERIFY_TOC_MOVED, decision: accepted, slug: tibco-patterns, version: "6.2.0", path: "*utilities/nsc-commands*", reason: *doubled-served}
+  # Patterns 6.1.2 Query Commands is a page placed under "NSC Commands", a heading row
+  # (nsc-overview.md#nsc-commands); staging answers 404 for it (user, browser, 30 Nov). AEM side.
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-patterns, version: "6.1.2", path: "utilities/query-commands.md#query-commands-1", reason: "Page under a heading row (NSC Commands); staging answers 404 for utilities/query-commands.html (user, browser, 30 Nov). AEM side, DOCOPS-351."}
   - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-336, slug: tibco-foresight-edisim, version: "6.21.0", path: "*/using-xml/using-standards-editor-with-schemas-and-dtds/*", reason: *doubled}
 
   - code: VERIFY_TOC_ENTRY_MISSING
@@ -742,18 +857,17 @@ triage:
       The "excluded" icon is an <img> inside <code><code> in the source; the converter drops it,
       leaving "This element is to be excluded from the test data." with no icon.
   - code: VERIFY_IMAGE_MISSING
-    decision: logged
-    ticket: DOCOPS-370
+    decision: accepted
     slug: tibco-foresight-hipaa-validator-desktop
     version: "9.2.0"
     path: "business-rules/business-rules-reference/list-business-rules.md"
     reason: &case-path >-
       The thumbnail is written as ../Resources/Images/BusinessRules/inlist_thumb_0_0.jpg; the
-      file is resources/images/businessrules/InList_thumb_0_0.jpg, one folder up. The old site
-      ignored case; AEM does not.
+      file is resources/images/businessrules/InList_thumb_0_0.jpg, one folder up. Staging shows
+      the picture anyway (content/dam/.../InList_thumb_0_0.jpg; user, browser, 30 Nov), so the
+      page is left as it is.
   - code: VERIFY_PUBLISHED_IMAGE_BROKEN
-    decision: logged
-    ticket: DOCOPS-370
+    decision: accepted
     slug: tibco-foresight-hipaa-validator-desktop
     version: "9.2.0"
     path: "business-rules/business-rules-reference/list-business-rules.md"
@@ -2071,7 +2185,10 @@ triage:
   - {code: VERIFY_TOPIC_MISSING, decision: logged, ticket: DOCOPS-349, slug: tibco-activespaces-enterprise-edition, version: "[45].*", path: "*/html/_globalpages/*.htm", reason: "'About This Product' and the FTL-realm terminology page sit in Flare's _globalpages/, which the converter skips as generated (as 5.2.0)."}
 
   # Text (same kinds as the newer versions).
-  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: tibco-flogo, version: "2.26.7", path: "*/oracle-database/oracle-database-query.md", reason: *listblock}
+  # 2.26.7: the list text was put back 26 Nov (Phase 96); what is left is verify pairing the old
+  # oracle-database-sql-direct.htm with the Query page. SQL Direct has its own page, linked in
+  # toc.yml and served in full (user, browser, 30 Nov). Checker.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: tibco-flogo, version: "2.26.7", path: "*/oracle-database/oracle-database-query.md", reason: "verify's page map pairs oracle-database-sql-direct.htm with the Query page; SQL Direct has its own page (oracle-database-sql-direct.md), in the menu and served in full (user, browser, 30 Nov). Checker."}
   - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: tibco-flogo, version: "3.0.0", path: "*/oracle-database/oracle-database-query.md", reason: *listblock}
   - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-370, slug: tibco-control-plane, version: "1.17.0", path: "*/service-instance-configuration.md", reason: *listblock}
   - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: tibco-business-studio-bpm-edition, version: "5.6.0", path: "*/tasks/localization-of-forms.md", reason: *rawangle}
@@ -2170,7 +2287,7 @@ triage:
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-372, slug: tibco-businessconnect-container-edition-soap-protocol, version: "1.3.0", reason: *notpushed}
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-372, slug: tibco-businessconnect-edi-protocol-powered-by-instream, version: "6.10.0", reason: *notpushed}
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-372, slug: tibco-businessconnect-edi-protocol-powered-by-instream, version: "6.11.0", reason: *notpushed}
-  - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-372, slug: tibco-product-and-service-catalog-powered-by-tibco-ebx, version: "1.0.0", reason: *notpushed}
+  - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-346, slug: tibco-product-and-service-catalog-powered-by-tibco-ebx, version: "1.1.0", reason: *notserved}  # 27 Nov: 1.0.0 now served under the short folder; 1.1.0 shows only its start page (reported to Digital Platform)
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-364, slug: tibco-activematrix-businessworks, version: "5.15.1", reason: *notpushed}
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-364, slug: tibco-activematrix-businessworks, version: "6.11.0", reason: *notpushed}
   - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-364, slug: tibco-activematrix-businessworks-smartmapper-enterprise-server, version: "6.0.0", reason: *notpushed}
@@ -2374,9 +2491,11 @@ triage:
       each, FOCUS 9.3.4 4. Converter: take the first heading as the title. New, 17 Nov.
   - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: ours, ticket: DOCOPS-376, slug: ibi-focus, version: "9.3.4", path: "*Unfiled > ", reason: *ibi1-notitle}
 
+  # 27 Nov: the letter-case fix is on wip (no Resources/Images left in DI/ISM, FOCUS, WebFOCUS,
+  # Reporting Server); pictures still missing show placeholder.png = picture library (DOCOPS-347, AEM).
   - code: VERIFY_PUBLISHED_IMAGE_BROKEN
-    decision: ours
-    ticket: DOCOPS-374
+    decision: logged
+    ticket: DOCOPS-347
     slug: ibi-data-intelligence
     reason: &ibi1-case >-
       Letter case: the Markdown links resources/images/..., toc.yml links whats-new.md and
@@ -2392,12 +2511,12 @@ triage:
   - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: ours, ticket: DOCOPS-374, slug: ibi-iway-service-manager-edi-add-on, version: "9.*", reason: *ibi1-case}
   - {code: VERIFY_REDIRECT_UNSERVED, decision: ours, ticket: DOCOPS-374, slug: ibi-iway-service-manager-edi-add-on, version: "9.*", path: whats-new.md, reason: *ibi1-case}
   - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[0-3]", path: "Compatibility Information for All Active Products > Overview", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-hover.md", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-ribbon.md", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/menu-options/user-menu-options.md", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/opening-ibi-focus-studio-server-browser-interface.md", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/webfocus-reporting-server-profiles/profile-level.md", reason: *ibi1-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-focus, version: "9.3.[4-8]", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-hover.md", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-ribbon.md", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/menu-options/user-menu-options.md", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/opening-ibi-focus-studio-server-browser-interface.md", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[123]", path: "studio-installation-and-user-guide/webfocus-reporting-server-profiles/profile-level.md", reason: *ibi1-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-focus, version: "9.3.[4-8]", reason: *ibi1-case}
 
   # ---- I3. Empty articles (DOCOPS-344): staging serves the page with no text.
   - code: VERIFY_PUBLISHED_ANCHOR_MISSING
@@ -2582,9 +2701,11 @@ triage:
   # resources/images/...; git on wip still has Resources/Images/... AEM is case-sensitive, so
   # staging shows placeholder.png. Fixed on content-fix (WebFOCUS 9da55f7b, Reporting Server
   # d92a8864), not yet on wip. Delete after content-fix reaches wip and a re-verify.
+  # 27 Nov: the letter-case fix is on wip (no Resources/Images left in DI/ISM, FOCUS, WebFOCUS,
+  # Reporting Server); pictures still missing show placeholder.png = picture library (DOCOPS-347, AEM).
   - code: VERIFY_PUBLISHED_IMAGE_BROKEN
-    decision: ours
-    ticket: DOCOPS-374
+    decision: logged
+    ticket: DOCOPS-347
     slug: ibi-open-data-hub-for-mainframe-connectors
     version: "1.*"
     reason: &ibi2-case >-
@@ -2593,12 +2714,12 @@ triage:
       Fixed on content-fix (WebFOCUS 9da55f7b, Reporting Server d92a8864); clears when it
       reaches wip. Every picture checked: the exact path is on content-fix, and on wip only in
       another letter case.
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-installer, version: "9.3.[0-4]", reason: *ibi2-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-app-studio, version: "9.3.[0-3]", path: "*/browser-support-for-selenium/updating-driver-executables-different-web-browsers.md", reason: *ibi2-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-app-studio, version: "9.3.0", path: "unfiled/ibi-webfocus-app-studio-online-help.md", reason: *ibi2-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/configuring-local-online-help.md", reason: *ibi2-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/installation-for-windows/installing-ibi-webfocus-reporting-server.md", reason: *ibi2-case}
-  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: ours, ticket: DOCOPS-374, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/installation-for-z-os/*", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-installer, version: "9.3.[0-4]", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-app-studio, version: "9.3.[0-3]", path: "*/browser-support-for-selenium/updating-driver-executables-different-web-browsers.md", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-app-studio, version: "9.3.0", path: "unfiled/ibi-webfocus-app-studio-online-help.md", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/configuring-local-online-help.md", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/installation-for-windows/installing-ibi-webfocus-reporting-server.md", reason: *ibi2-case}
+  - {code: VERIFY_PUBLISHED_IMAGE_BROKEN, decision: logged, ticket: DOCOPS-347, slug: ibi-webfocus-reporting-server, version: "9.3.0", path: "reporting-server/installation-for-z-os/*", reason: *ibi2-case}
 
   # ---- J2. Empty articles (DOCOPS-344): staging serves the page with no text.
   # WebFOCUS Installer 9.3.5: 6 of its 7 pages (all but the landing page).
@@ -2648,7 +2769,7 @@ triage:
   - code: VERIFY_PUBLISHED_ANCHOR_MISSING
     decision: source
     slug: ibi-webfocus-app-studio
-    version: "9.3.[0-3]"
+    version: "9.3.[0-4]"
     path: "*.md#*"
     reason: &ibi2-nobookmark >-
       The source page links to a Flare/Word bookmark (#WS3F8AE458-9190-..., #d13tri1027395,
@@ -2717,7 +2838,7 @@ triage:
     decision: logged
     ticket: DOCOPS-366
     slug: ibi-webfocus-app-studio
-    version: "9.3.[0-38]"
+    version: "9.3.*"
     path: "*/creating-esri-maps/configuring-maps-to-interact-with-other-components.md"
     reason: &ibi2-amp >-
       Checker. A Dialogue Manager variable (&REGION, &CTR, &LTABLE) is read by verify's HTML
@@ -2729,7 +2850,7 @@ triage:
   - code: VERIFY_TEXT_DROPPED
     decision: accepted
     slug: ibi-webfocus-app-studio
-    version: "9.3.3"
+    version: "9.3.[34]"
     path: "*/creating-html-pages/html-*.md"
     reason: >-
       html_responsive.htm and html_task_animation.htm ship as the authored Flare page, with
@@ -2820,3 +2941,481 @@ triage:
     reason: >-
       A few sentences not found on the served page; several are verify misreading
       raw `<a id>` and link markup. To trace page by page.
+
+  # Re-check of 7 TIBCO repos, 2026-11-20 (user approved 2026-11-21).
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-operational-intelligence-hawk-redtail, version: "6.3.1", reason: *afterheading}
+  - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-operational-intelligence-hawk-redtail, version: "7.5.0", path: "*/hawk-console-api/structure.md", reason: *afterheading}
+  - code: VERIFY_PUBLISHED_PAGE_REFUSED
+    decision: logged
+    ticket: DOCOPS-344
+    slug: tibco-operational-intelligence-hawk-redtail
+    version: "7.5.0"
+    path: "error-codes/error-codes.md"
+    reason: Staging refuses the page already logged as not served (DOCOPS-344).
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-operational-intelligence-hawk-redtail, version: "6.3.1", reason: "Staging's menu orders 2 rows under Plugins for TIBCO Administrator differently (AEM menu, as DOCOPS-351)."}
+  - code: VERIFY_REDIRECT_FROM_UNLISTED
+    decision: accepted
+    slug: tibco-activation-service
+    version: "1.1.0"
+    reason: >-
+      Two old addresses we redirect are not in the docsite sitemap; the redirects still
+      work and do no harm (user, 2026-11-21).
+  - code: VERIFY_TOC_ORDER
+    decision: logged
+    ticket: DOCOPS-386
+    slug: "tibco-foresight-instream"
+    reason: &tocorder >-
+      Every page is in the menu; within one section the order differs from the old
+      site's. To trace after go-live (DOCOPS-386).
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: "tibco-substation-es", version: "2.14.0", reason: *tocorder}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: "tibco-transaction-interface-for-*", version: "2.14.0", reason: *tocorder}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: "tibco-rendezvous", reason: *tocorder}
+
+  # ---- ibi2-a triage, 21 Nov: WebFOCUS Client 9.3.4 / 9.3.5 (checked 20 Nov, before
+  # WebFOCUS content-fix reached wip). The same 11 pages in both versions.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: ibi-webfocus-client, version: "9.3.*", path: "*/character-functions/xml??cod-*.md", reason: *ibi1-entity}
+  - {code: VERIFY_TOPIC_MISSING, decision: logged, ticket: DOCOPS-349, slug: ibi-webfocus-client, version: "9.3.*", path: "*customizing-your-environment/set-parameter-syntax/index.md", reason: *ibi1-index}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-349, slug: ibi-webfocus-client, version: "9.3.*", path: "*customizing-your-environment/set-parameter-syntax/index.md#index", reason: *ibi1-index}
+  - {code: VERIFY_REDIRECT_UNMAPPED, decision: logged, ticket: DOCOPS-349, slug: ibi-webfocus-client, version: "9.3.*", path: "*customizing-your-environment/set-parameter-syntax/index.md", reason: *ibi1-index}
+  - code: VERIFY_TEXT_DROPPED
+    decision: logged
+    ticket: DOCOPS-366
+    slug: ibi-webfocus-client
+    version: "9.3.[45]"
+    path: "*/understanding-audit-logs.md"
+    reason: &wfc-checker >-
+      Checker. The sentences are on the page (log lines inside <pre> table cells; "&CODE1"
+      and "&REGIONMGR" prose; the Comments "<strong>View All," text the source shows as
+      literal tags); the text check does not match them.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[45]", path: "*/customizing-a-procedure-with-variables.md", reason: *wfc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[45]", path: "*/interactive-reports-2/add*.md", reason: *wfc-checker}
+  - code: VERIFY_TEXT_DROPPED
+    decision: accepted
+    slug: ibi-webfocus-client
+    version: "9.3.[45]"
+    path: "*/link-tile-8207.md"
+    reason: >-
+      Our page reads "Link tile target content can include WebFOCUS charts, ..."; the old page
+      drops the product name (a variable left empty in the source). No words lost.
+  - code: VERIFY_IMAGE_MISSING
+    decision: logged
+    ticket: DOCOPS-347
+    slug: ibi-webfocus-client
+    version: "9.3.[45]"
+    reason: >-
+      Picture names in a different letter case than the files; fixed on content-fix (all
+      pictures on these pages resolve now, 21 Nov). The one left, wflogo.gif in the CSS
+      page, is a server path inside a code sample. Re-check after WebFOCUS reaches wip.
+
+  # ---- I1a triage, 22 Nov: DI/ISM re-check after the 20-21 Nov rebuilds.
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: ibi-data-intelligence, version: "[12].*", path: "*Unfiled", reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-data-quality, version: "5.2.2", path: "*/managing-services.md#Service3", reason: *ibi1-nobookmark}
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: source
+    slug: ibi-iway-service-manager
+    version: "9.[23].0"
+    path: "*.md#*"
+    reason: >-
+      The source links to Word/Flare bookmarks (#WS1B41C084-..., #dops1111704, #dTools2999864,
+      #_regex()) that no file in the 9.2.0 package defines (checked 22 Nov); on the old site the
+      link opens the page at its top. 25 per version.
+  - code: VERIFY_PUBLISHED_TOC_MOVED
+    decision: accepted
+    slug: ibi-iway-service-manager
+    version: "9.[23].0"
+    path: "HTTP Solutions Development Guide*"
+    reason: >-
+      The old menu lists these HTTP pages under two parents (toc.yml keeps both, e.g. "HTTP
+      Services Configuration Overview" twice); staging shows each once, and readers still reach it.
+  - code: VERIFY_TEXT_DROPPED
+    decision: logged
+    ticket: DOCOPS-360
+    slug: ibi-iway-service-manager
+    version: "9.[23].0"
+    path: "*/service-functions.md"
+    reason: &iway-entity >-
+      The source shows entity names as text ("such as &amp;", "&lt; to <"); pages converted before
+      12 Nov show the character. R006 escapes them on content-fix (22 Nov); a malformed run
+      without its semicolon ("&lt." / "&gt to") is read by the check as a sentence break.
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/entity-repl-preemitter-com-ibi-preemit.md", reason: *iway-entity}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/available-preemitters.md", reason: *iway-entity}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/string-functions.md", reason: *iway-entity}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/available-iterators.md", reason: *ibi2-split}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/transform-functions.md", reason: *ibi2-split}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-iway-service-manager, version: "9.[23].0", path: "*/websphere-mq-and-mqjms.md", reason: *ibi2-split}
+
+  # ---- I1a triage, 22 Nov 13:40: FOCUS 9.3.8 menu placement (warnings).
+  - code: VERIFY_TOC_MOVED
+    decision: logged
+    ticket: DOCOPS-386
+    slug: ibi-focus
+    version: "9.3.[4-8]"
+    reason: &focus938menu >-
+      49 pages sit under another parent than in the old menu: SQL function pages that the old
+      menu also lists under the simplified-function sections (toc.yml keeps one place), and 17
+      top-level pages under the HTML5 introduction. Every page is in the menu; placement to trace
+      after go-live with the menu-order work.
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: ibi-focus, version: "9.3.[4-8]", reason: *focus938menu}
+
+  # ---- R1a triage, 22 Nov 14:40: ActiveSpaces after the R007 rebuild.
+  - code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING
+    decision: logged
+    ticket: DOCOPS-351
+    slug: tibco-activespaces-enterprise-edition
+    reason: >-
+      Each entry follows a run of heading rows (page.md#anchor) that staging drops from the
+      menu, so the pairing slips; the page is served and in the menu ("Upgrading from an
+      Earlier Version", 5.1.1, checked 22 Nov).
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: logged
+    ticket: DOCOPS-344
+    slug: tibco-activespaces-enterprise-edition
+    path: "*#Populating_tibDateTimeColumns"
+    reason: >-
+      The link names the source bookmark (Populating_tibDateTimeColumns); the page carries the
+      heading ("Populating tibDateTime Columns") but not the bookmark, so it opens at the top.
+
+  # ---- R2a triage, 22 Nov 18:40: Control Plane 1.22.0.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-control-plane, path: "*/adding-users-and-groups.md#[ML]*", reason: *no-bookmark}
+  - code: VERIFY_TOPIC_MISSING
+    decision: source
+    slug: tibco-control-plane
+    path: "*managing-app-archives-apidocs-bw6.htm"
+    reason: >-
+      The old menu lists "Managing Application Archives" (managing-app-archives-apidocs-bw6.htm),
+      a file the 1.22.0 package does not ship (checked 22 Nov); dead on the old site too.
+  - code: VERIFY_TOC_MOVED
+    decision: logged
+    ticket: DOCOPS-386
+    slug: tibco-control-plane
+    reason: >-
+      The BusinessWorks 6 Containers pages sit under their section page instead of the menu's
+      top level (51 pages); every page is in the menu. Placement to trace with the menu-order work.
+
+  # ---- R2a triage, 22 Nov 19:50: Control Plane 1.15.0-1.21.0 after the Platform steps.
+  # 1.17.0 / 1.18.0 are on the do-not-re-sync list (DOCOPS-370 re-conversion, 20 Nov): verify's
+  # page map comes from that workspace (applications.md, machines.md), the repo keeps the
+  # published pages (appnodes.md with #appspaces, #machines, instance-details.md ...).
+  - code: VERIFY_TOPIC_MISSING
+    decision: logged
+    ticket: DOCOPS-366
+    slug: tibco-control-plane
+    version: "1.1[78].0"
+    reason: &cp-stalemap >-
+      Checker. verify maps the old topics through the 20 Nov re-conversion (DOCOPS-370), which
+      the repo did not take; the repo serves them as before (appnodes.md#appspaces,
+      appnodes.md#machines, instance-details.md, rule-based-access-controls.md sections).
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-control-plane, version: "1.1[78].0", reason: *cp-stalemap}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: tibco-control-plane, version: "1.18.0", reason: *cp-stalemap}
+  - code: VERIFY_IMAGE_MISSING
+    decision: logged
+    ticket: DOCOPS-370
+    slug: tibco-control-plane
+    version: "1.1[78].0"
+    path: "*/viewing-execution-history.md"
+    reason: >-
+      The Import Window screenshot (images/Import-Window.png) sits in unusual source markup the
+      converter drops, as the p-in-ul pictures of 1.20.0 (DOCOPS-370).
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-control-plane, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-control-plane, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-control-plane, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-control-plane, reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-control-plane, reason: *menurows}
+  - code: VERIFY_TOC_MOVED
+    decision: logged
+    ticket: DOCOPS-386
+    slug: ibi-focus
+    version: "9.3.[0-3]"
+    reason: >-
+      A few pages sit under another parent than in the old menu (Studio Installation pages under
+      Maintaining Databases / Developing Applications; National Language Support at the top);
+      every page is in the menu. Placement to trace with the menu-order work.
+  # Platform 1.1.0 and Platform CLI 1.2.0 share Control Plane's guide (22 Nov 23:10).
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: "tibco-platform*", reason: "The BusinessWorks 6 Containers pages sit under their section page instead of the menu's top level, as in Control Plane; every page is in the menu."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: "tibco-platform*", path: "*/integrations.md#[ML]*", reason: *no-bookmark}
+  # R2a triage, 22 Nov 23:40: BusinessConnect Container Edition.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-businessconnect-container-edition-configstore-management-interface-protocol, path: "installation.md#After", reason: *no-bookmark}
+  - code: VERIFY_IMAGE_MISSING
+    decision: accepted
+    slug: tibco-businessconnect-container-edition
+    version: "1.6.1"
+    path: "*/sshftp-transport.md"
+    reason: >-
+      The 18x18 "add" toolbar icon (add-icon-1_18x18.jpg) inside a step is dropped; the step text
+      names the button, as for the BW plug-in toolbar icon.
+  # R2a triage, 23 Nov 00:40: BusinessConnect protocols (menu rows, Word bookmarks).
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: "tibco-businessconnect*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: "tibco-businessconnect*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: "tibco-businessconnect*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: "tibco-businessconnect*", path: "*#user_*", reason: *no-bookmark}
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: logged
+    ticket: DOCOPS-344
+    slug: tibco-businessconnect-edi-protocol-powered-by-instream
+    path: "*/api_reference.md#java-api-reference"
+    reason: >-
+      The "Java API Reference" heading is itself a link (to the API pages), so staging gives it
+      another anchor; the in-page link opens the page at its top, one line above the heading.
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-businessconnect-partner-management-portal, reason: "What's New sits under the product page instead of the menu's top level; it is in the menu."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: ibi-webfocus-container-edition, path: "*#part-*---*", reason: "Link to a heading written with ' - ' (PART 4 - Convert Auth Token ...); staging makes a different anchor from the dashes, so the link opens the page at its top (DOCOPS-362)."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: tibco-activematrix-adapter-for-sap-tibco-business-studio, path: "*#*__caret__*", reason: "Link to a heading with ^ characters (^UserClosure^); staging makes a different anchor from them, so the link opens the page at its top (DOCOPS-362)."}
+  # R1b triage, 23 Nov 12:40: MFT.
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: "tibco-managed-file-transfer-*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: "tibco-managed-file-transfer-platform-server-for-*", path: "*#and------------------utilities", reason: *code-dashes}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: "tibco-managed-file-transfer-platform-server-for-*", path: "*/security-tasks.md#parameters", reason: "Link to a heading that starts with code (`config.txt` Parameters); the anchor written for it (#parameters) is not the one staging makes, so the link opens the page at its top (DOCOPS-362)."}
+  - {code: VERIFY_REDIRECT_TARGET_MISSING, decision: logged, ticket: DOCOPS-344, slug: "tibco-managed-file-transfer-platform-server-for-*", path: "*/access-control.md*", reason: "Old addresses redirect to deep headings (Configuring a Sample CRL, Configured SSL Authorization Format); the headings are on the page but staging serves them without those anchors, so the redirect lands at the page top."}
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: logged
+    ticket: DOCOPS-344
+    slug: tibco-foresight-edisim
+    version: "6.21.0"
+    path: "installation.md#*"
+    reason: >-
+      Staging serves EDISIM 6.21.0 "Installation" with its title only (empty article, as the
+      MadCap pages were); the other 227 pages of the version have their text. No MadCap tag,
+      tags balanced, validate clean (23 Nov); cause not visible from outside. In the UAT sheet.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-foresight-edisim, path: "*#_Ref*", reason: *no-bookmark}
+  # R1b triage, 23 Nov 14:40: Foresight InStream, MFT z/Linux.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-foresight-instream, path: "*#_Ref*", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-foresight-instream, path: "*#STC277U", reason: *no-bookmark}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-foresight-instream, reason: "The redirect points at the page's file address, which staging does not serve; the page is served at its menu address (as Hawk 6.3.1)."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: tibco-managed-file-transfer-platform-server-for-z-linux, path: "*/appendix-a-pam-authentication.md#*", reason: "Menu and redirect rows point at deep headings in the PAM appendix; staging serves them without those anchors, so they open the page at its top."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: tibco-managed-file-transfer-platform-server-for-z-linux, path: "*security-guide.md#parameters", reason: "Link to a heading that starts with code (`config.txt` Parameters); the anchor written for it is not the one staging makes (DOCOPS-362)."}
+  - {code: VERIFY_REDIRECT_TARGET_MISSING, decision: logged, ticket: DOCOPS-344, slug: tibco-managed-file-transfer-platform-server-for-z-linux, reason: "Old addresses redirect to deep headings that staging serves without anchors; the redirect lands at the page top."}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-foresight-instream, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-foresight-instream, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: tibco-foresight-instream, version: "9.2.0", path: "*/types-2.md#*", reason: "The headings carry no id in the page HTML; the site adds them in the browser: #updating-from-the-command-line lands on its section (user, 23 Nov)."}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-foresight-instream, reason: *tocorder}
+  # I1b triage, 23 Nov 15:40: Reporting Server 9.3.8 after its R006 merge; Foresight Studio.
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-reporting-server, version: "9.3.*", reason: "Release notes and installation pages sit under their section page instead of the menu's top level; every page is in the menu."}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-reporting-server, version: "9.3.*", reason: "Third-Party Software and Licenses pages are shown under another parent in the served menu; they are in the menu."}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-reporting-server, version: "9.3.*", reason: *tocorder}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*legal-and-third-party-notices.md", reason: "The Legal and Third-Party Notices page is in the repo but not a menu row of its own in 9.3.8; placement to trace with the menu work."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: ibi-webfocus-reporting-server, path: "*#*--*", reason: *code-dashes}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*#Maintain", reason: "Link to a source bookmark (#Maintain) the page does not carry; the link opens the page at its top."}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*/configuring-adapter*cics-transactions*.md", reason: *ibi2-split}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*/iterating-through-multiple-tables.md", reason: "Checker: the sentence holds the variable &LTABLE, which the text check reads as an entity; the sentence is on the page."}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-foresight-studio, reason: "The redirect points at the page's file address, which staging does not serve; the page is served at its menu address (as InStream)."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*unfiled/file-locations.md#*", reason: "Links into a page under unfiled/, which AEM does not publish (LINK_TO_UNFILED); the sections exist in the repo."}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*/configuring-the-adapter-for-cics-transactions.md", reason: *ibi2-split}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-reporting-server, version: "9.3.*", path: "*/debugging-a-stored-procedure.md", reason: "Checker: the sentence holds the variables &CTR and &REGION, which the text check reads as entities; the sentence is on the page."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-reward, reason: "What's New and one Integration Guide section sit under another parent; they are in the menu."}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-activematrix-bpm, reason: *tocorder}
+  # R2b / I1b triage, 24 Nov 00:10.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: ibi-webfocus-reporting-server, path: "*#top", reason: "Link to the page's 'top' bookmark; staging has no element with that id, so the page opens at its top, which is where the bookmark was."}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-business-studio-bpm-edition, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-business-studio-bpm-edition, reason: *menurows}
+  - {code: VERIFY_TOPIC_MISSING, decision: source, slug: tibco-business-studio-bpm-edition, version: "4.3.5", reason: "The old menu lists 5 archive topics (modelled-application-archive.htm, importing-archive-files-into-workspace.htm ...) that the 4.3.5 package does not ship (checked 24 Nov); dead on the old site too."}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: source, slug: tibco-business-studio-bpm-edition, version: "4.3.5", reason: "Redirects for the same 5 topics the package does not ship."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-iprocess-engine, reason: "Pages and heading rows sit under another parent than in the old menu; every page is in the menu."}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-iprocess-engine, reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-iprocess-engine, reason: *menurows}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-360, slug: tibco-business-studio-bpm-edition, version: "4.3.5", path: "*/top-level-enumeration-elements.md", reason: "Real, small: the date patterns sit in raw HTML <pre> written with backslash-dash escapes; inside raw HTML a backslash is not an escape, so the page shows the backslashes. To fix with the R002 family after go-live."}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: tibco-business-studio-bpm-edition, version: "4.3.5", path: "*/system-actions-reference.md", reason: *ibi2-split}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: tibco-business-studio-bpm-edition, version: "4.3.5", path: "*/numeric-controls.md", reason: "Checker: the sentence holds </project > /Presentation Resources/, which the text check reads as markup; the sentence is on the page."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-business-studio-bpm-edition, path: "*#GUID-*", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-business-studio-bpm-edition, reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.[1-3]", path: "*.md#*", reason: "Links to Word/Flare bookmarks (#d05db…, #WS…, #task_…) that the 9.3.1 package never defines (checked 24 Nov); on the old site the link opens the page at its top."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-activematrix-businessworks, version: "6.1[23].0", reason: "The guides sit under the product page instead of the menu's top level (DOCOPS-370 re-conversion layout); every page is in the menu."}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-activematrix-businessworks, reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-activematrix-businessworks, reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: tibco-activematrix-businessworks, version: "6.11.0", path: "*/basic-activities-palette/scope.md#*", reason: "Staging serves BusinessWorks 6.11.0 'Scope' with its title only (2,968 words in the repo; built 23 Nov); the other pages of the version have their text. No heading skip, no MadCap tag; cause not visible from outside. In the UAT sheet."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-activematrix-businessworks, reason: "Guides and chapters sit under the product or chapter page instead of the menu's top level; every page is in the menu."}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks, version: "6.11.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks, version: "5.15.*", reason: "Menu row to a heading anchor (#_error_activityname-process-variables) the served page does not carry; the page opens at its top."}
+  - {code: VERIFY_TOPIC_MISSING, decision: source, slug: ibi-webfocus-reporting-server, path: "*SOLR_preparing*", reason: "The old menu lists SOLR_preparing.htm, a file the package does not ship (checked 24 Nov); dead on the old site too."}
+  - {code: VERIFY_TEXT_DROPPED, decision: accepted, slug: ibi-webfocus-reporting-server, path: "*/ims200-7708.md", reason: "Our page reads 'as many segments as WebFOCUS supports'; the old page drops the product name (a variable left empty in the source). No words lost."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: "tibco-*businessworks*", path: "*/scope*.md#*", reason: "The Scope page is served empty in every version: a heading named exactly 'Constructor' empties the page on AEM (17 of 17 such pages, 24 Nov). Repair R009 proposed."}
+  # R2b-streaming triage, 24 Nov 11:40.
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-streaming, version: "11.2.*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-streaming, version: "11.2.*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: tibco-streaming, version: "11.2.*", reason: "Anchors on pages staging serves at their menu address (Architecture Guide configuration, MMS guides; some MkDocs-style ids such as #mms-logging_configure-logback); the headings are in the repo. To confirm in a browser whether the links land (the site adds heading ids by script)."}
+
+  # r3 BusinessWorks plug-ins (24 Nov): toc.yml is ~90% heading rows (page.md#anchor).
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-development-kit, version: "6.[23].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-development-kit, version: "6.[23].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-development-kit, version: "6.[23].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-development-kit, version: "6.[23].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-businessconnect, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-businessconnect, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-businessconnect, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-businessconnect, version: "6.3.0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-data-conversion, version: "4.[67].0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-data-conversion, version: "4.[67].0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-data-conversion, version: "4.[67].0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-data-conversion, version: "4.[67].0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-database, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-database, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-database, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-database, version: "[78].*", reason: *menupath}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-data-conversion, version: "4.7.0", path: error-codes.md, reason: *menurows}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-activematrix-businessworks-plug-in-for-database, version: "7.*", path: "*#working_with_tables_*", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: tibco-activematrix-businessworks-plug-in-development-kit, version: "6.3.0", path: "*#*-----*", reason: *code-dashes}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "8.6.0", path: "*/resource-operations*.md#[CR]*_*", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-apache-pulsar, version: "5.0.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-apache-pulsar, version: "5.0.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-apache-pulsar, version: "5.0.0", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-apache-pulsar, version: "5.0.0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-apache-pulsar, version: "5.0.0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "[78].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "[78].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-ibm-mq, version: "8.[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-ibm-mq, version: "8.[78].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-ibm-mq, version: "8.[78].*", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-ibm-mq, version: "8.[78].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-ibm-mq, version: "8.[78].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-mongodb, version: "[16].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-mongodb, version: "[16].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-mongodb, version: "[16].*", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-mongodb, version: "[16].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-mongodb, version: "[16].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir, version: "8.*", path: "*/resource-operations*.md#[CR]*_*", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-odata-services-for-sap-s-4hana, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-odata-services-for-sap-s-4hana, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-odata-services-for-sap-s-4hana, version: "6.3.0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-odata-services-for-sap-s-4hana, version: "6.3.0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-oracle-tuxedo, version: "6.1.*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-oracle-tuxedo, version: "6.1.*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-oracle-tuxedo, version: "6.1.*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-oracle-tuxedo, version: "6.1.*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-salesforce-com, version: "2.6.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-salesforce-com, version: "2.6.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-salesforce-com, version: "2.6.0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-salesforce-com, version: "2.6.0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "8.6.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "8.6.0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "8.6.0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "8.6.0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: tibco-activematrix-businessworks-plug-in-for-oracle-fusion-cloud-applications-suite, version: "6.0.0", path: "user-guide/advanced-topics.md#*", reason: *empty-article}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-362, slug: tibco-activematrix-businessworks-plug-in-for-peoplesoft, version: "7.[34].0", path: "*#*-----*", reason: *code-dashes}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sftp, version: "1.1.1", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sftp, version: "1.1.1", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sftp, version: "1.1.1", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sftp, version: "1.1.1", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sftp, version: "1.1.1", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-swift, version: "5.2[45].0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-swift, version: "5.2[45].0", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-swift, version: "5.2[45].0", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-swift, version: "5.2[45].0", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-swift, version: "5.2[45].0", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe, version: "6.[123].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe, version: "6.[123].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe, version: "6.[123].*", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe, version: "6.[123].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe, version: "6.[123].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-sap-solutions, version: "7.3.2", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-ftl, version: "6.[4-7].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-ftl, version: "6.[4-7].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-ftl, version: "6.[4-7].*", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-ftl, version: "6.[4-7].*", reason: *menurows}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-ftl, version: "6.[4-7].*", reason: *menupath}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-tibco-patterns, version: "[12].*", reason: *menurows}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-activematrix-businessworks-plug-in-for-transaction-insight, version: "6.0.0", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: accepted, slug: ibi-open-data-hub-for-mainframe-connectors, version: "1.3.8", path: "*[il][be]*-*.md", reason: *tailcopy}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-app-studio, version: "9.3.8", path: "ibi-webfocus-*/*", reason: "Release notes and guide pages sit under their section page instead of the menu top level (as Reporting Server 9.3.x); every page is in the menu."}
+  # ---- I2 triage, 25 Nov: WebFOCUS Client 9.3.8 (checked 05:26-18:09 while its last wip step was not yet built).
+  - code: VERIFY_PUBLISHED_ANCHOR_MISSING
+    decision: logged
+    ticket: DOCOPS-344
+    slug: ibi-webfocus-client
+    version: "9.3.8"
+    path: "*/installation-guide-for-*/ibi-webfocus-installation-requirements/*.md#*"
+    reason: &wfc938-unbuilt >-
+      Staging still serves the build from before the last WebFOCUS step (merged 23 Nov, not
+      built by 25 Nov): Installation Requirements is empty (792 characters; UAT ibi row 11) and
+      Application Settings stops at "&lt;a href>, &lt;/a>, &lt;img>" in the sign-in message
+      list (42,799 of ~141,000 characters; the old text still shows "\&lt;"). Re-check after
+      Digital Platform builds the step.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: logged, ticket: DOCOPS-344, slug: ibi-webfocus-client, version: "9.3.8", path: "*/configuration-settings/application-settings.md#*", reason: *wfc938-unbuilt}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.8", path: "*.md#[A-Z]*", reason: *ibi2-nobookmark}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.8", reason: "Release notes, installation and guide pages sit under their section page instead of the menu top level (as Reporting Server and App Studio 9.3.8); every page is in the menu."}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.8", reason: *tocorder}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.8", reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.8", path: "*Regular Expression Functions*", reason: *tocorder}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.8", path: "*/understanding-audit-logs.md", reason: *wfc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.8", path: "*/customizing-a-procedure-with-variables.md", reason: *wfc-checker}
+  - {code: VERIFY_IMAGE_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.8", reason: "Server paths inside code samples (/ibi_html/ibilogo.gif, /ibi_apps/.../wflogo.gif, logo_webfocus.png, <insertvariable FOCHTMLURL />): examples for the reader's own server, not pictures of this help."}
+  # ---- I2-en triage, 26 Nov: WebFOCUS Client 9.3.6 (13:10-19:34) and 9.3.5 (19:34-22:47), English only: as 9.3.8.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[0-7]", path: "*.md#[A-Z]*", reason: *ibi2-nobookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[0-57]", path: "*.md#*_*", reason: *ibi2-nobookmark}  # 192 Flare/Word bookmarks (concept_<hex>, task_<hex>, dlng_..., dcr13_...): none defined in the 9.3.5 package (checked 26 Nov)
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[0-57]", path: "*.md#d[A-Za-z]*[0-9][0-9][0-9][0-9]*", reason: *ibi2-nobookmark}  # 75 Word bookmarks (dtypes1028597, dsetcore..., ddif...): sampled, none defined in the 9.3.5 package
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[0-57]", path: "*.md#d[0-9][0-9][a-z]*[0-9][0-9][0-9][0-9]*", reason: *ibi2-nobookmark}  # 2 numbered Word bookmarks (d05sec..., d09sec...)
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[0-7]", path: "*/generating-instant-insights-ibi-webfocus-hub.md#generating--insights-*", reason: "The source title has a double space where a product name was left out ('Generating  Insights in the ibi WebFOCUS Hub'); the 301 map keeps it as '--', staging collapses it. The page and its heading are served."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.[0-7]", reason: *tocorder}
+  - {code: VERIFY_PUBLISHED_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.[0-7]", reason: *tocorder}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: ibi-webfocus-client, version: "9.3.[0-7]", reason: *tocorder}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.[0-7]", path: "*/legal-and-third-party-notices.md", reason: *tailcopy}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[0-7]", path: "*/understanding-audit-logs.md", reason: *wfc-checker}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: ibi-webfocus-client, version: "9.3.[0-7]", path: "*/customizing-a-procedure-with-variables.md", reason: *wfc-checker}
+  - {code: VERIFY_IMAGE_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.[0-7]", reason: "Server paths inside code samples (/ibi_html/ibilogo.gif, <insertvariable FOCHTMLURL />...), as in 9.3.8: examples for the reader's own server, not pictures of this help."}
+  # ---- Late triage, 25 Nov evening: TIBCO versions checked 23 Nov and left open.
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-362, slug: tibco-flogo, version: "2.26.7", path: "*/ignoring-missing-object-properties-when-mapping.md#mapping-data-by-using-ifelse-conditions", reason: *codeid}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-flogo, version: "2.26.7", path: "connectors-user-guide/oracle-database/oracle-database-call-procedure.md*", reason: *oraclemerged}
+  - {code: VERIFY_TOPIC_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-flogo, version: "2.26.7", path: "connectors-user-guide/oracle-database/oracle-database-call-procedure.md", reason: *oraclemerged}
+  - {code: VERIFY_TOPIC_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-flogo, version: "3.0.0", path: "connectors-user-guide/supported-flogo-connectors/oracle-database/oracle-database-call-procedure.md", reason: *oraclemerged}
+  - code: VERIFY_TOC_ENTRY_MISSING
+    decision: accepted
+    slug: tibco-flogo
+    version: "2.26.7"
+    path: "connectors-user-guide/mqtt.md#mqtt-acknowledge-activity"
+    reason: &mqttack >-
+      The MQTT Acknowledge activity section is on the Creating the MQTT Connection page
+      (mqtt/creating-the-mqtt-connection.md#mqtt-acknowledge-activity, which toc.yml links), not
+      on mqtt.md where verify looks for it; the 9 "missing" sentences are there (checked 25 Nov).
+  - {code: VERIFY_TEXT_DROPPED, decision: accepted, slug: tibco-flogo, version: "2.26.7", path: "connectors-user-guide/mqtt.md", reason: *mqttack}
+  - {code: VERIFY_IMAGE_MISSING, decision: logged, ticket: DOCOPS-370, slug: tibco-flogo, version: "2.26.7", path: "user-guide/introduction/creating-your-first-rest-api.md", reason: *p-in-ul}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-flogo, version: "2.26.7", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: accepted, slug: tibco-flogo, version: "2.26.9", path: "user-guide/*/flows/*.md#*", reason: *crosswise}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-flogo, version: "2.26.9", path: "*/about-tibco-flogo-flow-state-manager.md#Configur", reason: *no-bookmark}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: tibco-flogo, version: "3.0.[02]", path: "*/about-tibco-flogo-flow-state-manager.md#Configur", reason: *no-bookmark}
+  - code: VERIFY_TOC_ENTRY_MISSING
+    decision: accepted
+    slug: tibco-flogo
+    version: "3.0.0"
+    path: "user-guide/designing-flogo-applications-flogo-extension/unit-testing/*"
+    reason: &flogo300unit >-
+      "Creating a Test Case Along with a New App" and "Unit Testing for the CI/CD" are sections of
+      unit-testing/creating-and-running-a-test-case.md (in toc.yml, checked 25 Nov); verify's
+      page map names separate pages. Checker.
+  - {code: VERIFY_TOPIC_MISSING, decision: accepted, slug: tibco-flogo, version: "3.0.0", path: "user-guide/designing-flogo-applications-flogo-extension/unit-testing/*", reason: *flogo300unit}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: logged, ticket: DOCOPS-366, slug: tibco-flogo, version: "3.0.0", path: "connectors-user-guide/supported-flogo-connectors/oracle-database/oracle-database-call-procedure.md*", reason: *oraclemerged}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: accepted, slug: tibco-flogo, version: "2.26.7", path: "connectors-user-guide/oracle-database/oracle-database-query.md#oracle-database-sql-direct", reason: "Oracle Database SQL Direct has its own page (oracle-database/oracle-database-sql-direct.md, in toc.yml); verify expected it as a section of the Query page. Checker."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-mdm, version: "*", path: "*[ns]*", reason: "What's New, Java API references and the release-notes pages (changes in functionality, known issues) sit under their section page (tibco-mdm.md, new-features.md) instead of the menu top level; every page is in the menu (checked 25 Nov)."}
+  - {code: VERIFY_TEXT_DROPPED, decision: accepted, slug: tibco-mdm, version: "9.3.2", path: "tibco-mdm.md", reason: "The old landing page (_templates/Home.htm) text is kept as unfiled/.../_templates/Home.md; tibco-mdm.md is the guide's own landing page. No words lost (checked 25 Nov)."}
+  - {code: VERIFY_TEXT_DROPPED, decision: accepted, slug: tibco-mdm, version: "9.3.2", path: "new-features.md", reason: "The sentence is in tibco-mdm/whats-new-2/new-features-2.md and unfiled/Release-Notes/New-Features.md (checked 25 Nov)."}
+  - {code: VERIFY_TEXT_DROPPED, decision: logged, ticket: DOCOPS-366, slug: tibco-mdm, version: "9.3.2", path: "tibco-mdm/license-activation-and-configuration.md", reason: "The sentence is there with the property in code (`com.tibco.mdm.license.source in $MQ...`); the text check does not match across the code span. Checker."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-mdm-studio, version: "6.*", path: "*new-features*", reason: "Release-notes sections (changes in functionality, deprecated, migration, closed and known issues) sit under their section page instead of the menu top level; every page is in the menu (checked 25 Nov)."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-mdm-studio, version: "6.*", path: "*known-issues.md", reason: "Release-notes sections sit under their section page instead of the menu top level; every page is in the menu (checked 25 Nov)."}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-351, slug: tibco-mdm-studio, version: "5.2.0", reason: *menupath}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-351, slug: tibco-mdm-studio, version: "5.2.0", reason: *menurows}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-product-and-service-catalog-powered-by-tibco-ebx, version: "1.[01].0", reason: "Release-notes sections sit under the guide's landing page instead of the menu top level; every page is in the menu (checked 25 Nov)."}
+  - {code: VERIFY_TOC_MOVED, decision: logged, ticket: DOCOPS-386, slug: tibco-product-and-service-catalog, version: "5.1.0", reason: "Offer and Price Designer topics sit under their section page instead of the menu top level; every page is in the menu (checked 25 Nov)."}
+  - {code: VERIFY_PUBLISHED_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-fulfillment-provisioning, version: "3.9.0", reason: *tocorder}
+  - {code: VERIFY_TOC_ORDER, decision: logged, ticket: DOCOPS-386, slug: tibco-iprocess-workspace-windows, version: "11.10.0", reason: *tocorder}
+  - {code: VERIFY_TOPIC_MISSING, decision: accepted, slug: tibco-offer-and-price-engine, version: "6.0.0", path: "user-guide/features/[ib]*.md", reason: "Index and Browse are menu-only entries in the old help (no page of their own; the conversion recorded them as menu nodes). Nothing to publish."}
+  - {code: VERIFY_TOC_ENTRY_MISSING, decision: accepted, slug: tibco-offer-and-price-engine, version: "6.0.0", path: "user-guide/features/[ib]*.md#*", reason: "Index and Browse are menu-only entries in the old help; nothing to publish."}
+  - {code: VERIFY_TOPIC_MISSING, decision: accepted, slug: tibco-order-management, version: "6.0.0", path: "*/_shared/archival-service.htm", reason: "A menu-only node in the old help (_shared/archival-service.htm, no page); the archival-service pages themselves are converted (admin-guide/archival-service-dep, hotfix addendum)."}
+  - {code: VERIFY_IMAGE_MISSING, decision: accepted, slug: tibco-product-and-service-catalog, version: "5.1.0", path: "*/record-status-attribute.md", reason: "The picture is on the page (users-guide/update-resolve-relationship-tag-button_528x28.png, in the tree; checked 25 Nov); the package ships three copies of it and verify pairs another source topic. Checker."}
+  - {code: VERIFY_TOPIC_MISSING, decision: accepted, slug: tibco-product-and-service-catalog, version: "5.1.0", path: "*/Setting-up-GCP-on-GKE.md", reason: "Converted, kept under unfiled/html-OPD and unfiled/html-relnotes (in no menu in the old help either)."}
+  - {code: VERIFY_PUBLISHED_PAGE_MISSING, decision: logged, ticket: DOCOPS-346, slug: tibco-product-and-service-catalog-powered-by-tibco-ebx, version: "1.1.0", reason: *notserved}
+  - {code: VERIFY_REDIRECT_FROM_UNLISTED, decision: accepted, slug: tibco-activematrix-businessworks-plug-in-for-sap-business-technology-platform, version: "6.0.0", reason: "Three old addresses we redirect are not in the docsite sitemap; the redirects work and do no harm (as Activation Service 1.1.0, user 2026-11-21)."}
+  - {code: VERIFY_LIVE_DRIFT, decision: accepted, slug: tibco-activematrix-businessworks-plug-in-for-redis, version: "6.1.0", reason: "The live home page has one sentence ('For more new features, see...') the downloaded package does not; the live page was edited after the package was made. Not a migration loss."}
+  - {code: VERIFY_TEXT_DROPPED, decision: accepted, slug: ibi-webfocus-client, version: "9.3.[0-3]", path: "*/link-tile-8207.md", reason: "The sentence is on the page as 'Link tile target content can include WebFOCUS charts, reports...': the source carries the product name in a variable the checker reads empty. Checker, not a loss (27 Nov)."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: tibco-activematrix-bpm, version: "4.3.0", path: "*/menus-and-toolbar-elements.md#configuring-*-elements", reason: "Both headings carry these ids in a browser (checked 27 Nov); the raw HTML lacks them because the < in the titles (R002) is handled by the page script. Client-side, as noted in staging-fixes-client-side."}
+  - {code: VERIFY_REDIRECT_UNSERVED, decision: logged, ticket: DOCOPS-346, slug: tibco-activematrix-businessworks, version: "6.12.0", path: "*tibco-businessworks-container-edition/legal-and-third-party-notices.md", reason: "The Container Edition copy of the legal page is in wip but answers 404 on staging (27 Nov); it is not in the menu (the version's own legal page is, and is served). Old addresses to it land on a 404. For the AEM team, as DOCOPS-346."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.[01]", path: "*/generating-instant-insights-ibi-webfocus-designer.md#generating--insights-*", reason: "As the Hub page in 9.3.2-9.3.6: the source title has a double space where a product name was left out; the 301 map keeps it as '--', staging collapses it. The page and its heading are served."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-client, version: "9.3.0", path: "*/creating-the-workspace-for-migration.md#creating--------file-of-the-client-repository", reason: "Same kind: the source heading has spaces where product names were left out (Creating a ... file of the Client repository); the link keeps the dashes, staging collapses them. The heading is served. Checked 27 Nov."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.7", path: "*/ibi-webfocus-installation-requirements.md#*", reason: "Missing in the 25 Nov raw-HTML check; on 27 Nov all 7 anchors are on the served pages in a browser (installation requirements 2, application settings 5)."}
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: accepted, slug: ibi-webfocus-client, version: "9.3.7", path: "*/configuration-settings/application-settings.md#*", reason: "As above: present on the served page in a browser on 27 Nov."}
+  # DSML Services 9.3.8 (checked 27 Nov). Both from the source package.
+  - {code: VERIFY_PUBLISHED_ANCHOR_MISSING, decision: source, slug: ibi-webfocus-dsml-services, version: "9.3.8", path: "*webfocus-container-edition-ecs-deployment-guide.md#*", reason: "The source page (html/temp/WebFOCUS_Container_Edition.htm, a draft left in the package) is only a table of contents: 66 links to sections it never has, 17 dividers, no section text. The Markdown matches it. Checked 27 Nov."}
+  - {code: VERIFY_TOPIC_MISSING, decision: source, slug: ibi-webfocus-dsml-services, version: "9.3.8", path: "*/install-goldenKeys/dsml_intro.htm", reason: "The old menu lists install-goldenKeys/dsml_intro.htm, but the package has no such file (only dsml_920.htm and dsml_930_win.htm). Checked 27 Nov."}
+  - {code: VERIFY_TOPIC_MISSING, decision: source, slug: ibi-webfocus-reporting-server, version: "9.3.3", path: "*/adapter-admin/ms_365_dataflow_934.htm", reason: "The old menu lists adapter-admin/ms_365_dataflow_934.htm, but the package has no such file (ms_365_1-4 and ms_365_3b_conn_atts only). Checked 27 Nov."}

@@ -126,6 +126,30 @@ products:
       "6.1.0":
         - {prefix: "html/", template: "https://docs.tibco.com/pub/bctcm/6.1.0/doc/bctcm/{path}", drop_segments: 1}
         - {prefix: "tib_bctcm_client/", template: "https://docs.tibco.com/pub/bctcm/6.1.0/doc/webclient/html/{path}", drop_segments: 1}
+  # -- Phase 89 (2026-11-20, DOCOPS-322): ibi 9.3.8 packages hold two help systems,
+  # the main help (<wrapper>/html/ -> doc/html/) and the release notes
+  # (<wrapper>/en-us/ -> relnotes/en-us/), so no single derived mapping covers them
+  # and the 5 Nov maps had no page rows (App Studio, DSML) or no release notes
+  # (Client, Reporting Server). Checked against the cached sitemaps.
+  ibi-webfocus-client:
+    versions:
+      "9.3.8":
+        - {prefix: "html/", template: "https://docs.tibco.com/pub/{folder_path}/doc/{path}", drop_segments: 1}
+        - {prefix: "en-us/", template: "https://docs.tibco.com/pub/{folder_path}/relnotes/{path}", drop_segments: 1}
+  ibi-webfocus-reporting-server:
+    versions:
+      "9.3.8":
+        - {prefix: "html/", template: "https://docs.tibco.com/pub/{folder_path}/doc/{path}", drop_segments: 1}
+        - {prefix: "en-us/", template: "https://docs.tibco.com/pub/{folder_path}/relnotes/{path}", drop_segments: 1}
+  ibi-webfocus-app-studio:
+    versions:
+      "9.3.8":
+        - {prefix: "html/", template: "https://docs.tibco.com/pub/{folder_path}/doc/{path}", drop_segments: 1}
+        - {prefix: "en-us/", template: "https://docs.tibco.com/pub/{folder_path}/relnotes/{path}", drop_segments: 1}
+  ibi-webfocus-dsml-services:
+    versions:
+      # One root; derivation refused only because a stray draft page (html/temp/) is not on the old site.
+      "9.3.8": {template: "https://docs.tibco.com/pub/{folder_path}/doc/{path}", drop_segments: 1}
   # DOCOPS-365 (2026-11-17): 63 of 91 topics are on the sitemap (under the 90% bar);
   # the rest are topics copied in from other plug-ins that the old site never listed.
   tibco-activematrix-businessworks-plug-in-for-sap-business-technology-platform:

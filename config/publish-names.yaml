@@ -136,6 +136,7 @@ tibco-activematrix-businessworks-plug-in-for-trillium: tibco-bw-plugin-trillium
 tibco-activematrix-businessworks-plug-in-for-twitter: tibco-bw-plugin-twitter
 tibco-activematrix-businessworks-plug-in-for-workday: tibco-bw-plugin-workday
 tibco-businessworks-plug-in-for-ai: tibco-bw-plugin-ai
+tibco-businessworks-plug-in-for-mcp-client: tibco-bw-plugin-mcp-client
 tibco-businessworks-plug-in-for-tibco-auditsafe-for-tibco-platform: tibco-bw-plugin-tibco-auditsafe-tibco-platform
 
 # fulfillment

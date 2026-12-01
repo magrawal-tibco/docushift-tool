@@ -322,6 +322,19 @@ products:
       - {guide: "User Guide", chapter: "Log Management", depth: 1, versions: ["6.0.2"]}
       - {guide: "User Guide", chapter: "Error Codes", depth: 1, versions: ["6.0.2"]}
 
+  # New product 23 Nov (Δ3, missed by the catalog): AI-assisted grouping, laid out as its
+  # sibling the AI plug-in 6.0.2. 52 small topics (none over 5 KB).
+  tibco-businessworks-plug-in-for-mcp-client:
+    depth:
+      # Installation, one page per chapter (requirements, install, uninstall, troubleshooting).
+      - {guide: "Installation", depth: 2, versions: ["5.0.0"]}
+      # User Guide: every chapter one page (the palette has one activity).
+      - {guide: "User Guide", chapter: "Getting Started", depth: 1, versions: ["5.0.0"]}
+      - {guide: "User Guide", chapter: "Deploying Applications", depth: 1, versions: ["5.0.0"]}
+      - {guide: "User Guide", chapter: "MCP Client Palette", depth: 1, versions: ["5.0.0"]}
+      - {guide: "User Guide", chapter: "Working with Sample Projects", depth: 1, versions: ["5.0.0"]}
+      - {guide: "User Guide", chapter: "Log Management", depth: 1, versions: ["5.0.0"]}
+
   # Pinned, but neither has a convert-eligible version on disk yet, so the pin first
   # takes effect the run after they are converted.
   tibco-datasynapse-gridserver-manager:
