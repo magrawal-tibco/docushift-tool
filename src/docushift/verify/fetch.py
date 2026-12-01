@@ -75,6 +75,7 @@ class Fetcher:
         self.cache_dir = cache_dir
         self.timeout = float(crawl.get("timeout_seconds", 30))
         self.throttle = Throttle.from_crawl(crawl)
+        #: Set per version by `--refresh-rebuilt` (Phase 95).
         self.refresh = refresh
         self.workers = max(1, int(workers or 1))
         self.requests = 0
@@ -107,10 +108,22 @@ class Fetcher:
         folder = self.cache_dir / name[:2]
         return folder / f"{name}.json", folder / f"{name}.bin"
 
-    def get(self, url: str) -> Fetched:
+    def cached_at(self, url: str) -> float | None:
+        """When `url` was last stored in the cache (epoch seconds), or None (Phase 95)."""
+        meta_path, _ = self._paths(url)
+        try:
+            return meta_path.stat().st_mtime
+        except OSError:
+            return None
+
+    def get(self, url: str, fresh: bool | None = None) -> Fetched:
+        """`url`, from the cache unless refreshing. `fresh` overrides the run's `refresh`
+        for this one URL (Phase 95: only the pages that changed); either way a URL is
+        fetched at most once per run, and one not cached is always fetched."""
         meta_path, body_path = self._paths(url)
+        want = self.refresh if fresh is None else fresh
         with self._lock:
-            from_cache = not self.refresh or url in self._fresh
+            from_cache = not want or url in self._fresh
         if from_cache and meta_path.is_file() and body_path.is_file():
             try:
                 meta = json.loads(meta_path.read_text(encoding="utf-8"))

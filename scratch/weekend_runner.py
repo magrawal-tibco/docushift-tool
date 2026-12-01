@@ -4,9 +4,8 @@ Two kinds of lane, each one process the user starts with `nohup`:
 
   merges        one merge to `wip` at a time from cache/weekend/merge-queue.csv, by PR
                 with a standard merge commit (never a push to wip, never a branch delete).
-                After each: staging probed every 15 min; the next merge once the build has
-                started and at least 45 min have passed. No version updated at all after
-                4 h = dropped: the lane stops and writes cache/weekend/ALERT.txt.
+                One every 45 min on schedule (user, 22 Nov), built or not; staging probed every
+                15 min and logged; nothing updated 4 h after a merge -> cache/weekend/ALERT.txt.
   checks-tibco  verify batches from cache/weekend/checks-tibco.txt, in order, through
   checks-ibi    scratch/overnight.sh, each once the merges it waits for are live.
 
@@ -43,6 +42,7 @@ STATE = WEEKEND / "state.json"
 QUEUE = WEEKEND / "merge-queue.csv"
 ALERT = WEEKEND / "ALERT.txt"
 TICK = 15 * 60
+PROBE_LIMIT = 20 * 60          # a stuck staging request must not hold the merges (22 Nov)
 MIN_GAP = timedelta(minutes=45)
 DROPPED_AFTER = timedelta(hours=4)
 LIVE_WATCH = timedelta(hours=12)       # keep probing a started merge until live, at most this long
@@ -148,7 +148,11 @@ def gate_open(row: dict) -> bool:
 def wip_has_everything(repo: str) -> bool:
     """`wip` already holds what content-fix brings: their merge equals wip's tree."""
     git(repo, "fetch", "-q", "origin")
-    out = subprocess.run(["git", "-C", repo, "merge-tree", "--write-tree", "origin/wip", "origin/content-fix"],
+    base = "origin/wip"
+    f = WEEKEND / f"stepwise-{Path(repo).name}.json"
+    if f.exists():
+        base = json.loads(f.read_text(encoding="utf-8"))["base"]
+    out = subprocess.run(["git", "-C", repo, "merge-tree", "--write-tree", base, "origin/content-fix"],
                          capture_output=True, text=True)
     if out.returncode:
         raise RuntimeError("merge of origin/wip and origin/content-fix conflicts: stop and report")
@@ -179,8 +183,13 @@ def open_and_merge(repo: str, head: str, title: str, body: str) -> str:
 
 def probe(repo: str, sha: str, base: str) -> dict:
     """stg_probe_merge.py, one page per version: counts per state."""
-    out = run([sys.executable, str(ROOT / "scratch/stg_probe_merge.py"), repo, sha, "--base", base,
-               "--pages", "1"], cwd=ROOT, check=False)
+    try:
+        out = subprocess.run([sys.executable, str(ROOT / "scratch/stg_probe_merge.py"), repo, sha, "--base", base,
+                              "--pages", "1"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                             errors="replace", timeout=PROBE_LIMIT).stdout
+    except subprocess.TimeoutExpired:
+        log(f"probe of {Path(repo).name} {sha[:8]} took over {PROBE_LIMIT // 60} min; skipped this round")
+        return {}
     counts: dict[str, int] = {}
     for line in out.splitlines():
         m = re.match(r"(UPDATED|OLD|MIXED|UNSURE|NOT SERVED)\s", line)
@@ -216,7 +225,16 @@ def next_merge(row: dict, merges: dict) -> tuple[str, str, str, str] | None:
             return (branch, f"Step {steps_done + 1} from content-fix: {label.group(1)[:80] if label else ''}",
                     f"Phase 92: content-fix reaches wip in FOCUS-sized steps.\n\n{out.strip()}",
                     f"{rid}#{steps_done + 1}")
-        # Every step merged; the ordinary PR brings content-fix's history and changes nothing.
+        # Every step merged: a merge commit of wip and content-fix with wip's own tree, by PR
+        # (GitHub's own merge of content-fix would conflict where content-fix renamed folders).
+        branch = f"stepwise/{Path(repo).name}-final"
+        if DRY:
+            return branch, "Merge content-fix into wip (steps complete)", "", f"{rid}#final"
+        out = run([sys.executable, str(ROOT / "scratch/stepwise_merge.py"), repo, "--final", branch], cwd=ROOT)
+        log(out.strip())
+        return (branch, f"Merge content-fix into wip: {Path(repo).name} steps complete",
+                "Phase 92: every step is on wip; this merge records content-fix's history and changes no file.",
+                f"{rid}#final")
     return ("content-fix", f"Merge content-fix into wip ({row.get('note') or Path(repo).name})",
             "Fixes on content-fix, merged by PR (weekend schedule 21-23 Nov).", f"{rid}#final")
 
@@ -237,6 +255,9 @@ def lane_merges(once: bool) -> None:
             at = datetime.fromisoformat(m["at"])
             if m.get("started") and now() - at > LIVE_WATCH:
                 continue
+            # once a build has started, re-probe at most hourly (big repos take minutes per probe)
+            if m.get("started") and m.get("probed") and now() - datetime.fromisoformat(m["probed"]) < timedelta(hours=1):
+                continue
             counts = probe(m["repo"], m["sha"], m["base"])
             m["probe"], m["probed"] = counts, now().isoformat()
             total = sum(counts.values())
@@ -246,15 +267,12 @@ def lane_merges(once: bool) -> None:
             if total and counts.get("UPDATED") == total:
                 m["live"] = now().isoformat()
                 log(f"{key}: live ({total} versions)")
-            if not m.get("started"):
-                if now() - at >= DROPPED_AFTER:
-                    state["stopped"] = f"{key} dropped: nothing updated {DROPPED_AFTER} after the merge {counts}"
-                    alert(state["stopped"] + " -- ask Digital Platform to re-trigger, then clear 'stopped'")
-                    state["merges"] = merges
-                    save_lane("merges", state)
-                    return
-                waiting = key
-            elif now() - at < MIN_GAP:
+            # On schedule (user, 22 Nov): the next merge goes MIN_GAP after this one, built or not.
+            # A merge with nothing updated after DROPPED_AFTER is alerted once, and the lane goes on.
+            if not m.get("started") and now() - at >= DROPPED_AFTER and not m.get("alerted"):
+                m["alerted"] = now().isoformat()
+                alert(f"{key}: nothing updated {DROPPED_AFTER} after the merge {counts} -- ask Digital Platform to re-trigger")
+            if now() - at < MIN_GAP:
                 waiting = key
         state["merges"] = merges
         save_lane("merges", state)
@@ -319,8 +337,9 @@ def live_enough(ids: list[str]) -> bool:
         for key, m in recs.items():
             if not key.startswith(f"{rid}#") or m["sha"] in ("nochange", "DRY"):
                 continue
-            started = m.get("started")
-            if not m.get("live") and not (started and now() - datetime.fromisoformat(started) >= LIVE_ENOUGH):
+            # Checks start once the merge is live, or LIVE_ENOUGH after the merge itself (user, 22 Nov:
+            # on schedule, not waiting for staging).
+            if not m.get("live") and now() - datetime.fromisoformat(m["at"]) < LIVE_ENOUGH:
                 return False
     return True
 

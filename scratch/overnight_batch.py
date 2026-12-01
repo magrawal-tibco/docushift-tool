@@ -32,7 +32,13 @@ def main() -> None:
     ap.add_argument("--all-versions", action="store_true")
     ap.add_argument("--recheck", action="store_true")
     ap.add_argument("--exclude-product", action="append", default=[])
+    # Phase 95 (user, 26 Nov): English only for now, and a version fetched again only when
+    # staging rebuilt it. --all-locales / --full-refresh write the old line.
+    ap.add_argument("--all-locales", action="store_true", help="check every language (default en-us only)")
+    ap.add_argument("--full-refresh", action="store_true", help="--refresh instead of --refresh-rebuilt")
     a = ap.parse_args()
+    head = "verify" if a.all_locales else "--locale en-us verify"
+    fetch = "--refresh" if a.full_refresh else "--refresh-rebuilt"
 
     with open(ROOT / "config" / "versions.csv", encoding="utf-8-sig", newline="") as fh:
         rows = [r for r in csv.DictReader(fh)
@@ -54,12 +60,12 @@ def main() -> None:
             if a.all_versions:
                 for r in versions[:-1]:          # the newest is Stage 1's
                     if a.recheck or r["_verify_status"] in LEFT:
-                        lines.append(f"verify --target-dir {a.target} --product {slug} --version {r['version']} --refresh")
+                        lines.append(f"{head} --target-dir {a.target} --product {slug} --version {r['version']} {fetch}")
                         counts[family] += 1
             elif a.recheck or versions[-1]["_verify_status"] in LEFT:
                 # The exact version, not --latest-only: the newest published one may be on
                 # Karan's remove list, and --latest-only would still pick it.
-                lines.append(f"verify --target-dir {a.target} --product {slug} --version {versions[-1]['version']} --refresh")
+                lines.append(f"{head} --target-dir {a.target} --product {slug} --version {versions[-1]['version']} {fetch}")
                 counts[family] += 1
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text("\n".join(lines) + "\n", encoding="utf-8")

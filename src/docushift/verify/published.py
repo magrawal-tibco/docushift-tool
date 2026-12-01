@@ -30,6 +30,7 @@ import hashlib
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -120,6 +121,21 @@ def _is_served(soup: BeautifulSoup, url: str) -> bool:
     return bool(served) and served.endswith(wanted)
 
 
+_LAST_PUBLISHED = re.compile(r"[Pp]ublished(?:\s|:|<[^>]{0,80}>){0,8}([A-Z][a-z]{2}) (\d{1,2}), (\d{4})")
+_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def last_published(fetched_html: str) -> date | None:
+    """The page's "Last published" day ("Nov 20, 2026"), or None (Phase 95)."""
+    found = _LAST_PUBLISHED.search(fetched_html)
+    if not found or found.group(1) not in _MONTHS:
+        return None
+    try:
+        return date(int(found.group(3)), _MONTHS.index(found.group(1)) + 1, int(found.group(2)))
+    except ValueError:
+        return None
+
+
 def is_page(fetched_html: str, url: str) -> bool:
     """Did the server send *this* page, not its home-page fallback?"""
     return _is_served(_main_soup(fetched_html), url)
@@ -156,11 +172,14 @@ class VersionCheck:
     pages: dict[str, PageCheck] = field(default_factory=dict)
 
 
-def check(fetcher: Fetcher, urls: list[str] | str, toc: Node, folder: Path) -> VersionCheck:
+def check(fetcher: Fetcher, urls: list[str] | str, toc: Node, folder: Path,
+          changed: set[str] | None = None) -> VersionCheck:
     """B1-B4 for one published version folder. `toc` is its `toc.yml`, keyed by repo path.
 
     `urls` are the entry points to try for the menu (`entry_urls`); the first one
-    that is really served and carries a menu is used.
+    that is really served and carries a menu is used. `changed` (Phase 95): the
+    folder-relative files changed since the last check; only those pages and
+    pictures are fetched again, the rest read from the cache. None: the run's rule.
     """
     candidates = [urls] if isinstance(urls, str) else list(urls)
     result = VersionCheck(candidates[0] if candidates else "")
@@ -202,13 +221,13 @@ def check(fetcher: Fetcher, urls: list[str] | str, toc: Node, folder: Path) -> V
             return PageCheck(page, "", status="unmatched")
         own = own_url(href, folder.name, page)
         if own and own != href and shared[" ".join(texts.words(row.title))] > 1:
-            first = _page(fetcher, page, own, folder, check_title=False)
+            first = _page(fetcher, page, own, folder, check_title=False, changed=changed)
             if first.status == "ok":
                 return first
         # At its own address the page is the right one, whatever its served title.
-        checked = _page(fetcher, page, href, folder, check_title=href != own)
+        checked = _page(fetcher, page, href, folder, check_title=href != own, changed=changed)
         if checked.status == "mismatched":
-            retry = _page(fetcher, page, own, folder, check_title=False) if own else None
+            retry = _page(fetcher, page, own, folder, check_title=False, changed=changed) if own else None
             checked = retry if retry is not None and retry.status == "ok" else PageCheck(page, "", status="unmatched")
         return checked
 
@@ -250,9 +269,10 @@ def same_title(served: str, expected: str) -> bool:
     return not a or not b or f" {a} " in f" {b} " or f" {b} " in f" {a} "
 
 
-def _page(fetcher: Fetcher, page: str, url: str, folder: Path, check_title: bool = True) -> PageCheck:
+def _page(fetcher: Fetcher, page: str, url: str, folder: Path, check_title: bool = True,
+          changed: set[str] | None = None) -> PageCheck:
     out = PageCheck(page, url)
-    fetched = fetcher.get(url)
+    fetched = fetcher.get(url, fresh=None if changed is None else page in changed)
     if fetched.refused:  # Phase 85: turned away, so not checked -- not "not served"
         out.status = "refused"
         return out
@@ -311,7 +331,8 @@ def _page(fetcher: Fetcher, page: str, url: str, folder: Path, check_title: bool
         if img is None:
             out.broken_images.append(f"{rel}: not on the served page")
             continue
-        got = fetcher.get(urljoin(url, str(img.get("src"))))
+        got = fetcher.get(urljoin(url, str(img.get("src"))),
+                          fresh=None if changed is None else rel in changed)
         if got.refused:
             out.refused_images.append(f"{rel}: HTTP {got.status}")
         elif not got.ok:

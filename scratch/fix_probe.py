@@ -4,6 +4,7 @@ Only the pages a fix commit changed, each fetched once from staging, checked for
 
   r005   MadCap tags: the article is not empty (has text beyond its title) and shows no `madcap:`
   r007   API links: links into `/resources/api-references/`, none to `...-userdocs-resources/`
+  r008   heading levels: the article is not empty (AEM served skip-level pages title-only)
   any    the page is served and its "Last published" date is on or after the fix's commit day
 
     python scratch/fix_probe.py add <repo> <check> <commit> [<commit> ...]   # list the pages
@@ -22,6 +23,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime
 from html import unescape
@@ -31,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / "cache/weekend/fix-pages.csv"
 RESULTS = ROOT / "cache/weekend/fix-results.csv"
 FIELDS = ["repo", "check", "commit", "day", "path", "url"]
-DATE = re.compile(r"(?:Last [Pp]ublished|Published)[^A-Za-z0-9]{0,40}([A-Z][a-z]{2} \d{1,2}, \d{4})")
+DATE = re.compile(r"[Pp]ublished(?:\s|:|<[^>]{0,80}>){0,8}([A-Z][a-z]{2} \d{1,2}, \d{4})")
 UA = {"User-Agent": "docs-migration-check/1.0"}
 
 
@@ -43,7 +45,8 @@ def git(repo: str, *args: str) -> str:
 def url_of(repo: str, path: str) -> str:
     host = "https://stg-docs.ibi.com" if "ibi-docs-aem" in repo.replace("\\", "/") else "https://stg-docs.tibco.com"
     parts = path.split("/")
-    return f"{host}/us/en/{'/'.join(parts[1:])[:-3]}.html"
+    # Staging serves page addresses in lower case (verify.published.own_url).
+    return f"{host}/us/en/{'/'.join(parts[1:])[:-3].lower()}.html"
 
 
 def add(repo: str, check: str, commits: list[str]) -> None:
@@ -71,6 +74,7 @@ def add(repo: str, check: str, commits: list[str]) -> None:
 
 
 def fetch(url: str) -> tuple[int, str]:
+    url = urllib.parse.quote(url, safe=":/#?=&%")
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             return r.status, r.read().decode("utf-8", "replace")
@@ -101,6 +105,10 @@ def judge(row: dict, status: int, html: str) -> tuple[str, str]:
         text = article_text(html)
         if "madcap:" in html.lower():
             return "FAIL", "madcap: still in the page"
+        if len(text) < 300:
+            return "FAIL", f"article looks empty ({len(text)} characters)"
+    elif check == "r008":
+        text = article_text(html)
         if len(text) < 300:
             return "FAIL", f"article looks empty ({len(text)} characters)"
     elif check == "r007":

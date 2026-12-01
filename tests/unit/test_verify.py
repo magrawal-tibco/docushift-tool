@@ -225,7 +225,8 @@ class FakeFetcher:
     def __init__(self, pages: dict[str, tuple[int, bytes]]) -> None:
         self.pages, self.requests = pages, 0
 
-    def get(self, url: str) -> Fetched:
+    def get(self, url: str, fresh: bool | None = None) -> Fetched:
+        self.fresh_asked = [*getattr(self, "fresh_asked", []), (url, fresh)]
         status, body = self.pages.get(url, (200, _served("").encode()))  # the home-page fallback
         return Fetched(url, status, body)
 
@@ -1307,7 +1308,7 @@ def test_a_product_moved_to_its_publish_name_is_read_at_the_short_url(config, st
     asked: list[str] = []
 
     class Recording(FakeFetcher):
-        def get(self, url: str) -> Fetched:
+        def get(self, url: str, fresh: bool | None = None) -> Fetched:
             asked.append(url)
             return super().get(url)
 
@@ -1335,7 +1336,7 @@ class SlowFetcher(FakeFetcher):
         self.running = self.most = 0
         self._lock = threading.Lock()
 
-    def get(self, url: str) -> Fetched:
+    def get(self, url: str, fresh: bool | None = None) -> Fetched:
         with self._lock:
             self.asked.append(url)
             self.running += 1
@@ -1590,3 +1591,128 @@ def test_the_refused_finding_is_a_warning() -> None:
     from docushift.reporting.findings import REGISTRY, Severity
 
     assert REGISTRY["VERIFY_PUBLISHED_PAGE_REFUSED"].severity is Severity.WARNING
+
+
+# -- Phase 95: refetch only what staging rebuilt, or what changed ----------------
+
+
+def test_fresh_overrides_the_runs_refresh_for_one_url(tmp_path: Path, monkeypatch) -> None:
+    url = "https://stg.example.com/p.html"
+    assert _offline(tmp_path, monkeypatch).cached_at(url) is None
+    _offline(tmp_path, monkeypatch).get(url)
+    assert _offline(tmp_path, monkeypatch).cached_at(url) is not None
+
+    refreshing = _offline(tmp_path, monkeypatch, refresh=True)
+    refreshing.get(url, fresh=False)
+    assert refreshing.requests == 0
+    plain = _offline(tmp_path, monkeypatch)
+    plain.get(url, fresh=True)
+    plain.get(url, fresh=True)  # once per run, as with --refresh
+    assert plain.requests == 1
+
+
+def test_a_url_not_cached_is_fetched_even_when_not_fresh(tmp_path: Path, monkeypatch) -> None:
+    fetcher = _offline(tmp_path, monkeypatch)
+    fetcher.get("https://stg.example.com/new.html", fresh=False)
+    assert fetcher.requests == 1
+
+
+def test_the_last_published_day_is_read_from_the_page() -> None:
+    html = '<span class="label">Last published</span> <span class="v">Nov 20, 2026</span>'
+    assert str(published.last_published(html)) == "2026-11-20"
+    assert published.last_published("<p>no date here</p>") is None
+
+
+def test_only_changed_pages_and_pictures_are_fetched_fresh(tmp_path: Path) -> None:
+    folder = tmp_path / "online-help" / "1-0-0"
+    _png(folder / "images/a.png", b"repo bytes")
+    (folder / "one.md").write_text("# One\n\n![A](images/a.png)\n", encoding="utf-8")
+    (folder / "two.md").write_text("# Two\n\nText.\n", encoding="utf-8")
+    menu = (_item("One", "/us/en/prod/online-help/1-0-0/one.html")
+            + _item("Two", "/us/en/prod/online-help/1-0-0/two.html"))
+    one, two = (f"{BASE}/us/en/prod/online-help/1-0-0/{n}.html" for n in ("one", "two"))
+    picture = f"{BASE}/content/dam/ibi/us/en/prod/online-help/1-0-0/images/a.png"
+    fetcher = FakeFetcher({
+        VERSION: (200, _served("", menu=menu).encode()),
+        one: (200, _served("/one", f"<img src='{picture}'>", menu, title="One").encode()),
+        two: (200, _served("/two", "<p>Text.</p>", menu, title="Two").encode()),
+        picture: (200, b"repo bytes"),
+    })
+
+    published.check(fetcher, VERSION, root([Node("One", "one.md"), Node("Two", "two.md")]), folder,
+                    changed={"two.md", "images/a.png"})
+
+    asked = dict(fetcher.fresh_asked)
+    assert (asked[VERSION], asked[one], asked[two], asked[picture]) == (None, False, True, True)
+
+
+class _Dated:
+    """A fetcher whose landing page says when it was published, and when the cache had it."""
+
+    def __init__(self, published_on: str | None, cached: float | None) -> None:
+        self.refresh, self.published_on, self.cached = False, published_on, cached
+
+    def cached_at(self, url: str) -> float | None:
+        return self.cached
+
+    def get(self, url: str, fresh: bool | None = None) -> Fetched:
+        date = f"<span>Last published</span><span>{self.published_on}</span>" if self.published_on else ""
+        return Fetched(url, 200, _served("/home", date, _item("Guide", "/g.html")).encode())
+
+
+def _choose(tmp_path: Path, fetcher, changed_only: bool = False, last: dict | None = None):
+    from types import SimpleNamespace
+
+    from docushift.verify.driver import VersionResult
+
+    folder_path = tmp_path / "prod" / "online-help" / "1-0-0"
+    folder_path.mkdir(parents=True, exist_ok=True)
+    (folder_path / "toc.yml").write_text("docs:\n- title: Guide\n  url: home.md\n", encoding="utf-8")
+    folder = SimpleNamespace(path=folder_path, locale="en-us", folder_name="prod", doc_class="online-help",
+                             segment="1-0-0", slug="prod")
+    state = SimpleNamespace(verify_latest=lambda: {("prod", "1.0.0"): last} if last else {})
+    verifier = Verifier(None, None, state, tmp_path, FindingsRun("verify"), fetcher=fetcher,
+                        refresh_rebuilt=True, changed_only=changed_only)
+    result = VersionResult(folder)
+    return verifier._choose_refresh(result, folder, "1.0.0", BASE), result
+
+
+def test_a_version_not_rebuilt_since_the_cache_is_read_from_the_cache(tmp_path: Path) -> None:
+    import datetime
+
+    cached = datetime.datetime(2026, 11, 22, 10).timestamp()
+    fetcher = _Dated("Nov 20, 2026", cached)
+    _, result = _choose(tmp_path, fetcher)
+    assert fetcher.refresh is False and result.fetch_note.startswith("from cache")
+
+    fetcher = _Dated("Nov 22, 2026", cached)  # rebuilt the same day: fetched again, to be safe
+    _choose(tmp_path, fetcher)
+    assert fetcher.refresh is True
+
+    for unknown in (_Dated(None, cached), _Dated("Nov 20, 2026", None)):
+        _choose(tmp_path, unknown)
+        assert unknown.refresh is True
+
+
+def test_changed_only_falls_back_to_the_whole_version_without_a_recorded_commit(tmp_path: Path) -> None:
+    fetcher = _Dated("Nov 25, 2026", None)
+    changed, result = _choose(tmp_path, fetcher, changed_only=True)
+    assert changed is None and fetcher.refresh is True and result.fetch_note.startswith("fetched again")
+
+
+def test_a_commit_since_the_cache_means_fetch_again_though_the_landing_day_is_old(tmp_path: Path,
+                                                                                    monkeypatch) -> None:
+    import datetime
+
+    from docushift.verify import driver
+
+    cached = datetime.datetime(2026, 11, 22, 10).timestamp()
+    monkeypatch.setattr(driver, "_last_commit_time", lambda path: cached - 3600)  # within the build lag
+    fetcher = _Dated("Nov 13, 2026", cached)
+    _, result = _choose(tmp_path, fetcher)
+    assert fetcher.refresh is True and "committed" in result.fetch_note
+
+    monkeypatch.setattr(driver, "_last_commit_time", lambda path: cached - 5 * 24 * 3600)
+    fetcher = _Dated("Nov 13, 2026", cached)
+    _choose(tmp_path, fetcher)
+    assert fetcher.refresh is False

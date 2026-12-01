@@ -15,6 +15,7 @@ message for the reviewer to reconcile.
 
 from __future__ import annotations
 
+import datetime
 import filecmp
 import re
 import subprocess
@@ -115,6 +116,8 @@ class VersionResult:
     #: Link targets checked on staging, and each served page's URL, for the anchor list.
     anchor_targets: list = field(default_factory=list)
     staging_urls: dict[str, str] = field(default_factory=dict)
+    #: Phase 95: how staging was read this time (fetched again, cache, changed pages).
+    fetch_note: str = ""
 
     @property
     def outcome(self) -> str:
@@ -126,8 +129,12 @@ class Verifier:
                  fetcher: Fetcher | None = None, base_url: str = "", live_sample: int = 0,
                  triaged: list[triage.Entry] | None = None, base_urls: dict[str, str] | None = None,
                  repair_states: dict[tuple[str, str, str], str] | None = None,
-                 redirect_sample: int = 0, seed: int = 0) -> None:
+                 redirect_sample: int = 0, seed: int = 0, refresh_rebuilt: bool = False,
+                 changed_only: bool = False) -> None:
         self.cfg, self.catalog, self.state = cfg, catalog, state
+        #: Phase 95: fetch a version again only when staging rebuilt it since the cache
+        #: had it; and then, with `changed_only`, only the pages changed since its last check.
+        self.refresh_rebuilt, self.changed_only = refresh_rebuilt, changed_only
         self.target, self.findings = target, findings
         self.fetcher, self.base_url, self.live_sample = fetcher, base_url, live_sample
         self.triaged = triaged or []
@@ -308,11 +315,12 @@ class Verifier:
 
         # Phase 60: both 301 maps, every run; a sample of their rows followed.
         host = self.base_url or self.base_urls.get(product.bu, "")
+        changed = self._choose_refresh(result, folder, number, host)
         self._redirect_maps(result, folder, number, outmap, key_of, extracted, selector, chrome, host)
 
         # B: staging, against the product's own business unit's site.
         if self.fetcher is not None and host:
-            self._published(result, folder, rows, host)
+            self._published(result, folder, rows, host, changed)
             result.scope += "+staging"
 
         # C: a sample of the live site.
@@ -440,13 +448,83 @@ class Verifier:
         for picture in pictures.broken(new):
             self._record(result, "VERIFY_IMAGE_MISSING", folder, page, f"{picture.src} not in the tree")
 
-    def _published(self, result: VersionResult, folder: VersionFolder, rows, host: str) -> None:
+    def _choose_refresh(self, result: VersionResult, folder: VersionFolder, number: str,
+                        host: str) -> set[str] | None:
+        """Phase 95: set the fetcher's rule for this version; the changed files, or None.
+
+        Without `refresh_rebuilt` the run's own `--refresh` stands. With it, the landing
+        page is fetched fresh and its "Last published" day compared with the day the
+        cache last stored it: rebuilt on or after that day (or no date, or nothing
+        cached) means fetch again, otherwise the cache. With `changed_only` too, a
+        rebuilt version fetches again only the files changed since its last check.
+        """
+        if self.fetcher is None or not self.refresh_rebuilt:
+            return None  # the run's own `--refresh` stands
+        self.fetcher.refresh = False  # the run's rule with --refresh-rebuilt, until decided
+        toc = _toc_tree(folder.path / "toc.yml")
+        if toc is None or not host:
+            return None
+        rebuilt, why = True, "not served"
+        for url in published.entry_urls(host, folder.locale, folder.folder_name, folder.doc_class,
+                                        folder.segment, toc):
+            before = self.fetcher.cached_at(url)
+            got = self.fetcher.get(url, fresh=True)
+            if not (got.ok and published.is_page(got.text, url)):
+                continue
+            day = published.last_published(got.text)
+            if before is None:
+                why = "nothing cached"
+            elif day is None:
+                why = "no Last published date"
+            else:
+                cached = datetime.date.fromtimestamp(before)
+                rebuilt = day >= cached
+                why = f"published {day}, cached {cached}"
+                # "Last published" is per page: a fix to one page can leave the landing
+                # page's day alone. A commit to the folder since the cache (less the days a
+                # staging build can lag) means fetch again too.
+                committed = _last_commit_time(folder.path)
+                if not rebuilt and committed is not None and committed >= before - BUILD_LAG_SECONDS:
+                    rebuilt = True
+                    why = f"committed {datetime.date.fromtimestamp(committed)}, cached {cached}"
+            break
+        self.fetcher.refresh = rebuilt
+        if not rebuilt:
+            result.fetch_note = f"from cache ({why})"
+            return None
+        if self.changed_only:
+            changed = self._changed_since_check(folder, number)
+            if changed is not None:
+                result.fetch_note = f"{len(changed)} changed file(s) fetched again ({why})"
+                return changed
+        result.fetch_note = f"fetched again ({why})"
+        return None
+
+    def _changed_since_check(self, folder: VersionFolder, number: str) -> set[str] | None:
+        """Folder-relative files changed in git since this version's last check, or None
+        when there is no recorded commit to compare with."""
+        last = (self.state.verify_latest().get((folder.slug, number)) or {}) if self.state else {}
+        commit = str(last.get("commit_id") or "")
+        same = last.get("target") and Path(str(last["target"])).resolve() == folder.path.resolve()
+        if not commit or not same:
+            return None
+        try:
+            done = subprocess.run(["git", "-C", str(folder.path), "diff", "--name-only", "--relative",
+                                   f"{commit}..HEAD", "--", "."], capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if done.returncode != 0:
+            return None
+        return {line.strip() for line in done.stdout.splitlines() if line.strip()}
+
+    def _published(self, result: VersionResult, folder: VersionFolder, rows, host: str,
+                   changed: set[str] | None = None) -> None:
         toc = _toc_tree(folder.path / "toc.yml")
         if toc is None:
             return
         urls = published.entry_urls(host, folder.locale, folder.folder_name, folder.doc_class,
                                     folder.segment, toc)
-        checked = published.check(self.fetcher, urls, toc, folder.path)
+        checked = published.check(self.fetcher, urls, toc, folder.path, changed=changed)
         if not checked.reachable:
             if checked.refused:  # Phase 85: staging turned us away; nothing was compared
                 self._record(result, "VERIFY_PUBLISHED_PAGE_REFUSED", folder, "",
@@ -613,6 +691,25 @@ def _index_links(index: Path) -> set[str]:
 def _number(product, segment: str) -> str | None:
     """The catalog's version for a published segment (`9-3-8` -> `9.3.8`), or None."""
     return next((v for v in (product.versions if product else {}) if version_segment(v) == segment), None)
+
+
+#: Phase 95: how long after a commit staging may still be building it.
+BUILD_LAG_SECONDS = 2 * 24 * 3600
+
+
+def _last_commit_time(path: Path) -> float | None:
+    """When the folder last changed in git, on the checked-out branch or `origin/wip`
+    (what staging builds), whichever is later; None outside git."""
+    times = []
+    for ref in ("HEAD", "origin/wip"):
+        try:
+            done = subprocess.run(["git", "-C", str(path), "log", "-1", "--format=%ct", ref, "--", "."],
+                                  capture_output=True, text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if done.returncode == 0 and done.stdout.strip().isdigit():
+            times.append(float(done.stdout.strip()))
+    return max(times) if times else None
 
 
 def _commit(path: Path) -> str:

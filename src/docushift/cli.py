@@ -3394,6 +3394,12 @@ VERIFY_STATUSES = ("not-verified", "stale", "lost", "issues", "logged", "explain
 @click.option("--base-url", default=None,
               help="Staging host for this run; default publishing.yaml's verify_base_urls by BU.")
 @click.option("--refresh", is_flag=True, help="Fetch again what cache/verify/ already holds.")
+@click.option("--refresh-rebuilt", is_flag=True,
+              help="Phase 95: fetch a version again only when staging's 'Last published' day is on or "
+                   "after the day the cache last read it; otherwise read it from cache/verify/.")
+@click.option("--changed-only", is_flag=True,
+              help="Phase 95, with --refresh-rebuilt: in a rebuilt version, fetch again only the pages and "
+                   "pictures changed in git since its last check. For re-checks after our own merges.")
 @click.option("--workers", type=click.IntRange(min=1), default=None,
               help="Pages fetched at once. Defaults to docsite.yaml's verify.max_concurrent_requests (6).")
 @click.option("--dry-run", is_flag=True, help="List the versions this wave would verify, and stop.")
@@ -3401,7 +3407,8 @@ VERIFY_STATUSES = ("not-verified", "stale", "lost", "issues", "logged", "explain
               help="Re-apply verify-triage.yaml to every version's latest stored findings; no request.")
 @click.pass_context
 def verify(ctx, target_dir, product, version, bu, family, latest_only, statuses, limit, skip_published,
-           live_sample, redirect_sample, seed, base_url, refresh, workers, dry_run, retriage) -> None:
+           live_sample, redirect_sample, seed, base_url, refresh, refresh_rebuilt, changed_only, workers,
+           dry_run, retriage) -> None:
     """Prove nothing was lost: old pages vs published pages vs staging (Phases 55, 58).
 
     For every selected published online-help version: each old page's topic, text
@@ -3451,6 +3458,10 @@ def verify(ctx, target_dir, product, version, bu, family, latest_only, statuses,
         return
     if target_dir is None:
         raise click.UsageError("--target-dir is required (except with --retriage).")
+    if changed_only and not refresh_rebuilt:
+        raise click.UsageError("--changed-only goes with --refresh-rebuilt.")
+    if refresh and refresh_rebuilt:
+        raise click.UsageError("--refresh and --refresh-rebuilt: choose one.")
     if seed is None:
         seed = random.SystemRandom().randrange(1_000_000)
     hosts = {} if skip_published else cfg.verify_base_urls()
@@ -3478,7 +3489,8 @@ def verify(ctx, target_dir, product, version, bu, family, latest_only, statuses,
     repair_states = {key: row["state"] for key, row in state.repair_rows().items()}
     verifier = Verifier(cfg, manager.load(), state, target_dir, findings, fetcher=fetcher, base_url=base,
                         live_sample=live_sample, triaged=triaged, base_urls=hosts, repair_states=repair_states,
-                        redirect_sample=redirect_sample, seed=seed)
+                        redirect_sample=redirect_sample, seed=seed, refresh_rebuilt=refresh_rebuilt,
+                        changed_only=changed_only)
     folders = verifier.selection(product, version, bu=bu, family=family, latest_only=latest_only,
                                  statuses=status_of, wanted=tuple(statuses), limit=limit,
                                  locale=cfg.locale if ctx.parent.params.get("locale") else None)
@@ -3512,7 +3524,8 @@ def verify(ctx, target_dir, product, version, bu, family, latest_only, statuses,
                 own, verifier.catalog, own_state, target_dir, own_findings, fetcher=fetcher, base_url=base,
                 live_sample=live_sample, triaged=triaged, base_urls=hosts,
                 repair_states={k: row["state"] for k, row in own_state.repair_rows().items()},
-                redirect_sample=redirect_sample, seed=seed))
+                redirect_sample=redirect_sample, seed=seed, refresh_rebuilt=refresh_rebuilt,
+                changed_only=changed_only))
         return runs[key]
 
     where = base or ", ".join(f"{b}: {h}" for b, h in sorted(hosts.items())) or "local only"
@@ -3554,6 +3567,8 @@ def verify(ctx, target_dir, product, version, bu, family, latest_only, statuses,
             result.outcome, "[green]ok[/green]")
         console.print(f"  {marker} {folder.relative.as_posix()}: {result.outcome}, {len(result.rows)} old page(s), "
                       f"{result.errors} lost, {result.warnings} warning(s), {result.explained} explained")
+        if result.fetch_note:
+            console.print(f"    staging: {result.fetch_note}")
 
     _refresh_status(manager)
     index_rows = _verify_index(manager, state)

@@ -210,6 +210,19 @@ def jira_work(path: Path) -> dict | None:
 CHECK_RESULTS = {"clean", "explained", "logged", "issues", "lost"}
 
 
+def _pdf_only(index_rows: list[dict]) -> set[tuple[str, str]]:
+    """Versions checked against our own copy only whose files are all PDFs or text (release
+    notes, license, readme): no online help, so nothing for a staging page check."""
+    out = set()
+    for r in index_rows:
+        if r["scope"] != "local" or not r.get("report") or not (ROOT / r["report"]).exists():
+            continue
+        paths = [row.get("new_path", "") for row in read_csv(ROOT / r["report"])]
+        if paths and not any(p.partition("#")[0].endswith((".md", ".htm", ".html")) for p in paths):
+            out.add((r["slug"], r["version"]))
+    return out
+
+
 def _modified(path: Path) -> str:
     return dt.datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d %H:%M") if path.exists() else ""
 
@@ -220,22 +233,25 @@ def where_we_stand(data: Path, areas_path: Path, jira_snapshot: Path, now: dt.da
     products = {row["slug"]: row for row in read_csv(data / "config/products.csv") if row["bu"] not in NOT_OURS}
     versions = [v for v in read_csv(data / "config/versions.csv") if v["slug"] in products]
     index_path = data / "reports/verify/INDEX.csv"
-    staging_scope = {(r["slug"], r["version"]) for r in (read_csv(index_path) if index_path.exists() else [])
-                     if "staging" in r["scope"].split("+")}
+    index_rows = read_csv(index_path) if index_path.exists() else []
+    staging_scope = {(r["slug"], r["version"]) for r in index_rows if "staging" in r["scope"].split("+")}
+    pdf_only = _pdf_only(index_rows)  # nothing to check page by page on staging: counted as checked (user, 27 Nov)
 
     records, by_version = [], {}
-    understood = local_only = 0
+    understood = local_only = pdf_count = 0
     for v in versions:
         step, _ = place(v)
         published = v["_sync_status"] in PLACED
         checked = bool(step) and published and v["_verify_status"] in CHECK_RESULTS
-        on_staging = checked and (v["slug"], v["version"]) in staging_scope
+        no_pages = checked and (v["slug"], v["version"]) in pdf_only
+        on_staging = checked and ((v["slug"], v["version"]) in staging_scope or no_pages)
         understood += on_staging and v["_verify_status"] in VERIFY_UNDERSTOOD
         local_only += checked and not on_staging
+        pdf_count += no_pages
         bu = products[v["slug"]]["bu"]
         records.append({"bu": BU_NAMES.get(bu, bu), "inMig": bool(step),
                         "converted": step not in (None, "not_started", "downloaded"),
-                        "published": bool(step) and published, "staging": on_staging,
+                        "published": bool(step) and published, "staging": on_staging, "pdfOnly": no_pages,
                         "checked": checked, "understood": checked and v["_verify_status"] in VERIFY_UNDERSTOOD})
         by_version[(v["slug"], v["version"])] = {"migrate_decision": v["migrate_decision"], "published": published}
     head = status_page.headline(records, now.date(), cfg["goLive"], cfg["oldSiteOff"])
@@ -254,7 +270,8 @@ def where_we_stand(data: Path, areas_path: Path, jira_snapshot: Path, now: dt.da
         "publishing": {"done": t["published"], "total": t["inMig"], "unit": "versions",
                        "detail": "in the new site's repositories"},
         "staging_checks": {"done": t["staging"], "total": t["published"], "unit": "versions",
-                           "detail": f"of those in the repositories, checked on staging; {understood} with every "
+                           "detail": f"of those in the repositories, checked on staging ({pdf_count} of them have only PDFs, "
+                                     f"nothing to check page by page); {understood} with every "
                                      f"finding clean, explained or logged; {local_only} more checked against our "
                                      f"own copy only"},
         "problems": {"done": kind_summary["entries"] - kind_summary["unlogged"], "total": kind_summary["entries"],
@@ -271,7 +288,7 @@ def where_we_stand(data: Path, areas_path: Path, jira_snapshot: Path, now: dt.da
     rows = status_page.area_rows(cfg["areas"], measures, issues, eff["assigned"] if eff else {}, cfg["owners"])
     plan_path = data / "docs/closeout-plan.md"
     plan_text = plan_path.read_text(encoding="utf-8") if plan_path.exists() else ""
-    decisions = status_page.open_decisions(plan_text, cfg["goLive"][:7])
+    decisions = status_page.open_decisions(plan_text, now.date().isoformat()[:7])
     if eff:
         del eff["assigned"]
         eff["fetched"] = snap["fetched"]

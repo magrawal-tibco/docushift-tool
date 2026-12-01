@@ -15,6 +15,7 @@ Digital Platform's own `wip` commits are kept. After the last step, the ordinary
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -43,13 +44,49 @@ def publish_names() -> dict[str, str]:
     return names
 
 
+def base_file(repo: str) -> Path:
+    return ROOT / "cache/weekend" / f"stepwise-{Path(repo).name}.json"
+
+
+def base_of(repo: str) -> str:
+    """`wip` as it was before the first step (22 Nov): steps are plain commits on wip, so after
+    one a merge of the *current* wip with content-fix sees both sides change renamed files and
+    conflicts (BW plug-ins, Phase 80 renames). The target is always computed from this base."""
+    f = base_file(repo)
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))["base"]
+    return git(repo, "rev-parse", "origin/wip").strip()
+
+
+def remember_base(repo: str) -> None:
+    f = base_file(repo)
+    if not f.exists():
+        f.write_text(json.dumps({"base": git(repo, "rev-parse", "origin/wip").strip()}), encoding="utf-8")
+
+
 def target_tree(repo: str) -> str:
-    """The tree `wip` should end with: wip and content-fix merged (stops on a conflict)."""
-    out = subprocess.run(["git", "-C", repo, "merge-tree", "--write-tree", "origin/wip", "origin/content-fix"],
+    """The tree `wip` should end with: the pre-step wip and content-fix merged (stops on a conflict)."""
+    out = subprocess.run(["git", "-C", repo, "merge-tree", "--write-tree", base_of(repo), "origin/content-fix"],
                          capture_output=True)
     if out.returncode:
-        raise SystemExit("merge of origin/wip and origin/content-fix conflicts; stop and report")
+        raise SystemExit("merge of the pre-step wip and origin/content-fix conflicts; stop and report")
     return out.stdout.decode().split()[0]
+
+
+def build_final(repo: str, name: str) -> None:
+    """After the last step: a merge commit of wip and content-fix whose tree is wip's own, so the
+    PR brings content-fix's history and changes no file (GitHub's own merge would conflict)."""
+    tree = target_tree(repo)
+    wip_tree = git(repo, "rev-parse", "origin/wip^{tree}").strip()
+    if tree != wip_tree:
+        raise SystemExit("wip does not hold the whole target yet; run the remaining steps first")
+    message = ("Merge content-fix into wip (steps complete)\n\nPhase 92: every step is on wip; this merge "
+               "records content-fix's history and changes no file.\n\nCo-Authored-By: Claude Opus 5.5 "
+               "<noreply@anthropic.com>")
+    commit = git(repo, "commit-tree", wip_tree, "-p", "origin/wip", "-p", "origin/content-fix", "-m",
+                 message).strip()
+    git(repo, "push", "-q", "origin", f"{commit}:refs/heads/{name}")
+    print(f"pushed {name} = {commit[:8]}: merge of wip and content-fix, no file changes")
 
 
 def tree_entries(repo: str, tree: str) -> dict[str, tuple[str, str, int]]:
@@ -120,6 +157,7 @@ def build_next(repo: str, max_mb: float, name: str) -> None:
     if not steps:
         print("nothing left: wip already has everything content-fix brings")
         return
+    remember_base(repo)
     step = steps[0]
     paths = [p for k in step for p in info["groups"][k]]
     target = tree_entries(repo, tree)
@@ -154,9 +192,13 @@ def main() -> None:
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--build-next", metavar="BRANCH")
+    ap.add_argument("--final", metavar="BRANCH", help="after the last step: the no-change merge commit")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     git(args.repo, "fetch", "-q", "origin")
+    if args.final:
+        build_final(args.repo, args.final)
+        return
     if args.build_next:
         build_next(args.repo, args.max_mb, args.build_next)
         return

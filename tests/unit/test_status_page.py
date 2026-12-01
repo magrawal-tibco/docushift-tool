@@ -117,7 +117,7 @@ def test_headline_counts_only_versions_in_the_migration_and_days_left():
     h = sp.headline(rows, dt.date(2026, 11, 13), "2026-11-23", "2026-11-30")
     assert (h["daysToGoLive"], h["daysToOldSiteOff"]) == (10, 17)
     assert h["total"] == {"bu": "All", "inMig": 3, "converted": 2, "published": 1, "staging": 1,
-                          "checked": 0, "understood": 0}
+                          "checked": 0, "understood": 0, "pdfOnly": 0}
     assert [r["bu"] for r in h["byBu"]] == ["TIBCO", "IBI"]
     assert h["byBu"][1]["converted"] == 0
 

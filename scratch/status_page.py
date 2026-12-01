@@ -183,7 +183,7 @@ def headline(versions: list[dict], today: dt.date, go_live: str, old_site_off: s
     every finding clean, explained or logged); only rows in the migration count.
     """
     by_bu: dict[str, dict] = {}
-    keys = ("inMig", "converted", "published", "staging", "checked", "understood")
+    keys = ("inMig", "converted", "published", "staging", "checked", "understood", "pdfOnly")
     for v in versions:
         if not v["inMig"]:
             continue
@@ -412,7 +412,22 @@ def problem_kinds(kinds: list[dict], owners: dict, default_team: str = "TechDocs
 
 # -- the plan's decisions table -------------------------------------------------
 
-_DAY = re.compile(r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})\b")
+_DAY = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})\b")
+_WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+def _dated(weekday: str, day: int, month: str) -> str:
+    """The date for "Fri 20": in `month` (YYYY-MM) or a month next to it, where the weekday fits."""
+    y, m = map(int, month.split("-"))
+    for dm in (0, -1, 1):
+        yy, mm = y + (m + dm - 1) // 12, (m + dm - 1) % 12 + 1
+        try:
+            d = dt.date(yy, mm, day)
+        except ValueError:
+            continue
+        if d.weekday() == _WEEKDAYS.index(weekday):
+            return d.isoformat()
+    return f"{month}-{day:02d}"
 
 
 def open_decisions(plan_text: str, month: str) -> list[dict]:
@@ -433,7 +448,7 @@ def open_decisions(plan_text: str, month: str) -> list[dict]:
         if answer.startswith("**"):
             continue
         day = _DAY.search(answer)
-        due = f"{month}-{int(day.group(1)):02d}" if day else ""
+        due = _dated(day.group(1), int(day.group(2)), month) if day else ""
         out.append({"id": cells[0], "what": cells[1], "answer": answer, "due": due})
     return out
 
@@ -523,7 +538,9 @@ def render_markdown(status: dict) -> str:
         tag = (f"**{light['status']}**{' (set by hand)' if light['byHand'] else ''}: {light['reason']}. "
                if light else "")
         lines.append(f"  - {r['bu']}: {tag}{r['inMig']:,} versions; {r['converted']:,} converted, "
-                     f"{r['published']:,} in the repositories, {r['staging']:,} checked on staging.")
+                     f"{r['published']:,} in the repositories, {r['staging']:,} checked on staging"
+                     + (f" ({r['pdfOnly']:,} of them have only PDFs, nothing to check page by page)" if r.get("pdfOnly") else "")
+                     + ".")
     if h.get("uatAsOf"):
         lines.append(f"  - UAT sheet as downloaded {h['uatAsOf']}"
                      + (f": {h['uatUrl']}" if h.get("uatUrl") else "") + ".")

@@ -1,4 +1,4 @@
-"""Write a weekend check batch: one `verify --refresh` line per version of the given families
+"""Write a weekend check batch: one `verify` line (English, `--refresh-rebuilt`; Phase 95) per version of the given families
 that is in the repo's `origin/content-fix` (what `wip` holds once the weekend merges are in).
 
     python scratch/weekend_batches.py <out-file> --bu tibco --family ems --family ftl ... [--title "..."]
@@ -27,7 +27,13 @@ def main() -> None:
     ap.add_argument("--bu", required=True)
     ap.add_argument("--family", action="append", required=True)
     ap.add_argument("--title", default="")
+    # Phase 95 (user, 26 Nov): English only for now, and a version fetched again only when
+    # staging rebuilt it. --all-locales / --full-refresh write the old line.
+    ap.add_argument("--all-locales", action="store_true", help="check every language (default en-us only)")
+    ap.add_argument("--full-refresh", action="store_true", help="--refresh instead of --refresh-rebuilt")
     args = ap.parse_args()
+    head = "verify" if args.all_locales else "--locale en-us verify"
+    fetch = "--refresh" if args.full_refresh else "--refresh-rebuilt"
     names = publish_names()
     rows = [r for r in csv.DictReader(open(ROOT / "reports/verify/INDEX.csv", encoding="utf-8-sig"))
             if r["bu"] == args.bu]
@@ -47,7 +53,7 @@ def main() -> None:
                 by_product[r["slug"]].append(r["version"])
         for slug in sorted(by_product):
             for v in sorted(set(by_product[slug]), key=natural_version_key, reverse=True):
-                lines.append(f"verify --target-dir {target} --product {slug} --version {v} --refresh")
+                lines.append(f"{head} --target-dir {target} --product {slug} --version {v} {fetch}")
                 counts[fam] += 1
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# {args.title or 'Weekend check'}: {len(lines)} versions "

@@ -89,6 +89,7 @@ class Text:
 
     def __post_init__(self) -> None:
         self._joined = ""
+        self._padded: str | None = None
         self._compact = ""
         self._shingles: set[tuple[str, ...]] | None = None
 
@@ -105,6 +106,13 @@ class Text:
         if not self._joined:
             self._joined = " | ".join(" ".join(words(block)) for block in self.blocks)
         return self._joined
+
+    @property
+    def padded(self) -> str:
+        """`joined` with a space each side, built once (Phase 95: `present` asked per sentence)."""
+        if self._padded is None:
+            self._padded = f" {self.joined} "
+        return self._padded
 
     @property
     def shingle_set(self) -> set[tuple[str, ...]]:
@@ -137,7 +145,7 @@ def present(sentence: str, target: Text) -> bool:
     tokens = words(sentence)
     if not tokens:
         return True
-    if f" {' '.join(tokens)} " in f" {target.joined} ":
+    if f" {' '.join(tokens)} " in target.padded:
         return True
     # The same letters in the same order, only the breaks differ (Phase 60): a source
     # that runs a label into its text ("ResultYou") against "**Result** You"; a
