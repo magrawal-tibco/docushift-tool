@@ -863,6 +863,35 @@ def test_the_rendered_autonumber_span_is_dropped_so_the_label_is_not_doubled(
     assert run(tmp_path, files).body("Content/intro.md").count("Result") == 1
 
 
+@pytest.mark.parametrize(
+    ("markup", "kept"),
+    [
+        # fr-fr 9.3.6 ol-analytic-process/olap14.htm: the note's text inside the label span.
+        ("<div class='note' data-mc-autonum='Remarquer: '><span class='autonumber'>"
+         "<span class='noteHead'>Remarquer: </span>Vous pouvez sélectionner plusieurs valeurs."
+         "</span></div>", "Vous pouvez sélectionner plusieurs valeurs."),
+        # fr-fr 9.3.6 html5charts/chart_specific_props114.htm: words wrapped on their own.
+        ("<div class='note' data-mc-autonum='Remarquer: '><span class='autonumber'>"
+         "<span class='noteHead'>Remarque : </span></span>Utilisez la propriété "
+         "<span class='autonumber'>minorGrid</span> de <span class='autonumber'>yaxis</span>."
+         "</div>", "Utilisez la propriété minorGrid de yaxis."),
+        # fr-fr 9.3.6 securityAdmin/authn_authz34.htm: emphasis after the label stays.
+        ("<div class='note' data-mc-autonum='Remarquer: '><span class='autonumber'>"
+         "<span class='noteHead'>Remarquer: </span>le format <i>domaine\\ID</i> seul.</span></div>",
+         "le format *domaine"),
+    ],
+)
+def test_text_inside_a_translated_label_span_is_kept_and_the_label_is_not(
+    tmp_path: Path, markup: str, kept: str,
+) -> None:
+    files = basic()
+    files["html/Content/intro.htm"] = topic("Introduction", markup)
+
+    body = run(tmp_path, files).body("Content/intro.md")
+    assert kept in body
+    assert "Remarquer: " not in body.replace("**Remarquer:**", "")
+
+
 # -- the span vocabulary (§5.1.10, inherited) ----------------------------------
 
 

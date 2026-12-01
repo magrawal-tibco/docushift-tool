@@ -493,7 +493,11 @@ class Renderer:
     # -- inline ----------------------------------------------------------------
 
     def inline_children(self, tag: Tag) -> str:
-        return _collapse(_join_inline(self._inline_node(child) for child in tag.children))
+        return self.inline_nodes(tag.children)
+
+    def inline_nodes(self, nodes: Iterable[object]) -> str:
+        """`inline_children` for a chosen run of nodes (Flare's label span keeps all but its label)."""
+        return _collapse(_join_inline(self._inline_node(node) for node in nodes))
 
     def _inline_node(self, node: object) -> str:
         if is_text(node):

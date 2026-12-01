@@ -295,8 +295,12 @@ class FlareRenderer(markdown.Renderer):
         if "autonumber" in classes:
             # The label the skin draws from `data-mc-autonum`, already in the DOM.
             # Recovered from the attribute by `_labelled`, so leaving it here emits
-            # it twice.
-            return ""
+            # it twice. The label is the span's first child span; in English that is
+            # all it holds. Translated packages put the note's own text inside it too
+            # (`<span class="noteHead">Remarquer: </span>TEXT`, or a bare
+            # `<span class="autonumber">minorGrid</span>`): 420 notes on 274 pages
+            # lost while the whole span went (Phase 97). Drop the label, keep the rest.
+            return self.inline_nodes(_after_label(tag))
         for name in _raw_classes(tag):
             mapped = SPAN_TO_TAG.get(name)
             if mapped == "strong":
@@ -393,6 +397,23 @@ def _raw_classes(tag: Tag) -> list[str]:
 
 def _classes(tag: Tag) -> set[str]:
     return {name.lower() for name in _raw_classes(tag)}
+
+
+def _after_label(span: Tag) -> list[object]:
+    """An `autonumber` span's nodes without its label: the first child `span`, when only
+    whitespace comes before it (`noteHead`, `stephead`, `sectionhead`, or a styled span
+    with no class). Whitespace left alone renders as nothing; text renders as text."""
+    nodes = list(span.children)
+    for index, node in enumerate(nodes):
+        if isinstance(node, Tag):
+            if node.name == "span":
+                del nodes[index]
+            break
+        if str(node).strip():
+            break
+    if not any((node.get_text() if isinstance(node, Tag) else str(node)).strip() for node in nodes):
+        return []
+    return nodes
 
 
 # -- the engine ----------------------------------------------------------------
