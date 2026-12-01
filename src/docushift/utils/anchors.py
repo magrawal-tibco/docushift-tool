@@ -78,7 +78,10 @@ def slugify_heading(title: str) -> str:
     # is the text "<clus_name>", slugged exactly as `\<clus_name>` was (DOCOPS-360).
     text = html.unescape(_ESCAPE.sub(r"\1", _TAG.sub("", text)))
     text = _INLINE_MARKUP.sub("", text)
-    text = unicodedata.normalize("NFKD", text).strip().lower()
+    # NFKC, not NFKD: decomposing split `é` into `e` + a combining accent and `ブ` into `フ` + a
+    # voicing mark, and `_DROP` then deleted the marks. Staging keeps them (`création-…`,
+    # `…バーチャライゼーション`), so links to accented and Japanese headings missed (Phase 97).
+    text = unicodedata.normalize("NFKC", text).strip().lower()
     text = _DROP.sub("", text)
     return text.replace(" ", "-")
 

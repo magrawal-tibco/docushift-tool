@@ -158,6 +158,21 @@ def test_an_anchor_deletes_punctuation_where_a_filename_would_separate_on_it() -
     assert slugify("Release 10.4.0") == "release-10-4-0"
 
 
+@pytest.mark.parametrize(
+    ("title", "anchor"),
+    [
+        # Served ids on staging, 30 Nov: accents and voicing marks are kept (Phase 97).
+        ("Création d'en-têtes", "création-den-têtes"),
+        ("ストアードプロシージャーのシノニムの生成", "ストアードプロシージャーのシノニムの生成"),
+        ("Using the Adapter for Caché", "using-the-adapter-for-caché"),
+        # Compatibility forms still fold: full-width letters become ASCII.
+        ("ＡＢＣ Setup", "abc-setup"),
+    ],
+)
+def test_an_anchor_keeps_accents_and_voicing_marks(title: str, anchor: str) -> None:
+    assert slugify_heading(title) == anchor
+
+
 def test_inline_markup_leaves_no_trace_in_an_anchor() -> None:
     assert slugify_heading("**Bold** and `code`") == "bold-and-code"
 
