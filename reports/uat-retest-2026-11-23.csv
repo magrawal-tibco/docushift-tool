@@ -1,0 +1,9 @@
+Sheet row,Retest result,Comment to add (23 Nov)
+2,Not retested,The GitHub commit tool's pop-up is not on the public staging site; please retest in the tool.
+30,Partly fixed,"SMPP 6.0.3 and SWIFT 6.11.0 are served (23 Nov, under their new short folders tibco-bw-plugin-smpp / -swift). SFTP 6.2.0 still 404 at https://stg-docs.tibco.com/us/en/tibco-bw-plugin-sftp/online-help/6-2-0.html: its BW plug-ins merge (22-23 Nov) has not finished building on staging."
+32,Fixed,Products A-Z lists TIBCO ActiveSpaces Enterprise Edition; its link (/us/en/tibco-activespaces-enterprise-edition.html) returns the page (23 Nov).
+34,Fixed,BusinessWorks 6.12.0 'Creating an Application Module': all 42 pictures on the page load (23 Nov).
+36,Fixed,"Transaction Insight 6.0.0 'Introduction' (Archive and Retrieval System Systems Guide): all 25 pictures load, including Important_Files_updated.png (23 Nov)."
+39,Partly fixed,"The DataSynapse card now opens https://stg-docs.datasynapse.com/. There is no OnEBX card on the home page; EBX appears only in the menu as 'Master Data Management', linking to https://www.tibco.com/products/ebx (not documentation). Please confirm that is the intended design."
+42,Fixed,The landing page reads 'Products A-Z' (23 Nov).
+43,Not retested,"Needs the screenshot's wording to compare; the landing page's TIBCO Platform section today lists: Integration, Messaging, Data Grid, Event Processing, Process Automation."

@@ -1,0 +1,31 @@
+bu,repo,status,versions,not_checked,versions_with_major_content,content_major,content_minor,aem_side,reasons
+ibi,en-us-ibi-container-editions-userdocs,Ready,32,0,0,0,0,185,
+ibi,en-us-ibi-legacy-userdocs,Ready,14,0,0,0,0,0,
+tibco,en-us-tib-activespaces-userdocs,Ready,9,0,0,0,0,169,
+tibco,en-us-tib-adapters-userdocs,Ready,24,0,0,0,0,345,
+tibco,en-us-tib-businessconnect-userdocs,Ready,44,1,0,0,0,2750,
+tibco,en-us-tib-businessevents-userdocs,Ready,2,0,0,0,0,271,
+tibco,en-us-tib-cloud-userdocs,Ready,5,0,0,0,0,63,
+tibco,en-us-tib-data-management-userdocs,Ready,11,2,0,0,0,744,
+tibco,en-us-tib-ems-userdocs,Ready,7,0,0,0,0,451,
+tibco,en-us-tib-ftl-userdocs,Ready,12,0,0,0,0,1988,
+tibco,en-us-tib-hawk-userdocs,Ready,7,0,0,0,0,385,
+tibco,en-us-tib-iprocess-userdocs,Ready,17,0,0,0,0,580,
+tibco,en-us-tib-mainframe-userdocs,Ready,11,1,0,0,0,292,
+tibco,en-us-tib-messaging-userdocs,Ready,20,11,0,0,0,823,
+tibco,en-us-tib-mft-userdocs,Ready,14,0,0,0,0,735,
+tibco,en-us-tib-scribe-userdocs,Ready,1,0,0,0,0,31,
+tibco,en-us-tib-streaming-userdocs,Ready,33,0,0,0,0,6889,
+tibco,en-us-tib-tra-userdocs,Ready,15,11,0,0,0,253,
+ibi,en-us-ibi-di-ism-userdocs,Not ready: content,22,0,5,1096,0,614,DOCOPS-374 (major): 1096
+ibi,en-us-ibi-focus-userdocs,Not ready: content,19,0,8,2961,0,228,DOCOPS-374 (major): 2961
+ibi,en-us-ibi-webfocus-userdocs,Not ready: content,92,0,29,2767,319,16942,not triaged: VERIFY_PUBLISHED_ANCHOR_MISSING (major): 2309; DOCOPS-374 (major): 376; not triaged: VERIFY_TOC_MOVED (minor): 267; not triaged: VERIFY_PUBLISHED_TOC_MOVED (minor): 52; not triaged: VERIFY_IMAGE_MISSING (major): 42; not triaged: VERIFY_TEXT_DROPPED (major): 31
+ibi,en-us-ibi-wf-reporting-server-userdocs,Not ready: content,23,0,2,17,0,1707,DOCOPS-374 (major): 16; not triaged: VERIFY_TOPIC_MISSING (major): 1
+tibco,en-us-tib-bpm-userdocs,Not ready: content,19,0,5,16,0,2870,DOCOPS-370 (major): 12; DOCOPS-373 (major): 4
+tibco,en-us-tib-businessworks-userdocs,Not ready: content,16,3,3,9,0,5219,DOCOPS-370 (major): 9
+tibco,en-us-tib-bw-plugin-userdocs,Not ready: content,258,66,4,4,3,9419,DOCOPS-370 (major): 3; not triaged: VERIFY_REDIRECT_FROM_UNLISTED (minor): 2; not triaged: VERIFY_LIVE_DRIFT (minor): 1; not triaged: VERIFY_PUBLISHED_ANCHOR_MISSING (major): 1
+tibco,en-us-tib-flogo-userdocs,Not ready: content,8,0,3,6,0,1154,DOCOPS-370 (major): 6
+tibco,en-us-tib-foresight-userdocs,Not ready: content,39,0,3,21,1,2282,DOCOPS-370 (major): 19; DOCOPS-336 (major): 2; DOCOPS-370 (minor): 1
+tibco,en-us-tib-fulfillment-userdocs,Not ready: content,13,0,2,2,0,1509,DOCOPS-370 (major): 1; DOCOPS-372 (major): 1
+tibco,en-us-tib-general-userdocs,Not ready: content,11,0,3,5,12,390,DOCOPS-336 (minor): 12; DOCOPS-336 (major): 4; DOCOPS-370 (major): 1
+tibco,en-us-tib-platform-userdocs,Not ready: content,27,0,2,3,0,7317,DOCOPS-370 (major): 3

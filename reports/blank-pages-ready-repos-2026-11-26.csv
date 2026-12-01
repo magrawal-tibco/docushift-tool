@@ -1,0 +1,4 @@
+repo,product,versions,page,served_now_26_nov,markdown_text_chars,note
+en-us-ibi-focus-userdocs,ibi-focus,9.3.1 9.3.2 9.3.4 9.3.5 9.3.8,opening-ibi-focus-studio-server-browser-interface.md,empty (0),3183,last published Nov 20; no MadCap tags
+en-us-tib-messaging-userdocs,tibco-rendezvous,8.8.0 8.8.1 9.0.0,net-reference/listeners/listener.md,empty (0),20637,last published Nov 21; has MCXref links (but thousands of served pages have them too)
+en-us-tib-tra-userdocs,tibco-runtime-agent,5.12.4,tib_TRA_upgrade/migrate.2.4.md,empty (0),7190,last published Nov 21; empty <table></table> at the top; anchors inside headings

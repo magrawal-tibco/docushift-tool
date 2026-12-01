@@ -1,0 +1,2 @@
+Tab,Row,Set Status to,Comment to add (26 Nov evening; replaces the earlier row 47 comment)
+Tibco UAT,47,Closed,"[Mayur] 26 Nov: fixed on our side. The cause was an <h2> split over two lines inside the table ('<h2><span>EDISIM Analyzer</span>' then '</h2>'). We put it on one line (Foresight PR #4); after the rebuild the page shows its full text (last published Nov 26). Thanks for the pointer to the table."

@@ -1,0 +1,39 @@
+﻿Tab,Type,Issue description,Issue screenshot,Category,Priority,Found In,Reporter,Status,Assigne,Stage Issue link,Prod Issue link,Comments,DEV status / comment
+Tibco UAT,Desktop,"TIBCO repos: pictures are not served from the picture library (HTTP 404), although each file is in GitHub (wip) at exactly that path and letter case. The page asks for the right picture address, so the picture shows broken. Different from rows 34 (wrong address, closed), 36 (folders with a dot, closed), 37 (old Windows formats) and 38 (picture left out of the page).
+Repos affected (last staging checks, 20-26 Nov; .wmf/.emf/.bmp left out):
+- BW plug-ins (en-us-tib-bw-plugin-userdocs): 7,939 pictures in 187 versions
+- Platform (en-us-tib-platform-userdocs): 6,064 pictures in 22 versions
+- BusinessWorks (en-us-tib-businessworks-userdocs): 3,708 pictures in 6 versions
+- Streaming (en-us-tib-streaming-userdocs): 2,607 pictures in 3 versions
+- BusinessConnect (en-us-tib-businessconnect-userdocs): 913 pictures in 20 versions
+- Flogo (en-us-tib-flogo-userdocs): 477 pictures in 3 versions
+- MFT (en-us-tib-mft-userdocs): 270 pictures in 8 versions
+- Adapters (en-us-tib-adapters-userdocs): 47 pictures in 4 versions
+- ActiveSpaces (en-us-tib-activespaces-userdocs): 45 pictures in 6 versions
+- TRA (en-us-tib-tra-userdocs): 2 pictures in 2 versions
+Example picture (checked again 26 Nov, 404): https://stg-docs.tibco.com/content/dam/tibco/us/en/tibco-bw-plugin-workday/online-help/1-0-0/TIB_bwpluginworkday_1.0_installation/images/TIBCOInstallationHome.png
+Same file in GitHub: https://github.com/tibco/en-us-tib-bw-plugin-userdocs/blob/wip/en-us/tibco-bw-plugin-workday/online-help/1-0-0/TIB_bwpluginworkday_1.0_installation/images/TIBCOInstallationHome.png
+Sample pages are in the Stage Issue link column (5 repos, opened in a browser 26 Nov; most pages show none of their pictures). More pages per repo: reports/picture-pages-2026-11-26.csv (up to 5 per repo).
+Related issue: TIBCO rows 30, 34, 35, 36, 38; IBI row 10.",,Content,High,"BW plug-ins, Platform, BusinessWorks, Streaming, BusinessConnect, Flogo, MFT, Adapters, ActiveSpaces, TRA",Mayur,New,,"https://stg-docs.tibco.com/us/en/tibco-bw-plugin-database/online-help/7-2-1/examples/example-setup.html  (19 of 19 pictures not shown)
+https://stg-docs.tibco.com/us/en/tibco-platform/online-help/1-1-0/managing-control-tower-data-planes/control-tower-data-plane-products/tibco-businessevents-enterprise-edition.html  (34 of 34 pictures not shown)
+https://stg-docs.tibco.com/us/en/tibco-businessworks-container-edition/online-help/2-10-0/bindings-and-palettes-reference/xml-activities-palette.html  (84 of 84 pictures not shown)
+https://stg-docs.tibco.com/us/en/tibco-businessconnect-edi-protocol/online-help/6-10-0/text-configuration/txt-5-05/txt-5-10.html  (22 of 22 pictures not shown)
+https://stg-docs.tibco.com/us/en/tibco-mft-platform-server-windows/online-help/8-1-0/user-guide/the-network-view.html  (26 of 26 pictures not shown)",,"DOCOPS-347. Our side checked: the files are on wip at the same path and case. Looks like the pictures did not reach the published picture library (as row 30: 'on authoring, not on Publishing').",
+Tibco UAT,Desktop,"Repo en-us-tib-bw-plugin-userdocs: the old long product addresses (before the folder rename to tibco-bw-plugin-..., 22 Nov) are still served, with an empty page, beside the new short ones. Readers and search can land on the empty copy.
+Example: old https://stg-docs.tibco.com/us/en/tibco-activematrix-businessworks-plug-in-for-ldap/online-help/7-3-0/user-guide/ldap-palette/modifydn-entry.html (empty) vs new https://stg-docs.tibco.com/us/en/tibco-bw-plugin-ldap/online-help/7-3-0/user-guide/ldap-palette/modifydn-entry.html (full text).
+Please remove the old folders from publishing, or redirect them to the new addresses. Related issue: row 53 (duplicate BW plug-in names in Products A-Z).",,Content,High,BW plug-ins renamed 22 Nov (LDAP 7.3.0 example),Mayur,New,,https://stg-docs.tibco.com/us/en/tibco-activematrix-businessworks-plug-in-for-ldap/online-help/7-3-0/user-guide/ldap-palette/modifydn-entry.html,,DOCOPS-372 (folder renames). Checked 26 Nov in a browser.,
+IBI UAT,Desktop,"Repo en-us-ibi-focus-userdocs: pictures show as AEM's placeholder.png. The picture is not in the published picture library (HTTP 404), although the file is in GitHub (wip) at exactly that path.
+Example FOCUS 9.3.8 'ibi FOCUS Studio Server Browser Interface Ribbon': https://stg-docs.ibi.com/us/en/ibi-focus/online-help/9-3-8/ibi-focus/ibi-focus-studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-ribbon.html
+Picture: https://stg-docs.ibi.com/content/dam/ibi/us/en/ibi-focus/online-help/9-3-8/ibi-focus-9-3-8/html/focus-studio/images/App_page_ribbon.jpg (404)
+GitHub: https://github.com/csg-engops-product-docs/en-us-ibi-focus-userdocs/blob/wip/en-us/ibi-focus/online-help/9-3-8/ibi-focus-9-3-8/html/focus-studio/images/App_page_ribbon.jpg
+FOCUS 9.3.7 pictures do load (checked 26 Nov). Related issue: IBI row 10, TIBCO row 35.",,Content,High,ibi FOCUS 9.3.8 (last checks: 145 pictures in 3 versions),Mayur,New,,https://stg-docs.ibi.com/us/en/ibi-focus/online-help/9-3-8/ibi-focus/ibi-focus-studio-installation-and-user-guide/ibi-focus-studio-server-browser-interface-ribbon.html,,DOCOPS-347. Our side checked: link and file match on wip.,
+IBI UAT,Desktop,"Repo en-us-ibi-webfocus-userdocs: pictures are not served from the picture library (HTTP 404), although each file is in GitHub (wip) at exactly that path. WebFOCUS Client 9.3.6 (checked 26 Nov): 419 pictures.
+Example: https://stg-docs.ibi.com/content/dam/ibi/us/en/ibi-webfocus-client/online-help/9-3-6/en-us/resources/images/db_collation_utility_930.png
+GitHub: https://github.com/csg-engops-product-docs/en-us-ibi-webfocus-userdocs/blob/wip/en-us/ibi-webfocus-client/online-help/9-3-6/en-us/resources/images/db_collation_utility_930.png
+Pages where the pictures do not show (opened in a browser 26 Nov) (only this product has the problem in its latest check):
+- ibi-webfocus-client 9.3.6 (56 of 56 pictures not shown): https://stg-docs.ibi.com/us/en/ibi-webfocus-client/online-help/9-3-6/ibi-webfocus/security-and-administration/ibi-webfocus-administration/understanding-access-control-templates.html
+- ibi-webfocus-client 9.3.6 (50 of 50 pictures not shown): https://stg-docs.ibi.com/us/en/ibi-webfocus-client/online-help/9-3-6/ibi-webfocus/security-and-administration/authentication-and-authorization/pre-authentication.html
+- ibi-webfocus-client 9.3.6 (20 of 20 pictures not shown): https://stg-docs.ibi.com/us/en/ibi-webfocus-client/online-help/9-3-6/ibi-webfocus/infoassist-user-guide/creating-maps-to-illustrate-trends/ibi-webfocus-infoassist-and-esri-integration.html
+- ibi-webfocus-client 9.3.6 (46 of 46 pictures not shown): https://stg-docs.ibi.com/us/en/ibi-webfocus-client/online-help/9-3-6/ibi-webfocus/security-and-administration/configuring-the-ibi-webfocus-client/configuring-ibi-webfocus-diagnostics.html
+- ibi-webfocus-client 9.3.6 (23 of 23 pictures not shown): https://stg-docs.ibi.com/us/en/ibi-webfocus-client/online-help/9-3-6/ibi-webfocus/security-and-administration/configuring-the-ibi-webfocus-reporting-server/configuring-security-provider-ibi-webfocus.html
+Related issue: IBI row 10.",,Content,High,ibi WebFOCUS Client 9.3.6 (other WebFOCUS versions being checked),Mayur,New,,https://stg-docs.ibi.com/content/dam/ibi/us/en/ibi-webfocus-client/online-help/9-3-6/en-us/resources/images/db_collation_utility_930.png,,DOCOPS-347. Our side checked: file present at the same path on wip.,

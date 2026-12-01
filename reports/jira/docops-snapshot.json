@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-19",
+ "fetched": "2026-11-25",
  "issues": [
   {
    "key": "DOCOPS-5",
@@ -1299,8 +1299,8 @@
    "summary": "TIBCO wave 2a: convert ~300 remaining versions",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -1319,8 +1319,8 @@
    "summary": "TIBCO wave 2b: convert ~300 remaining versions",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -1339,8 +1339,8 @@
    "summary": "TIBCO wave 2c: convert ~300 remaining versions",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -1479,8 +1479,8 @@
    "summary": "Re-sync 214 out-of-date TIBCO trees to tibco-docs-aem",
    "type": "Sub-task",
    "parent": "DOCOPS-10",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -1519,8 +1519,8 @@
    "summary": "AEM Guides staging build and ditamap activation check (TIBCO)",
    "type": "Sub-task",
    "parent": "DOCOPS-10",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -2859,8 +2859,8 @@
    "summary": "Shorten images too long to publish (Phase 49)",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -3194,8 +3194,8 @@
    "summary": "TIBCO General family: download to publish (13 versions)",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -3295,8 +3295,8 @@
    "summary": "Notes show their label on AEM; fix-callouts repairs published docs (Phase 56)",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -3393,8 +3393,8 @@
    "summary": "Keep, triage and track verify results per version (Phase 58)",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -3730,8 +3730,8 @@
    "summary": "Verify CSH: every help identifier opens the same topic (Phase 62)",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "Backlog",
-   "category": "new",
+   "status": "In Progress",
+   "category": "indeterminate",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -3749,8 +3749,8 @@
    "summary": "TOC-shaped folders for versions that are not merged",
    "type": "Sub-task",
    "parent": "DOCOPS-11",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -3877,8 +3877,8 @@
    "summary": "Phase 66: verify PDF-only versions",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -5063,13 +5063,83 @@
    "summary": "verify: wait out a 429 instead of calling the page missing (Phase 85)",
    "type": "Sub-task",
    "parent": "DOCOPS-10",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [],
    "labels": [],
    "created": "2026-11-18",
    "resolved": "",
    "due": "2026-11-19",
+   "assignee": "",
+   "sp": 0.5
+  },
+  {
+   "key": "DOCOPS-385",
+   "summary": "Data Virtualization: one AI-drafted structure for its five help systems (Phase 87)",
+   "type": "Sub-task",
+   "parent": "DOCOPS-7",
+   "status": "In Progress",
+   "category": "indeterminate",
+   "components": [],
+   "labels": [],
+   "created": "2026-11-19",
+   "resolved": "",
+   "due": "2026-11-21",
+   "assignee": "Mayur Agrawal",
+   "sp": 1.0
+  },
+  {
+   "key": "DOCOPS-386",
+   "summary": "verify: menu order within a section differs from the old site (VERIFY_TOC_ORDER)",
+   "type": "Sub-task",
+   "parent": "DOCOPS-96",
+   "status": "Backlog",
+   "category": "new",
+   "components": [],
+   "labels": [
+    "docushift",
+    "tibco",
+    "verify-issue"
+   ],
+   "created": "2026-11-20",
+   "resolved": "",
+   "due": "",
+   "assignee": "",
+   "sp": 0.5
+  },
+  {
+   "key": "DOCOPS-387",
+   "summary": "API reference old URLs → new URLs list for Digital Platform",
+   "type": "Sub-task",
+   "parent": "DOCOPS-10",
+   "status": "Backlog",
+   "category": "new",
+   "components": [],
+   "labels": [
+    "docushift",
+    "tibco"
+   ],
+   "created": "2026-11-21",
+   "resolved": "",
+   "due": "",
+   "assignee": "",
+   "sp": 0.5
+  },
+  {
+   "key": "DOCOPS-388",
+   "summary": "API reference links written as repo paths (R007)",
+   "type": "Sub-task",
+   "parent": "DOCOPS-10",
+   "status": "Backlog",
+   "category": "new",
+   "components": [],
+   "labels": [
+    "docushift",
+    "tibco"
+   ],
+   "created": "2026-11-21",
+   "resolved": "",
+   "due": "",
    "assignee": "",
    "sp": 0.5
   }

@@ -1,0 +1,330 @@
+slug,version,key,source_count,found,result
+ibi-focus,9.3.0,the variable is always &PFKEY; it is not linked to a w,1,2,more than source
+ibi-focus,9.3.0,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.0,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.0,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.0,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.1,the variable is always &PFKEY; it is not linked to a w,1,2,more than source
+ibi-focus,9.3.1,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.1,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.1,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.1,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.2,the variable is always &PFKEY; it is not linked to a w,1,2,more than source
+ibi-focus,9.3.2,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.2,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.2,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.2,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.3,the variable is always &PFKEY; it is not linked to a w,1,2,more than source
+ibi-focus,9.3.3,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.3,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.3,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.3,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.4,the variable is always &PFKEY; it is not linked to a w,1,1,fix
+ibi-focus,9.3.4,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.4,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.4,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.4,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.5,the variable is always &PFKEY; it is not linked to a w,1,1,fix
+ibi-focus,9.3.5,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.5,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.5,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.5,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.6,the variable is always &PFKEY; it is not linked to a w,1,1,fix
+ibi-focus,9.3.6,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.6,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.6,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.6,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.7,the variable is always &PFKEY; it is not linked to a w,1,1,fix
+ibi-focus,9.3.7,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.7,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.7,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.7,", the result is &gt;.",1,1,fix
+ibi-focus,9.3.8,the variable is always &PFKEY; it is not linked to a w,1,1,fix
+ibi-focus,9.3.8,"For &amp;, the result is &.",1,1,fix
+ibi-focus,9.3.8,"For &gt;, the result is",1,1,fix
+ibi-focus,9.3.8,"For &, the result is &amp;.",1,1,fix
+ibi-focus,9.3.8,", the result is &gt;.",1,1,fix
+ibi-iway-service-manager,9.2.0,"ther XML document using &lt; and &gt; characters, th",1,1,fix
+ibi-iway-service-manager,9.2.0,"document using &lt; and &gt; characters, then the us",1,1,fix
+ibi-iway-service-manager,9.2.0,obtained is a file with &lt;b&gt replaced with XML n,1,1,fix
+ibi-iway-service-manager,9.2.0,"r example, A&B becomes A&amp;B.",1,1,fix
+ibi-iway-service-manager,9.2.0,"aracters, for example, A&amp;B becomes A&B.",1,1,fix
+ibi-iway-service-manager,9.2.0,"sible entities, such as &amp;, replaces the entities",1,1,fix
+ibi-iway-service-manager,9.2.0,"sequences. For example, &lt; is replaced with",1,1,fix
+ibi-iway-service-manager,9.3.0,"ther XML document using &lt; and &gt; characters, th",1,1,fix
+ibi-iway-service-manager,9.3.0,"document using &lt; and &gt; characters, then the us",1,1,fix
+ibi-iway-service-manager,9.3.0,obtained is a file with &lt;b&gt replaced with XML n,1,1,fix
+ibi-iway-service-manager,9.3.0,"r example, A&B becomes A&amp;B.",1,1,fix
+ibi-iway-service-manager,9.3.0,"aracters, for example, A&amp;B becomes A&B.",1,1,fix
+ibi-iway-service-manager,9.3.0,"sible entities, such as &amp;, replaces the entities",1,1,fix
+ibi-iway-service-manager,9.3.0,"sequences. For example, &lt; is replaced with",1,1,fix
+ibi-webfocus-client,9.3.0,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.0,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.0,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-client,9.3.0,"For &gt;, the result is",1,1,fix
+ibi-webfocus-client,9.3.0,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-client,9.3.0,", the result is &gt;.",1,1,fix
+ibi-webfocus-client,9.3.0,「&amp;」の場合、結果は & です。,1,0,not found
+ibi-webfocus-client,9.3.1,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.1,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.1,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-client,9.3.1,"For &gt;, the result is",1,1,fix
+ibi-webfocus-client,9.3.1,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-client,9.3.1,", the result is &gt;.",1,1,fix
+ibi-webfocus-client,9.3.2,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.2,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.2,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-client,9.3.2,"For &gt;, the result is",1,1,fix
+ibi-webfocus-client,9.3.2,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-client,9.3.2,", the result is &gt;.",1,1,fix
+ibi-webfocus-client,9.3.3,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.3,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.3,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-client,9.3.3,"For &gt;, the result is",1,1,fix
+ibi-webfocus-client,9.3.3,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-client,9.3.3,", the result is &gt;.",1,1,fix
+ibi-webfocus-client,9.3.4,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.4,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.4,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-client,9.3.4,"For &gt;, the result is",1,1,fix
+ibi-webfocus-client,9.3.4,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-client,9.3.4,", the result is &gt;.",1,1,fix
+ibi-webfocus-client,9.3.5,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.5,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.6,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.6,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.7,er should be encoded as &amp;.,1,1,fix
+ibi-webfocus-client,9.3.7,"View All,&nbsp;",1,1,fix
+ibi-webfocus-client,9.3.8,er should be encoded as &amp;.,5,1,fix
+ibi-webfocus-client,9.3.8,"View All,&nbsp;",5,1,fix
+ibi-webfocus-reporting-server,9.3.0,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.0,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.0,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.0,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.0,「&amp;」の場合、結果は & です。,1,0,not found
+ibi-webfocus-reporting-server,9.3.1,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.1,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.1,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.1,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.2,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.2,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.2,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.2,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.3,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.3,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.3,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.3,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.4,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.4,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.4,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.4,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.5,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.5,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.5,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.5,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.6,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.6,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.6,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.6,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.7,"For &amp;, the result is &.",1,1,fix
+ibi-webfocus-reporting-server,9.3.7,"For &gt;, the result is",1,1,fix
+ibi-webfocus-reporting-server,9.3.7,"For &, the result is &amp;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.7,", the result is &gt;.",1,1,fix
+ibi-webfocus-reporting-server,9.3.8,"For &amp;, the result is &.",4,2,fix
+ibi-webfocus-reporting-server,9.3.8,"For &gt;, the result is",4,2,fix
+ibi-webfocus-reporting-server,9.3.8,"For &, the result is &amp;.",4,2,fix
+ibi-webfocus-reporting-server,9.3.8,", the result is &gt;.",4,2,fix
+spotfire-data-streams,11.1.0,/// &lt;schema&gt;.,2,0,not found
+spotfire-data-streams,11.1.0,/// &lt;stream&gt;.,2,0,not found
+spotfire-data-streams,11.1.1,/// &lt;schema&gt;.,2,0,not found
+spotfire-data-streams,11.1.1,/// &lt;stream&gt;.,2,0,not found
+tibco-activematrix-adapter-for-files-for-unix-win-tibco-business-studio,1.3.0,be replaced by strings “&amp;,1,1,fix
+tibco-activematrix-adapter-for-files-for-unix-win-tibco-business-studio,1.3.0,"ed by strings “&amp;”, “&lt;",1,1,fix
+tibco-activematrix-bpm,4.2.0,cmis:creationDate &lt; '2014-10-06T00:00:00',2,4,more than source
+tibco-activematrix-bpm,4.2.0,&lt;&gt;,2,1,fix
+tibco-activematrix-bpm,4.2.0,air which is matched as &lt;name&gt; = &lt;value&gt;,6,0,not found
+tibco-activematrix-bpm,4.2.0,h is matched as &lt;name&gt; = &lt;value&gt;,6,0,not found
+tibco-activematrix-bpm,4.2.0,tched as &lt;name&gt; = &lt;value&gt;,6,0,not found
+tibco-activematrix-bpm,4.2.0,&lt;name&gt; = &lt;value&gt;,6,0,not found
+tibco-activematrix-bpm,4.2.0,ll be the filter string &lt;AND&gt; each of the filt,6,0,not found
+tibco-activematrix-bpm,4.2.0,he filter string &lt;AND&gt; each of the filter attr,6,0,not found
+tibco-activematrix-bpm,4.2.0,&lt;Default&gt; 2.2 version,15,0,not found
+tibco-activematrix-bpm,4.2.0,&lt;Default&gt; 2.2 version of the API.,15,0,not found
+tibco-activematrix-bpm,4.2.0,&gt;0: return the result set,18,0,not found
+tibco-activematrix-bpm,4.3.0,cmis:creationDate &lt; '2014-10-06T00:00:00',2,4,more than source
+tibco-activematrix-bpm,4.3.0,&lt;&gt;,2,1,fix
+tibco-activematrix-bpm,4.3.0,air which is matched as &lt;name&gt; = &lt;value&gt;,4,0,not found
+tibco-activematrix-bpm,4.3.0,h is matched as &lt;name&gt; = &lt;value&gt;,4,0,not found
+tibco-activematrix-bpm,4.3.0,tched as &lt;name&gt; = &lt;value&gt;,4,0,not found
+tibco-activematrix-bpm,4.3.0,&lt;name&gt; = &lt;value&gt;,4,0,not found
+tibco-activematrix-bpm,4.3.0,ll be the filter string &lt;AND&gt; each of the filt,4,0,not found
+tibco-activematrix-bpm,4.3.0,he filter string &lt;AND&gt; each of the filter attr,4,0,not found
+tibco-activematrix-bpm,4.3.0,&lt;Default&gt; 2.2 version,7,0,not found
+tibco-activematrix-bpm,4.3.0,&lt;Default&gt; 2.2 version of the API.,7,0,not found
+tibco-activematrix-bpm,4.3.0,&gt;0: return the result set,12,0,not found
+tibco-activematrix-businessworks,5.15.0,d escape character. Use &amp; for ampersand.,1,0,not found
+tibco-activematrix-businessworks,5.15.0,"(&quot;true&quot;,&quot;1&quot;",1,0,not found
+tibco-activematrix-businessworks,5.15.0,"(&quot;true&quot;,&quot;1&quot;)""",2,0,not found
+tibco-activematrix-businessworks,5.15.0,"&quot;true&quot;,&quot;1&quot;)""",1,0,not found
+tibco-activematrix-businessworks,5.15.1,d escape character. Use &amp; for ampersand.,1,0,not found
+tibco-activematrix-businessworks,5.15.1,"(&quot;true&quot;,&quot;1&quot;",1,0,not found
+tibco-activematrix-businessworks,5.15.1,"(&quot;true&quot;,&quot;1&quot;)""",2,0,not found
+tibco-activematrix-businessworks,5.15.1,"&quot;true&quot;,&quot;1&quot;)""",1,0,not found
+tibco-activematrix-businessworks,5.16.1,d escape character. Use &amp; for ampersand.,1,1,fix
+tibco-activematrix-businessworks,6.11.0,"is unable to transform ""&apos;"" from the XML string to",1,0,not found
+tibco-activematrix-businessworks,6.12.0,"is unable to transform ""&apos;"" from the XML string to",2,2,fix
+tibco-activematrix-businessworks,6.12.0,is unable to transform &apos; from the XML string to,1,0,not found
+tibco-activematrix-businessworks,6.12.0,g nested double quotes (&quot;) is passed as an input,1,0,not found
+tibco-activematrix-businessworks,6.13.0,"is unable to transform ""&apos;"" from the XML string to",2,2,fix
+tibco-activematrix-businessworks,6.13.0,is unable to transform &apos; from the XML string to,1,0,not found
+tibco-activematrix-businessworks,6.13.0,g nested double quotes (&quot;) is passed as an input,1,0,not found
+tibco-activematrix-service-grid,3.4.3,"1"" type=""String"" value='&lt;' descri",1,0,not found
+tibco-activematrix-service-grid,3.4.4,"1"" type=""String"" value='&lt;' descri",1,0,not found
+tibco-bpm-enterprise,4.3.5,cmis:creationDate &lt; '2014-10-06T00:00:00',2,4,more than source
+tibco-bpm-enterprise,4.3.5,&lt;&gt;,2,1,fix
+tibco-businessevents-enterprise-edition,6.3.2,"""&"" by ""&amp;""",1,0,not found
+tibco-businessevents-enterprise-edition,6.3.2,""" ' "" by ""&apos;""",1,0,not found
+tibco-businessevents-enterprise-edition,6.4.0,"""&"" by ""&amp;""",1,0,not found
+tibco-businessevents-enterprise-edition,6.4.0,""" ' "" by ""&apos;""",1,0,not found
+tibco-businessworks-formbuilder,5.3.2,"d Address Change Request&crlf;Date: "", tib:format-date",5,0,not found
+tibco-businessworks-formbuilder,5.3.2,", current-dateTime()), ""&crlf;&crlf;Current: &crlf;&cr",5,0,not found
+tibco-businessworks-formbuilder,5.3.2,"ent-dateTime()), ""&crlf;&crlf;Current: &crlf;&cr",5,0,not found
+tibco-businessworks-formbuilder,5.3.2,", ""&crlf;&crlf;Current: &crlf;&cr",5,0,not found
+tibco-businessworks-formbuilder,5.3.2,lf;&crlf;Current: &crlf;&crlf;,5,0,not found
+tibco-businessworks-formbuilder,5.3.2,"at(""Timesheet Submission&crlf;Date: "" , tib:format-dat",1,0,not found
+tibco-businessworks-formbuilder,5.3.2,", current-dateTime()), ""&crlf;&crlf;Email: "", $",1,0,not found
+tibco-businessworks-formbuilder,5.3.2,"ent-dateTime()), ""&crlf;&crlf;Email: "", $",1,0,not found
+tibco-businessworks-formbuilder,5.3.2,"at($EmailBody/bodyText,""&crlf;WeekEnding:"",$Start/root",4,0,not found
+tibco-businessworks-formbuilder,5.3.2,"/WeekEnding,""&crlf;Activity:"",$Start/root/T",4,0,not found
+tibco-businessworks-formbuilder,5.3.2,"/Activity,""&crlf;",4,0,not found
+tibco-cloud-integration-flogo-payg,2.11.0,,,,no repo folder
+tibco-flogo,2.26.6,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,2.26.6,UI&#160;validation for the built,1,0,not found
+tibco-flogo,2.26.7,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,2.26.7,UI&#160;validation for the built,1,0,not found
+tibco-flogo,2.26.8,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,2.26.8,UI&#160;validation for the built,1,0,not found
+tibco-flogo,2.26.9,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,2.26.9,UI&#160;validation for the built,1,0,not found
+tibco-flogo,3.0.0,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,3.0.1,&lt; &gt; &amp;@,3,0,not found
+tibco-flogo,3.0.2,&lt; &gt; &amp;@,3,0,not found
+tibco-foresight-transaction-insight,5.4.0,ProviderIdentifier(&lt;),1,0,not found
+tibco-foresight-transaction-insight,5.4.0,PurposeCodeValueGroup(&lt;)++PRIMARY++11,1,0,not found
+tibco-foresight-transaction-insight,5.4.0,PurposeCodeEmptyGroup(&lt;)++PRIMARY++02,1,0,not found
+tibco-foresight-transaction-insight,5.5.0,ProviderIdentifier(&lt;),1,0,not found
+tibco-foresight-transaction-insight,5.5.0,PurposeCodeValueGroup(&lt;)++PRIMARY++11,1,0,not found
+tibco-foresight-transaction-insight,5.5.0,PurposeCodeEmptyGroup(&lt;)++PRIMARY++02,1,0,not found
+tibco-foresight-transaction-insight,6.0.0,ProviderIdentifier(&lt;),1,0,not found
+tibco-foresight-transaction-insight,6.0.0,PurposeCodeValueGroup(&lt;)++PRIMARY++11,1,0,not found
+tibco-foresight-transaction-insight,6.0.0,PurposeCodeEmptyGroup(&lt;)++PRIMARY++02,1,0,not found
+tibco-foresight-translator,4.2.0,&apos; = ’,1,1,fix
+tibco-foresight-translator,4.2.0,ins the XML Escape Code &apos; and you want that repla,1,1,fix
+tibco-fulfillment-provisioning,3.10.0,ution instead of legacy &lt; and &gt; if the data yo,1,1,fix
+tibco-fulfillment-provisioning,3.10.0,tead of legacy &lt; and &gt; if the data you manipul,1,1,fix
+tibco-fulfillment-provisioning,3.9.0,ution instead of legacy &lt; and &gt; if the data yo,1,1,fix
+tibco-fulfillment-provisioning,3.9.0,tead of legacy &lt; and &gt; if the data you manipul,1,1,fix
+tibco-iprocess-workspace-windows,11.10.0,sequences in the format &xxx; to XML special characte,1,1,fix
+tibco-iprocess-workspace-windows,11.9.2,sequences in the format &xxx; to XML special characte,1,1,fix
+tibco-managed-file-transfer-command-center,8.6.0,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-command-center,8.6.0,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-managed-file-transfer-command-center,8.7.0,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-command-center,8.7.0,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-managed-file-transfer-command-center,8.7.1,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-command-center,8.7.1,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-managed-file-transfer-internet-server,8.6.0,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-internet-server,8.6.0,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-managed-file-transfer-internet-server,8.7.0,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-internet-server,8.7.0,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-managed-file-transfer-internet-server,8.7.1,transfer/jsondirtree.jsp&amp;action=gettree&amp;path=,1,0,not found
+tibco-managed-file-transfer-internet-server,8.7.1,e.jsp&amp;action=gettree&amp;path=/&org.apache.catali,1,0,not found
+tibco-patterns,6.1.2,"ame, the special value ""&lt;unknown&gt;"" if no comma",1,0,not found
+tibco-patterns,6.1.2,"ecial value ""&lt;unknown&gt;"" if no command name was",1,0,not found
+tibco-patterns,6.1.2,((sslPolicyErrors &amp; SslPolicyErrors.RemoteC,1,0,not found
+tibco-patterns,6.1.2,hainStatus.Length == 1) &amp;&amp; (chain.ChainStatus,1,0,not found
+tibco-patterns,6.1.2,tatus.Length == 1) &amp;&amp; (chain.ChainStatus,1,0,not found
+tibco-patterns,6.1.2,rrors = sslPolicyErrors &amp; ~SslPolicyErrors.Remote,1,0,not found
+tibco-patterns,6.1.2,( $&quot;count&quot;,2,0,not found
+tibco-patterns,6.1.2,10 ) and ( DATE $&quot;issue-date&quot;,1,0,not found
+tibco-patterns,6.1.2,( DATE $&quot;issue-date&quot;,1,0,not found
+tibco-patterns,6.1.2,DATE &quot;10/10/2010&quot; ),2,0,not found
+tibco-patterns,6.2.0,"ame, the special value ""&lt;unknown&gt;"" if no comma",1,0,not found
+tibco-patterns,6.2.0,"ecial value ""&lt;unknown&gt;"" if no command name was",1,0,not found
+tibco-patterns,6.2.0,((sslPolicyErrors &amp; SslPolicyErrors.RemoteC,1,0,not found
+tibco-patterns,6.2.0,hainStatus.Length == 1) &amp;&amp; (chain.ChainStatus,1,0,not found
+tibco-patterns,6.2.0,tatus.Length == 1) &amp;&amp; (chain.ChainStatus,1,0,not found
+tibco-patterns,6.2.0,rrors = sslPolicyErrors &amp; ~SslPolicyErrors.Remote,1,0,not found
+tibco-patterns,6.2.0,( $&quot;count&quot;,2,0,not found
+tibco-patterns,6.2.0,10 ) and ( DATE $&quot;issue-date&quot;,1,0,not found
+tibco-patterns,6.2.0,( DATE $&quot;issue-date&quot;,1,0,not found
+tibco-patterns,6.2.0,DATE &quot;10/10/2010&quot; ),2,0,not found
+tibco-patterns,6.2.0,------------------------&mdash;,6,0,not found
+tibco-patterns,6.2.0,name = &quot;city,3,0,not found
+tibco-patterns,6.2.0,names&quot; ;,2,0,not found
+tibco-patterns,6.2.0,"{ &quot;full name&quot;, &quot;c",1,0,not found
+tibco-patterns,6.2.0,"{ &quot;full name&quot;, &quot;common name&quot",1,0,not found
+tibco-patterns,6.2.0,"&quot;full name&quot;, &quot;common name&quot; } ;",1,0,not found
+tibco-patterns,6.2.0,"quot;, &quot;common name&quot; } ;",1,0,not found
+tibco-patterns,6.2.0,str = &quot;thecityoflakesalt&quot;,1,0,not found
+tibco-patterns,6.2.0,&quot;thecityoflakesalt&quot; ;,1,0,not found
+tibco-patterns,6.2.0,// -------------------&mdash;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Search Call Failed: &quo,1,0,not found
+tibco-patterns,6.2.0,uot;Search Call Failed: &quot;+ne.ToString()) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Couldn,2,0,not found
+tibco-patterns,6.2.0,'t connect to server: &quot;+ioe.ToString()) ;,1,0,not found
+tibco-patterns,6.2.0,for ( int i = 0 ; i &lt; results.Length ; i++ ),1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Score: &quot;+results,1,0,not found
+tibco-patterns,6.2.0,.WriteLine(&quot;Score: &quot;+results,1,0,not found
+tibco-patterns,6.2.0,&quot; Key: &quot;+results,2,0,not found
+tibco-patterns,6.2.0,&quot; Full Name: &quot;+resul,1,0,not found
+tibco-patterns,6.2.0,&quot; Full Name: &quot;+results,1,0,not found
+tibco-patterns,6.2.0,.getField(&quot;full name&quot;) ) ;,1,0,not found
+tibco-patterns,6.2.0,getField(&quot;full name&quot;) ) ;,1,0,not found
+tibco-patterns,6.2.0,// -----------------&mdash;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Exception creating trans,1,0,not found
+tibco-patterns,6.2.0,n creating transaction: &quot;+ne.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,'t connect to server: &quot;+ioe.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Created Transaction: &qu,1,0,not found
+tibco-patterns,6.2.0,ot;Created Transaction: &quot;+tx.getTranId() ) ;,1,0,not found
+tibco-patterns,6.2.0,names.csv&quot; ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;The file: &quot;+file,1,0,not found
+tibco-patterns,6.2.0,iteLine(&quot;The file: &quot;+file,1,0,not found
+tibco-patterns,6.2.0,name+&quot; couldn,1,0,not found
+tibco-patterns,6.2.0,'t be opened: &quot;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;The file &quot;+file,1,0,not found
+tibco-patterns,6.2.0,riteLine(&quot;The file &quot;+file,1,0,not found
+tibco-patterns,6.2.0,+&quot; has formatting errors:,1,0,not found
+tibco-patterns,6.2.0,has formatting errors: &quot;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Table load failed: &quot,1,0,not found
+tibco-patterns,6.2.0,quot;Table load failed: &quot;+ne.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Communications error: &q,1,0,not found
+tibco-patterns,6.2.0,t;Communications error: &quot;+ioe.ToString() );,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Checkpoint failed: &quot,1,0,not found
+tibco-patterns,6.2.0,quot;Checkpoint failed: &quot;+ne.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Committed Transaction: &,1,0,not found
+tibco-patterns,6.2.0,;Committed Transaction: &quot;+tx.,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Commit failed: &quot;+ne,1,0,not found
+tibco-patterns,6.2.0,ne(&quot;Commit failed: &quot;+ne.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Aborted Transaction: &qu,1,0,not found
+tibco-patterns,6.2.0,ot;Aborted Transaction: &quot;+tx.,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Clean up abort failed: &,1,0,not found
+tibco-patterns,6.2.0,;Clean up abort failed: &quot;+ne.ToString() ) ;,1,0,not found
+tibco-patterns,6.2.0,Console.WriteLine(&quot;Clean up abort IO failed,1,0,not found
+tibco-patterns,6.2.0,ean up abort IO failed: &quot;,1,0,not found
+tibco-product-and-service-catalog,5.1.0,503: Attempt to execute &#39;Edit when record is in w,3,3,fix
+tibco-product-and-service-catalog,5.1.0,en record is in workflow&#39; denied on,3,3,fix
+tibco-reward,22.2.0,mpersand (&) character: &amp;,2,1,fix
+tibco-reward,22.3.0,mpersand (&) character: &amp;,2,1,fix
+tibco-runtime-agent,5.12.2,,,,no repo folder
+tibco-runtime-agent,5.12.3,,,,no repo folder
+tibco-scribe,Online,ed during execution. ---&gt; System.AggregateExcepti,2,0,not found
+tibco-streaming,11.1.0,/// &lt;schema&gt;.,2,0,not found
+tibco-streaming,11.1.0,/// &lt;stream&gt;.,2,0,not found
+tibco-streaming,11.1.1,/// &lt;schema&gt;.,2,0,not found
+tibco-streaming,11.1.1,/// &lt;stream&gt;.,2,0,not found
+tibco-streaming,11.1.2,/// &lt;schema&gt;.,2,0,not found
+tibco-streaming,11.1.2,/// &lt;stream&gt;.,2,0,not found
+tibco-streaming,11.1.3,/// &lt;schema&gt;.,2,0,not found
+tibco-streaming,11.1.3,/// &lt;stream&gt;.,2,0,not found
+tibco-streaming,11.1.4,/// &lt;schema&gt;.,2,0,not found
+tibco-streaming,11.1.4,/// &lt;stream&gt;.,2,0,not found

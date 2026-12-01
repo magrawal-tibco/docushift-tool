@@ -1,0 +1,260 @@
+﻿BU,New product slug,Product name
+ibi,ibi-ai-assistant,ibi™ AI Assistant
+ibi,ibi-data-intelligence,ibi™ Data Intelligence
+ibi,ibi-data-quality,ibi™ Data Quality
+ibi,ibi-focus,ibi™ FOCUS®
+ibi,ibi-iway-service-manager,ibi™ iWay® Service Manager
+ibi,ibi-iway-service-manager-edi-add-on,ibi™ iWay® Service Manager EDI Add-on
+ibi,ibi-omni-gen,ibi™ Omni-Gen®
+ibi,ibi-omni-gen-mdm,ibi™ Omni-Gen® MDM
+ibi,ibi-omni-healthdata,ibi™ Omni-HealthData®
+ibi,ibi-omni-healthdata-business-release,ibi™ Omni-HealthData® Business Release
+ibi,ibi-omni-insurance,ibi Omni-Insurance™
+ibi,ibi-open-data-hub-for-mainframe-connectors,ibi™ Open Data Hub for Mainframe Connectors
+ibi,ibi-web-query-for-ibm-i,ibi™ Web Query for IBM i
+ibi,ibi-webfocus-app-studio,ibi™ WebFOCUS® App Studio
+ibi,ibi-webfocus-client,ibi™ WebFOCUS® Client
+ibi,ibi-webfocus-container-edition,ibi™ WebFOCUS® - Container Edition
+ibi,ibi-webfocus-dsml-services,ibi™ WebFOCUS® DSML Services
+ibi,ibi-webfocus-dsml-services-container-edition,ibi™ WebFOCUS® DSML Services - Container Edition
+ibi,ibi-webfocus-installer,ibi™ WebFOCUS® Installer
+ibi,ibi-webfocus-reporting-server,ibi™ WebFOCUS® Reporting Server
+ibi,tibco-iway-business-activity-monitor,TIBCO iWay® Business Activity Monitor
+ibi,tibco-iway-trading-partner-manager,TIBCO iWay® Trading Partner Manager
+spotfire,spotfire-data-science-author,Spotfire® Data Science - Author
+spotfire,spotfire-data-science-for-life-science-author,Spotfire® Data Science for Life Science - Author
+spotfire,spotfire-data-science-for-life-science-operations,Spotfire® Data Science for Life Science - Operations
+spotfire,spotfire-data-science-operations,Spotfire® Data Science - Operations
+spotfire,spotfire-data-science-workbench,Spotfire® Data Science - Workbench
+spotfire,spotfire-statistica,Spotfire Statistica®
+spotfire,spotfire-statistica-all-servers,Spotfire Statistica® - All Servers
+spotfire,spotfire-statistica-integration,Spotfire Statistica® Integration
+spotfire,tibco-data-science-for-tibco-spotfire-analyst,TIBCO® Data Science for TIBCO Spotfire® Analyst
+spotfire,tibco-data-science-service-for-tibco-spotfire,TIBCO® Data Science Service for TIBCO Spotfire®
+spotfire,tibco-data-virtualization,TIBCO® Data Virtualization
+spotfire,tibco-statistica-language-packs,TIBCO Statistica® Language Packs
+tibco,adapter-code-for-tibco-api-exchange-and-joomla,Adapter Code for TIBCO® API Exchange and Joomla!
+tibco,ibi-mdm-add-on-for-global-data-synchronization,ibi™ MDM Add-on for Global Data Synchronization
+tibco,premium-subscription-bwce-plug-ins-aws-marketplace,Premium Subscription for TIBCO BusinessWorks™ Container Edition and Plug-ins for AWS Marketplace
+tibco,spotfire-data-streams,Spotfire® Data Streams
+tibco,spotfire-liveview-web-enterprise-edition,Spotfire LiveView™ Web Enterprise Edition
+tibco,tibco-activation-service,TIBCO® Activation Service
+tibco,tibco-adapter-database-business-studio,TIBCO ActiveMatrix® Adapter for Database (TIBCO Business Studio™)
+tibco,tibco-adapter-files-unix-win-business-studio,TIBCO ActiveMatrix® Adapter for Files for Unix/Win (TIBCO Business Studio™)
+tibco,tibco-activematrix-adapter-for-ibm-i,TIBCO ActiveMatrix® Adapter for IBM i
+tibco,tibco-adapter-jd-edwards-enterpriseone,TIBCO ActiveMatrix® Adapter for JD Edwards EnterpriseOne
+tibco,tibco-adapter-sap-business-studio,TIBCO ActiveMatrix® Adapter for SAP (TIBCO Business Studio™)
+tibco,tibco-activematrix-adapter-framework,TIBCO ActiveMatrix® Adapter Framework
+tibco,tibco-activematrix-bpm,TIBCO ActiveMatrix® BPM
+tibco,tibco-activematrix-businessworks,TIBCO ActiveMatrix BusinessWorks™
+tibco,tibco-bw-plugin-activeaspects,TIBCO ActiveMatrix BusinessWorks™ ActiveAspects Plug-in
+tibco,tibco-activematrix-businessworks-bpel-extension,TIBCO ActiveMatrix BusinessWorks™ BPEL Extension
+tibco,tibco-bw-plugin-component-aws-common-services,TIBCO ActiveMatrix BusinessWorks™ Plug-in Component for AWS Common Services
+tibco,tibco-bw-plugin-development-kit,TIBCO ActiveMatrix BusinessWorks™ Plug-in Development Kit
+tibco,tibco-bw-plugin-activespaces,TIBCO ActiveMatrix BusinessWorks™ Plug-in for ActiveSpaces®
+tibco,tibco-bw-plugin-amazon-redshift,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon Redshift
+tibco,tibco-bw-plugin-amazon-s3,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon S3
+tibco,tibco-bw-plugin-amazon-sqs-and-sns,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon SQS and SNS
+tibco,tibco-bw-plugin-amqp,TIBCO ActiveMatrix BusinessWorks™ Plug-in for AMQP
+tibco,tibco-bw-plugin-apache-cassandra,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Cassandra
+tibco,tibco-bw-plugin-apache-kafka,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Kafka
+tibco,tibco-bw-plugin-apache-pulsar,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Pulsar
+tibco,tibco-bw-plugin-as2-protocol,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Applicability Statement 2 (AS2 Protocol)
+tibco,tibco-bw-plugin-azure-data-lake-storage-gen2,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Azure Cloud Services (Azure Data Lake Storage Gen2)
+tibco,tibco-bw-plugin-big-data,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Big Data
+tibco,tibco-bw-plugin-businessconnect,TIBCO ActiveMatrix BusinessWorks™ Plug-in for BusinessConnect™
+tibco,tibco-bw-plugin-change-data-capture,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Change Data Capture
+tibco,tibco-bw-plugin-cics,TIBCO ActiveMatrix BusinessWorks™ Plug-in for CICS
+tibco,tibco-bw-plugin-confidentiality,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Confidentiality
+tibco,tibco-bw-plugin-data-conversion,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Data Conversion
+tibco,tibco-bw-plugin-database,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Database
+tibco,tibco-bw-plugin-edi,TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI
+tibco,tibco-bw-plugin-edi-healthcare-edition,TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI Healthcare Edition
+tibco,tibco-bw-plugin-edi-standard-edition,TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI Standard Edition
+tibco,tibco-bw-plugin-ejb,TIBCO ActiveMatrix BusinessWorks™ Plug-in for EJB
+tibco,tibco-bw-plugin-facebook,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Facebook
+tibco,tibco-bw-plugin-files-for-unix-and-windows,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Files for Unix and Windows
+tibco,tibco-bw-plugin-google-bigquery,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google BigQuery
+tibco,tibco-bw-plugin-google-cloud-pub-sub,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google Cloud Pub/Sub
+tibco,tibco-bw-plugin-google-cloud-storage,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google Cloud Storage
+tibco,tibco-bw-plugin-hl7-with-fhir,TIBCO ActiveMatrix BusinessWorks™ Plug-in for HL7 with FHIR
+tibco,tibco-bw-plugin-ibm-i,TIBCO ActiveMatrix BusinessWorks™ Plug-in for IBM i
+tibco,tibco-bw-plugin-ibm-mq,TIBCO ActiveMatrix BusinessWorks™ Plug-in for IBM MQ
+tibco,tibco-bw-plugin-jd-edwards-enterpriseone,TIBCO ActiveMatrix BusinessWorks™ Plug-in for JD Edwards EnterpriseOne
+tibco,tibco-bw-plugin-large-xml,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Large XML
+tibco,tibco-bw-plugin-ldap,TIBCO ActiveMatrix BusinessWorks™ Plug-in for LDAP
+tibco,tibco-bw-plugin-marketo,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Marketo
+tibco,tibco-bw-plugin-mdm,TIBCO ActiveMatrix BusinessWorks™ Plug-in for MDM
+tibco,tibco-bw-plugin-microsoft-dynamics-crm,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Microsoft Dynamics CRM
+tibco,tibco-bw-plugin-microsoft-excel,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Microsoft Excel
+tibco,tibco-bw-plugin-microsoft-sharepoint,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Microsoft SharePoint
+tibco,tibco-bw-plugin-mobile-integration,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Mobile Integration
+tibco,tibco-bw-plugin-mongodb,TIBCO ActiveMatrix BusinessWorks™ Plug-in for MongoDB
+tibco,tibco-bw-plugin-mqtt,TIBCO ActiveMatrix BusinessWorks™ Plug-in for MQTT
+tibco,tibco-bw-plugin-netsuite,TIBCO ActiveMatrix BusinessWorks™ Plug-in for NetSuite
+tibco,tibco-bw-plugin-odata,TIBCO ActiveMatrix BusinessWorks™ Plug-in for OData
+tibco,tibco-bw-plugin-odata-services-for-sap-s-4hana,TIBCO ActiveMatrix BusinessWorks™ Plug-in for OData Services for SAP S/4HANA
+tibco,tibco-bw-plugin-oracle-e-business-suite,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle E-Business Suite
+tibco,tibco-bw-plugin-oracle-fusion-cloud-apps,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle Fusion Cloud Applications Suite
+tibco,tibco-bw-plugin-oracle-tuxedo,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle Tuxedo
+tibco,tibco-bw-plugin-osb,TIBCO ActiveMatrix BusinessWorks™ Plug-in for OSB
+tibco,tibco-bw-plugin-osisoft-pi-system,TIBCO ActiveMatrix BusinessWorks™ Plug-in for OSIsoft PI System
+tibco,tibco-bw-plugin-pdf,TIBCO ActiveMatrix BusinessWorks™ Plug-in for PDF
+tibco,tibco-bw-plugin-peoplesoft,TIBCO ActiveMatrix BusinessWorks™ Plug-in for PeopleSoft
+tibco,tibco-bw-plugin-redis,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Redis
+tibco,tibco-bw-plugin-rest-and-json,TIBCO ActiveMatrix BusinessWorks™ Plug-in for REST and JSON
+tibco,tibco-bw-plugin-salesforce-com,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Salesforce.com
+tibco,tibco-bw-plugin-sap-ariba,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Ariba
+tibco,tibco-bw-plugin-sap-business-technology-platform,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Business Technology Platform
+tibco,tibco-bw-plugin-sap-hana-database,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP HANA Database
+tibco,tibco-bw-plugin-sap-solutions,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Solutions
+tibco,tibco-bw-plugin-sap-successfactors,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP SuccessFactors
+tibco,tibco-bw-plugin-servicenow,TIBCO ActiveMatrix BusinessWorks™ Plug-in for ServiceNow
+tibco,tibco-bw-plugin-sftp,TIBCO ActiveMatrix BusinessWorks™ Plug-in for sFTP
+tibco,tibco-bw-plugin-siebel,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Siebel
+tibco,tibco-bw-plugin-smartmapper,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SmartMapper
+tibco,tibco-bw-plugin-smpp,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SMPP
+tibco,tibco-bw-plugin-snowflake,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Snowflake
+tibco,tibco-bw-plugin-swift,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SWIFT
+tibco,tibco-bw-plugin-tibco-auditsafe,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO AuditSafe
+tibco,tibco-bw-plugin-tibco-clarity,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Clarity
+tibco,tibco-bw-plugin-tibco-eftl,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO eFTL™
+tibco,tibco-bw-plugin-tibco-ftl,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO FTL®
+tibco,tibco-bw-plugin-tibco-managed-file-transfer,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Managed File Transfer
+tibco,tibco-bw-plugin-tibco-patterns,TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Patterns
+tibco,tibco-bw-plugin-transaction-insight,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Transaction Insight®
+tibco,tibco-bw-plugin-trillium,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Trillium
+tibco,tibco-bw-plugin-twitter,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Twitter
+tibco,tibco-bw-plugin-workday,TIBCO ActiveMatrix BusinessWorks™ Plug-in for Workday
+tibco,tibco-businessworks-smartmapper-enterprise-server,TIBCO ActiveMatrix BusinessWorks™ SmartMapper Enterprise Server
+tibco,tibco-activematrix-service-grid,TIBCO ActiveMatrix® Service Grid
+tibco,tibco-activespaces-enterprise-edition,TIBCO ActiveSpaces® - Enterprise Edition
+tibco,tibco-adapter-for-files-ibm-i,TIBCO® Adapter for Files (IBM i)
+tibco,tibco-adapter-migration,TIBCO® Adapter Migration
+tibco,tibco-adapter-sdk,TIBCO® Adapter SDK
+tibco,tibco-administrator-enterprise-edition,TIBCO Administrator™ - Enterprise Edition
+tibco,tibco-api-exchange-gateway,TIBCO® API Exchange Gateway
+tibco,tibco-bpm-enterprise,TIBCO® BPM Enterprise
+tibco,tibco-bpm-suite,TIBCO® BPM Suite
+tibco,tibco-business-studio-analyst-edition,TIBCO Business Studio™ - Analyst Edition
+tibco,tibco-business-studio-bpm-edition,TIBCO Business Studio™ - BPM Edition
+tibco,tibco-business-studio-community-edition,TIBCO Business Studio™ - Community Edition
+tibco,tibco-businessconnect,TIBCO BusinessConnect™
+tibco,tibco-businessconnect-cmi-protocol,TIBCO BusinessConnect™ ConfigStore Management Interface Protocol
+tibco,tibco-businessconnect-container-edition,TIBCO BusinessConnect™ Container Edition
+tibco,tibco-businessconnect-ce-cmi-protocol,TIBCO BusinessConnect™ Container Edition ConfigStore Management Interface Protocol
+tibco,tibco-businessconnect-ce-ebxml-protocol,TIBCO BusinessConnect™ Container Edition - ebXML Protocol
+tibco,tibco-businessconnect-ce-edi-protocol-hipaa,TIBCO BusinessConnect™ Container Edition - EDI Protocol HIPAA Edition powered by Instream®
+tibco,tibco-businessconnect-ce-edi-protocol,TIBCO BusinessConnect™ Container Edition - EDI Protocol powered by Instream®
+tibco,tibco-businessconnect-ce-rosettanet-protocol,TIBCO BusinessConnect™ Container Edition - RosettaNet Protocol
+tibco,tibco-businessconnect-ce-services-plug-in,TIBCO BusinessConnect™ Container Edition - Services Plug-in
+tibco,tibco-businessconnect-ce-soap-protocol,TIBCO BusinessConnect™ Container Edition - SOAP Protocol
+tibco,tibco-businessconnect-cxml-protocol,TIBCO BusinessConnect™ cXML Protocol
+tibco,tibco-businessconnect-ebxml-protocol,TIBCO BusinessConnect™ ebXML Protocol
+tibco,tibco-businessconnect-edi-protocol-hipaa,TIBCO BusinessConnect™ EDI Protocol HIPAA Edition powered by Instream®
+tibco,tibco-businessconnect-edi-protocol,TIBCO BusinessConnect™ EDI Protocol powered by Instream®
+tibco,tibco-businessconnect-palette,TIBCO BusinessConnect™ Palette
+tibco,tibco-businessconnect-partner-management-portal,TIBCO BusinessConnect™ Partner Management Portal
+tibco,tibco-businessconnect-plug-in-for-ftp-server,TIBCO BusinessConnect™ Plug-in for FTP Server
+tibco,tibco-businessconnect-plug-in-for-ssh-server,TIBCO BusinessConnect™ Plug-in for SSH Server
+tibco,tibco-businessconnect-rosettanet-protocol,TIBCO BusinessConnect™ RosettaNet Protocol
+tibco,tibco-businessconnect-services-plug-in,TIBCO BusinessConnect™ Services Plug-in
+tibco,tibco-businessconnect-soap-protocol,TIBCO BusinessConnect™ SOAP Protocol
+tibco,tibco-businessconnect-trading-community-management,TIBCO BusinessConnect™ Trading Community Management
+tibco,tibco-businessevents-enterprise-edition,TIBCO BusinessEvents® Enterprise Edition
+tibco,tibco-businessworks-container-edition,TIBCO BusinessWorks™ Container Edition
+tibco,tibco-businessworks-enterprise,TIBCO BusinessWorks™ Enterprise
+tibco,tibco-businessworks-formbuilder,TIBCO BusinessWorks™ FormBuilder
+tibco,tibco-businessworks-integrationmanager-plug-in,TIBCO BusinessWorks™ IntegrationManager Plug-in
+tibco,tibco-bw-plugin-ai,TIBCO BusinessWorks™ Plug-in for AI
+tibco,tibco-bw-plugin-mcp-client,TIBCO BusinessWorks™ Plug-in for MCP Client
+tibco,tibco-bw-plugin-tibco-auditsafe-tibco-platform,TIBCO BusinessWorks™ Plug-in for TIBCO® AuditSafe for TIBCO® Platform
+tibco,tibco-cloud-api-modeler,TIBCO Cloud™ API Modeler
+tibco,tibco-cloud-integration-businessworks-payg,TIBCO Cloud™ Integration - BusinessWorks™ (PAYG)
+tibco,tibco-cloud-integration-flogo-payg,TIBCO Cloud™ Integration - Flogo® (PAYG)
+tibco,tibco-cloud-integration-hybrid,TIBCO Cloud™ Integration - Hybrid
+tibco,tibco-cloud-integration-hybrid-connectivity-add-on,TIBCO Cloud™ Integration - Hybrid - Connectivity Add-On
+tibco,tibco-control-plane,TIBCO® Control Plane
+tibco,tibco-designer-add-in-for-tibco-business-studio,TIBCO Designer™ Add-in for TIBCO Business Studio™
+tibco,tibco-eftl-enterprise-edition,TIBCO eFTL™ - Enterprise Edition
+tibco,tibco-ems-client-for-ibm-i,TIBCO® EMS Client for IBM i
+tibco,tibco-enterprise-administrator,TIBCO® Enterprise Administrator
+tibco,tibco-enterprise-foresight,TIBCO® Enterprise Foresight®
+tibco,tibco-enterprise-foresight-healthcare-add-on,TIBCO® Enterprise Foresight® Healthcare Add-on
+tibco,tibco-enterprise-fulfillment-orchestration-suite,TIBCO® Enterprise Fulfillment Orchestration Suite
+tibco,tibco-enterprise-mdm,TIBCO® Enterprise MDM
+tibco,tibco-enterprise-message-service,TIBCO Enterprise Message Service™
+tibco,tibco-enterprise-streaming,TIBCO® Enterprise Streaming
+tibco,tibco-enterprise-streaming-fix-engine,TIBCO® Enterprise Streaming - High-Performance FIX Engine
+tibco,tibco-flogo,TIBCO Flogo®
+tibco,tibco-flogo-extension-for-visual-studio-code,TIBCO Flogo® Extension for Visual Studio Code
+tibco,tibco-foresight-archive-and-retrieval-system,TIBCO Foresight™ Archive and Retrieval System
+tibco,tibco-foresight-connect-with-fhir,TIBCO Foresight® Connect with FHIR
+tibco,tibco-foresight-edisim,TIBCO Foresight® EDISIM®
+tibco,tibco-foresight-hipaa-validator-desktop,TIBCO Foresight® HIPAA Validator® Desktop
+tibco,tibco-foresight-instream,TIBCO Foresight™ Instream®
+tibco,tibco-foresight-operational-monitor,TIBCO Foresight® Operational Monitor
+tibco,tibco-foresight-rest-api,TIBCO Foresight® REST API
+tibco,tibco-foresight-studio,TIBCO Foresight™ Studio
+tibco,tibco-foresight-transaction-insight,TIBCO Foresight® Transaction Insight®
+tibco,tibco-foresight-translator,TIBCO Foresight® Translator
+tibco,tibco-foresight-translator-attachment-adapter,TIBCO Foresight® Translator Attachment Adapter
+tibco,tibco-ftl-enterprise-edition,TIBCO FTL® - Enterprise Edition
+tibco,tibco-fulfillment-provisioning,TIBCO® Fulfillment Provisioning
+tibco,tibco-gemini-powered-by-apache-cassandra,TIBCO® Gemini - Powered by Apache Cassandra®
+tibco,tibco-hawk-database-adapter,TIBCO Hawk® Database Adapter
+tibco,tibco-hawk-microagent-businessworks-6,TIBCO Hawk® Microagent for TIBCO Activematrix BusinessWorks™ 6
+tibco,tibco-hawk-microagent-bwce,TIBCO Hawk® Microagent for TIBCO BusinessWorks™ Container Edition
+tibco,tibco-hybrid-integration-connectivity-add-on,TIBCO® Hybrid Integration Connectivity Add-on
+tibco,tibco-integration,TIBCO® Integration
+tibco,tibco-iprocess-engine,TIBCO iProcess® Engine
+tibco,tibco-iprocess-server-objects-java,TIBCO iProcess® Server Objects (Java)
+tibco,tibco-iprocess-server-objects-net,TIBCO iProcess® Server Objects (.Net)
+tibco,tibco-iprocess-technology-plug-ins,TIBCO iProcess® Technology Plug-ins
+tibco,tibco-iprocess-web-services-client-plug-in,TIBCO iProcess® Web Services Client Plug-in
+tibco,tibco-iprocess-web-services-server-plug-in,TIBCO iProcess® Web Services Server Plug-in
+tibco,tibco-iprocess-workspace-browser,TIBCO iProcess® Workspace (Browser)
+tibco,tibco-iprocess-workspace-plug-ins,TIBCO iProcess® Workspace Plug-ins
+tibco,tibco-iprocess-workspace-windows,TIBCO iProcess® Workspace (Windows)
+tibco,tibco-mainframe-red,TIBCO® Mainframe RED
+tibco,tibco-mainframe-tcp-library,TIBCO® Mainframe TCP Library
+tibco,tibco-mainframe-webui,TIBCO® Mainframe WebUI
+tibco,tibco-managed-file-transfer-command-center,TIBCO® Managed File Transfer Command Center
+tibco,tibco-managed-file-transfer-internet-server,TIBCO® Managed File Transfer Internet Server
+tibco,tibco-mft-platform-server-unix,TIBCO® Managed File Transfer Platform Server for UNIX
+tibco,tibco-mft-platform-server-windows,TIBCO® Managed File Transfer Platform Server for Windows
+tibco,tibco-mft-platform-server-z-linux,TIBCO® Managed File Transfer Platform Server for z/Linux
+tibco,tibco-mdm,TIBCO® MDM
+tibco,tibco-mdm-studio,TIBCO® MDM Studio
+tibco,tibco-messaging,TIBCO® Messaging
+tibco,tibco-messaging-mosquitto-distribution-bridge-ee,TIBCO® Messaging - Eclipse Mosquitto Distribution - Bridge - Enterprise Edition
+tibco,tibco-messaging-mosquitto-distribution-core-ee,TIBCO® Messaging - Eclipse Mosquitto Distribution - Core - Enterprise Edition
+tibco,tibco-messaging-enterprise-edition,TIBCO® Messaging - Enterprise Edition
+tibco,tibco-messaging-schema-repository-kafka-ee,TIBCO® Messaging - Schema Repository for Apache Kafka - Enterprise Edition
+tibco,tibco-offer-and-price-engine,TIBCO® Offer and Price Engine
+tibco,tibco-operational-intelligence-hawk-redtail,TIBCO® Operational Intelligence Hawk® RedTail
+tibco,tibco-order-management,TIBCO® Order Management
+tibco,tibco-patterns,TIBCO® Patterns
+tibco,tibco-platform,TIBCO® Platform
+tibco,tibco-platform-add-on-for-bpm,TIBCO® Platform Add-on for Business Process Management
+tibco,tibco-platform-add-on-for-event-processing,TIBCO® Platform Add-on for Event Processing
+tibco,tibco-platform-command-line-interface,TIBCO® Platform Command Line Interface
+tibco,tibco-product-and-service-catalog,TIBCO® Product and Service Catalog
+tibco,tibco-product-and-service-catalog-ebx,TIBCO® Product and Service Catalog powered by TIBCO EBX®
+tibco,tibco-product-and-service-inventory,TIBCO® Product and Service Inventory
+tibco,tibco-product-and-service-inventory-2-1-0,TIBCO® Product and Service Inventory 2.1.0
+tibco,tibco-red-enabled-for-ziip,TIBCO® RED Enabled for zIIP
+tibco,tibco-rendezvous,TIBCO Rendezvous®
+tibco,tibco-rendezvous-network-service,TIBCO Rendezvous® Network Service
+tibco,tibco-reward,TIBCO® Reward
+tibco,tibco-rtview,TIBCO® RTView®
+tibco,tibco-runtime-agent,TIBCO Runtime Agent™
+tibco,tibco-scribe,TIBCO Scribe®
+tibco,tibco-silver-fabric-enabler-for-activespaces-ee,TIBCO Silver® Fabric Enabler for ActiveSpaces® Enterprise Edition
+tibco,tibco-streambase-high-performance-fix-engine,TIBCO StreamBase® High-Performance FIX Engine
+tibco,tibco-streaming,TIBCO® Streaming
+tibco,tibco-streaming-for-3gpp,TIBCO® Streaming for 3GPP™
+tibco,tibco-substation-es,TIBCO Substation ES™
+tibco,tibco-trading-partner-management-rest-api,TIBCO® Trading Partner Management REST API
+tibco,tibco-transaction-interface-for-cics,TIBCO Transaction Interface™ for CICS
+tibco,tibco-transaction-interface-for-ims,TIBCO Transaction Interface™ for IMS

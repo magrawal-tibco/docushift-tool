@@ -1,0 +1,5 @@
+﻿slug,version,old_url,local_source,new_path,staging_url,text_percent,missing_sentences_count,images_found,images_expected,toc_parent_matched,toc_position_matched,published_status,skip_reason,findings,triage,missing_sentences
+tibco-hybrid-integration-connectivity-add-on,3.11.0,,tibco-hybrid-integration-connectivity-add-on-3-11-0/doc/TIB_cn-addon-itg-suite_3.11.0_readme.txt,release-information/TIB_cn-addon-itg-suite_3.11.0_readme.txt,,,,,,,,ok,,,,
+tibco-hybrid-integration-connectivity-add-on,3.11.0,,tibco-hybrid-integration-connectivity-add-on-3-11-0/pdf/TIB_cn-addon-itg-suite_3.11.0_license.pdf,reference-documents/TIB_cn-addon-itg-suite_3.11.0_license.pdf,,,,,,,,ok,,,,
+tibco-hybrid-integration-connectivity-add-on,3.11.0,,tibco-hybrid-integration-connectivity-add-on-3-11-0/doc/TIB_cn-addon-itg-suite_ReminderNotice.txt,reference-documents/TIB_cn-addon-itg-suite_ReminderNotice.txt,,,,,,,,ok,,,,
+tibco-hybrid-integration-connectivity-add-on,3.11.0,,tibco-hybrid-integration-connectivity-add-on-3-11-0/doc/TIB_cn-addon-itg-suite_RTU.txt,reference-documents/TIB_cn-addon-itg-suite_RTU.txt,,,,,,,,ok,,,,

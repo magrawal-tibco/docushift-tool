@@ -1,0 +1,23 @@
+Tab,Row,Priority,Set Status to,Comment to add (26 Nov)
+Tibco UAT,47,Medium,New,"[Mayur] 26 Nov: Our Markdown has no blank lines in this table: installation.md (en-us-tib-foresight-userdocs, wip), the table at lines 196-449 has 0 blank lines. Please check the copy your pipeline reads after GitHub (GCS): the blank lines seem to be added there. DOCOPS-344."
+Tibco UAT,2,Medium,Completed,[Mayur] Retest 26 Nov: 'Edit this page on GitHub' shows on the page. The pop-up wording and BU names need a signed-in GitHub check; to confirm by hand.
+Tibco UAT,3,High,Completed,[Mayur] Retest 26 Nov: the edit link is on the page (EMS 10.5.1 Pulsar page). Whether the edit tool works needs a signed-in GitHub check; to confirm by hand.
+Tibco UAT,8,Medium,Closed,[Mayur] Retest 26 Nov: fixed. Breadcrumb reads Home > TIBCO Enterprise Message Service™ > Online Help > 10.5.1 > User Guide > Overview; 'Online Help' is no longer repeated.
+Tibco UAT,11,High,Closed,[Mayur] Retest 26 Nov: fixed. The ibi card opens https://stg-docs.ibi.com/ and the Spotfire card https://stg-docs.spotfire.com/.
+Tibco UAT,14,High,Closed,[Mayur] Retest 26 Nov (browser): fixed. #example-one-authentication-is-sufficient opens the heading 'Example: One Authentication is Sufficient'.
+Tibco UAT,15,High,Closed,[Mayur] Retest 26 Nov (browser): fixed. #emsserver_groupsserverstlsmonitor_tlscertificate_authoritycertificate opens the heading.
+Tibco UAT,16,High,Closed,[Mayur] Retest 26 Nov (browser): fixed. #ibm-zos-functions opens 'IBM z/OS Functions'.
+Tibco UAT,17,High,Re Opened,[Mayur] Retest 26 Nov (browser): not fixed for the en dash. The GitHub anchor #sxf9000--sxf9999 finds nothing; staging gives the heading id sxf9000-sxf9999 (one hyphen). https://stg-docs.tibco.com/us/en/tibco-adapter-for-files-ibm-i/online-help/5-0-1/appx02-6-1/appx02-6-4.html#sxf9000--sxf9999
+Tibco UAT,18,High,Re Opened,"[Mayur] Retest 26 Nov (browser): not fixed. #installation-1 finds nothing; the second 'Installation' heading has id 'installation', not numbered. https://stg-docs.tibco.com/us/en/tibco-foresight-connect-with-fhir/online-help/1-0-1/installation.html#installation-1"
+Tibco UAT,19,High,Closed,[Mayur] Retest 26 Nov (browser): fixed. #get-persistenceclustersclus_nameservers opens 'GET persistence/clusters/<clus_name>/servers'.
+Tibco UAT,33,Critical,Closed,"[Mayur] Retest 26 Nov: fixed. BusinessWorks 6.13.0 home page: 636 links, none to the author site."
+Tibco UAT,43,Medium,Completed,[Mayur] Retest 26 Nov: new TIBCO Platform text is on the landing page. To compare with the screenshot by hand; title link not possible (noted).
+Tibco UAT,44,Medium,Closed,[Mayur] Retest 26 Nov: fixed. Products A-Z sorts on the word after TIBCO; T lists only Trading Partner Management REST API and the two Transaction Interface products.
+Tibco UAT,46,Low,Closed,[Mayur] Retest 26 Nov: fixed. No product name on the landing page runs a word into ®.
+IBI UAT,9,High,Closed,[Mayur] Retest 26 Nov: fixed. No cross-reference link goes to the author site (BusinessWorks 6.13.0 example page).
+IBI UAT,11,Critical,Re Opened,"[Mayur] Retest 26 Nov: Client 9.3.0 and 9.3.1 'Installation Requirements' (Windows) are served in full now. WebFOCUS Installer 9.3.5 is still empty: 'Configuring WebFOCUS Help' shows 140 characters (about 2,300 in GitHub, unchanged since 25 Oct, no MadCap tags) and 'Installing ibi WebFOCUS Integrated Installation' 166 (about 43,000). https://stg-docs.ibi.com/us/en/ibi-webfocus-installer/online-help/9-3-5/ibi-webfocus-integrated-installation/configuring-webfocus-help.html"
+IBI UAT,13,High,Closed,[Mayur] Retest 26 Nov: fixed. App Studio 9.3.8 'Configuring ibi WebFOCUS App Studio Help': 12 of 12 pictures load from /content/dam/.
+IBI UAT,16,Low,Closed,[Mayur] Retest 26 Nov: fixed. No product name on the ibi landing page runs a word into ®.
+IBI UAT,17,Medium,Closed,[Mayur] Retest 26 Nov: fixed. No TIBCO Platform line on the ibi landing page.
+IBI UAT,18,Medium,Closed,[Mayur] Retest 26 Nov: fixed. Resources has 'License Information' with 'ibi product portfolio' and 'Terms for Cloud Software Group'.
+IBI UAT,19,Medium,Closed,[Mayur] Retest 26 Nov: fixed. The Legacy Products card has no licence-file line. Note: its 'Product-Specific Defined Parameters and Limitations' and 'Additional ... Omni-Gen Cloud' links go to '#' (see row 20).

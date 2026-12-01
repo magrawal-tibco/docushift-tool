@@ -1,0 +1,739 @@
+product,sheet_status,slug,versions_migrated,versions_total,our_reading,in_repo_on_wip
+TIBCO® Activation Service,Available on Stage,tibco-activation-service,2,2,migrated; listed on Products A-Z,en-us-tib-general-userdocs
+TIBCO ActiveMatrix® Adapter for Amdocs CRM,Missing on Stage,tibco-activematrix-adapter-for-amdocs-crm,0,2,not migrated: retired 2,
+TIBCO ActiveMatrix® Adapter for Database (TIBCO Business Studio™),Available on Stage,tibco-activematrix-adapter-for-database-tibco-business-studio,1,2,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter for Files for Unix/Win (TIBCO Business Studio™),Available on Stage,tibco-activematrix-adapter-for-files-for-unix-win-tibco-business-studio,1,2,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter for IBM i,Available on Stage,tibco-activematrix-adapter-for-ibm-i,5,7,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter for JD Edwards EnterpriseOne,Available on Stage,tibco-activematrix-adapter-for-jd-edwards-enterpriseone,1,3,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter for Kenan/BP,Missing on Stage,tibco-activematrix-adapter-for-kenan-bp,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix Adapter for SAP (TIBCO Business Studio),Available on Stage,tibco-activematrix-adapter-for-sap-tibco-business-studio,1,2,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter for WebSphere MQ,Missing on Stage,tibco-activematrix-adapter-for-websphere-mq,0,5,not migrated: retired 5,
+TIBCO ActiveMatrix® Adapter Framework,Available on Stage,tibco-activematrix-adapter-framework,8,12,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO ActiveMatrix® Adapter Service Engine for Files,Missing on Stage,tibco-activematrix-adapter-service-engine-for-files,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for IBM i,Missing on Stage,tibco-activematrix-adapter-service-engine-for-ibm-i,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for Lotus Notes,Missing on Stage,tibco-activematrix-adapter-service-engine-for-lotus-notes,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for PeopleSoft,Missing on Stage,tibco-activematrix-adapter-service-engine-for-peoplesoft,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for SAP,Missing on Stage,tibco-activematrix-adapter-service-engine-for-sap,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for Siebel,Missing on Stage,tibco-activematrix-adapter-service-engine-for-siebel,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for Tuxedo,Missing on Stage,tibco-activematrix-adapter-service-engine-for-tuxedo,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Adapter Service Engine for WebSphere MQ,Missing on Stage,tibco-activematrix-adapter-service-engine-for-websphere-mq,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Binding Type for Adapters,Missing on Stage,tibco-activematrix-binding-type-for-adapters,0,3,not migrated: retired 3,
+TIBCO ActiveMatrix® Binding Type for EJB,Missing on Stage,tibco-activematrix-binding-type-for-ejb,0,4,"not migrated: not eligible 3, retired 1",
+TIBCO ActiveMatrix® Binding Type for LDAP,Missing on Stage,tibco-activematrix-binding-type-for-ldap,0,1,not migrated: retired 1,
+TIBCO ActiveMatrix® Binding Type for REST,Missing on Stage,tibco-activematrix-binding-type-for-rest,0,2,not migrated: do_not_migrate 2,
+TIBCO ActiveMatrix® BPM,Available on Stage,tibco-activematrix-bpm,2,7,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO ActiveMatrix® BPM - Mobilespace for iOS 1.0.0,Missing on Stage,tibco-activematrix-bpm-mobilespace-for-ios-1-0-0,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix BusinessWorks™,Available on Stage,tibco-activematrix-businessworks,6,45,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs;en-us-tib-businessworks-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ ActiveAspects Plug-in,Available on Stage,tibco-activematrix-businessworks-activeaspects-plug-in,2,3,migrated; listed on Products A-Z,
+TIBCO ActiveMatrix BusinessWorks™ BPEL Extension,Available on Stage,tibco-activematrix-businessworks-bpel-extension,4,4,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in Component for AWS Common Services,Available on Stage,tibco-activematrix-businessworks-plug-in-component-for-aws-common-services,5,5,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in Development Kit,Available on Stage,tibco-activematrix-businessworks-plug-in-development-kit,3,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for ActiveSpaces®,Available on Stage,tibco-activematrix-businessworks-plug-in-for-activespaces,12,27,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon Redshift,Available on Stage,tibco-activematrix-businessworks-plug-in-for-amazon-redshift,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon S3,Available on Stage,tibco-activematrix-businessworks-plug-in-for-amazon-s3,3,10,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Amazon SQS and SNS,Available on Stage,tibco-activematrix-businessworks-plug-in-for-amazon-sqs-and-sns,3,11,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for AMQP,Available on Stage,tibco-activematrix-businessworks-plug-in-for-amqp,8,14,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Cassandra,Available on Stage,tibco-activematrix-businessworks-plug-in-for-apache-cassandra,2,4,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Kafka,Available on Stage,tibco-activematrix-businessworks-plug-in-for-apache-kafka,8,18,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Apache Pulsar,Available on Stage,tibco-activematrix-businessworks-plug-in-for-apache-pulsar,5,5,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Applicability Statement 2 (AS2 Protocol),Available on Stage,tibco-activematrix-businessworks-plug-in-for-applicability-statement-2-as2-protocol,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Azure Cloud Services (Azure Data Lake Storage Gen2),Available on Stage,tibco-activematrix-businessworks-plug-in-for-azure-cloud-services-azure-data-lake-storage-gen2,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for B2B,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-b2b,0,1,not migrated: do_not_migrate 1,
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Big Data,Available on Stage,tibco-activematrix-businessworks-plug-in-for-big-data,1,10,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for BusinessConnect™,Available on Stage,tibco-activematrix-businessworks-plug-in-for-businessconnect,5,11,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Change Data Capture,Available on Stage,tibco-activematrix-businessworks-plug-in-for-change-data-capture,2,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for CICS,Available on Stage,tibco-activematrix-businessworks-plug-in-for-cics,5,11,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Confidentiality,Available on Stage,tibco-activematrix-businessworks-plug-in-for-confidentiality,1,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Data Conversion,Available on Stage,tibco-activematrix-businessworks-plug-in-for-data-conversion,6,19,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Database,Available on Stage,tibco-activematrix-businessworks-plug-in-for-database,5,22,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI,Available on Stage,tibco-activematrix-businessworks-plug-in-for-edi,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI Healthcare Edition,Available on Stage,tibco-activematrix-businessworks-plug-in-for-edi-healthcare-edition,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for EDI Standard Edition,Available on Stage,tibco-activematrix-businessworks-plug-in-for-edi-standard-edition,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for EJB,Available on Stage,tibco-activematrix-businessworks-plug-in-for-ejb,2,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Facebook,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-facebook,2,14,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Files for Unix and Windows,Available on Stage,tibco-activematrix-businessworks-plug-in-for-files-for-unix-and-windows,2,11,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Formvine®,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-formvine,0,1,not migrated: retired 1,
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google BigQuery,Available on Stage,tibco-activematrix-businessworks-plug-in-for-google-bigquery,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google Cloud Pub/Sub,Available on Stage,tibco-activematrix-businessworks-plug-in-for-google-cloud-pub-sub,2,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Google Cloud Storage,Available on Stage,tibco-activematrix-businessworks-plug-in-for-google-cloud-storage,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for HL7 with FHIR,Available on Stage,tibco-activematrix-businessworks-plug-in-for-hl7-with-fhir,9,12,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks Plug-in for IBM i,Available on Stage,tibco-activematrix-businessworks-plug-in-for-ibm-i,1,9,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for IBM MQ,Available on Stage,tibco-activematrix-businessworks-plug-in-for-ibm-mq,6,22,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for JD Edwards EnterpriseOne,Available on Stage,tibco-activematrix-businessworks-plug-in-for-jd-edwards-enterpriseone,1,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Large XML,Available on Stage,tibco-activematrix-businessworks-plug-in-for-large-xml,2,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for LDAP,Available on Stage,tibco-activematrix-businessworks-plug-in-for-ldap,2,9,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Marketo,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-marketo,1,7,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for MDM,Available on Stage,tibco-activematrix-businessworks-plug-in-for-mdm,4,12,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks Plug-in for Microsoft Dynamics CRM,Available on Stage,tibco-activematrix-businessworks-plug-in-for-microsoft-dynamics-crm,4,19,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Microsoft Excel,Available on Stage,tibco-activematrix-businessworks-plug-in-for-microsoft-excel,1,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Microsoft SharePoint,Available on Stage,tibco-activematrix-businessworks-plug-in-for-microsoft-sharepoint,3,12,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Mobile Integration,Available on Stage,tibco-activematrix-businessworks-plug-in-for-mobile-integration,5,13,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for MongoDB,Available on Stage,tibco-activematrix-businessworks-plug-in-for-mongodb,4,15,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for MQTT,Available on Stage,tibco-activematrix-businessworks-plug-in-for-mqtt,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for NetSuite,Available on Stage,tibco-activematrix-businessworks-plug-in-for-netsuite,6,16,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for OData,Available on Stage,tibco-activematrix-businessworks-plug-in-for-odata,5,13,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for OData Services for SAP S/4HANA,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-odata-services-for-sap-s-4hana,2,6,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for OpenSpirit®,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-openspirit,0,7,not migrated: retired 7,
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle E-Business Suite,Available on Stage,tibco-activematrix-businessworks-plug-in-for-oracle-e-business-suite,1,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle Fusion Cloud Applications Suite,Available on Stage,tibco-activematrix-businessworks-plug-in-for-oracle-fusion-cloud-applications-suite,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Oracle Tuxedo,Available on Stage,tibco-activematrix-businessworks-plug-in-for-oracle-tuxedo,4,12,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for OSB,Available on Stage,tibco-activematrix-businessworks-plug-in-for-osb,2,2,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for OSIsoft PI System,Available on Stage,tibco-activematrix-businessworks-plug-in-for-osisoft-pi-system,2,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for PDF,Available on Stage,tibco-activematrix-businessworks-plug-in-for-pdf,2,7,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for PeopleSoft,Available on Stage,tibco-activematrix-businessworks-plug-in-for-peoplesoft,4,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Redis,Available on Stage,tibco-activematrix-businessworks-plug-in-for-redis,2,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for REST and JSON,Available on Stage,tibco-activematrix-businessworks-plug-in-for-rest-and-json,1,6,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Salesforce.com,Available on Stage,tibco-activematrix-businessworks-plug-in-for-salesforce-com,5,25,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Ariba,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sap-ariba,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Business Technology Platform,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sap-business-technology-platform,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP HANA Database,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sap-hana-database,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Solutions,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sap-solutions,5,23,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP SuccessFactors,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sap-successfactors,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for ServiceNow,Available on Stage,tibco-activematrix-businessworks-plug-in-for-servicenow,1,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for sFTP,Available on Stage,tibco-activematrix-businessworks-plug-in-for-sftp,4,10,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Siebel,Available on Stage,tibco-activematrix-businessworks-plug-in-for-siebel,2,8,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SmartMapper,Available on Stage,tibco-activematrix-businessworks-plug-in-for-smartmapper,3,7,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SMPP,Available on Stage,tibco-activematrix-businessworks-plug-in-for-smpp,1,4,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Snowflake,Available on Stage,tibco-activematrix-businessworks-plug-in-for-snowflake,3,6,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for SWIFT,Available on Stage,tibco-activematrix-businessworks-plug-in-for-swift,9,28,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO AuditSafe,Available on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-auditsafe,8,9,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Clarity,Available on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-clarity,1,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO eFTL™,Available on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-eftl,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO FTL®,Available on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-ftl,9,13,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Managed File Transfer,Available on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-managed-file-transfer,3,5,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for TIBCO® Patterns,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-tibco-patterns,14,18,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs;en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Transaction Insight®,Available on Stage,tibco-activematrix-businessworks-plug-in-for-transaction-insight,2,2,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Trillium,Available on Stage,tibco-activematrix-businessworks-plug-in-for-trillium,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Twitter,Missing on Stage,tibco-activematrix-businessworks-plug-in-for-twitter,1,6,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO ActiveMatrix BusinessWorks™ Plug-in for Workday,Available on Stage,tibco-activematrix-businessworks-plug-in-for-workday,2,3,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO ActiveMatrix BusinessWorks™ Service Engine Plug-in for Oracle E-Business Suite,Missing on Stage,tibco-activematrix-businessworks-service-engine-plug-in-for-oracle-e-business-suite,0,1,not migrated: archived 1,en-us-tib-bw-plugin-userdocs-resources
+TIBCO ActiveMatrix BusinessWorks™ Service Engine Plug-in for SmartMapper,Available on Stage,tibco-activematrix-businessworks-service-engine-plug-in-for-smartmapper,0,1,not migrated: archived 1,
+TIBCO ActiveMatrix BusinessWorks™ SmartMapper Enterprise Server,Missing on Stage,tibco-activematrix-businessworks-smartmapper-enterprise-server,2,3,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs;en-us-tib-businessworks-userdocs-resources
+TIBCO ActiveMatrix® Decisions,Missing on Stage,tibco-activematrix-decisions,0,6,not migrated: retired 6,
+TIBCO ActiveMatrix® Decisions Distribution for TIBCO Silver® Fabric,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO ActiveMatrix® Implementation Type for C++,Missing on Stage,tibco-activematrix-implementation-type-for-c++,0,5,not migrated: not eligible 5,
+TIBCO ActiveMatrix® Implementation Type for Microsoft CLR,Missing on Stage,tibco-activematrix-implementation-type-for-microsoft-clr,0,3,not migrated: not eligible 3,
+TIBCO ActiveMatrix® Implementation Type for Scripting in Ruby,Missing on Stage,tibco-activematrix-implementation-type-for-scripting-in-ruby,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Implementation Type for TIBCO Adapters,Missing on Stage,tibco-activematrix-implementation-type-for-tibco-adapters,0,1,not migrated: retired 1,
+TIBCO ActiveMatrix® Implementation Type for WCF Host,Missing on Stage,tibco-activematrix-implementation-type-for-wcf-host,0,1,not migrated: not eligible 1,
+TIBCO ActiveMatrix® Management Agent for WCF,Missing on Stage,tibco-activematrix-management-agent-for-wcf,0,3,not migrated: not eligible 3,
+TIBCO ActiveMatrix® Management Agent for WebSphere,Missing on Stage,tibco-activematrix-management-agent-for-websphere,0,3,not migrated: not eligible 3,
+TIBCO ActiveMatrix® Policy Director,Missing on Stage,tibco-activematrix-policy-director,0,4,not migrated: retired 4,
+TIBCO ActiveMatrix® Policy Manager,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO ActiveMatrix® Runtime UDDI Server,Missing on Stage,tibco-activematrix-runtime-uddi-server,0,2,not migrated: not eligible 2,
+TIBCO ActiveMatrix® Service Bus,Missing on Stage,tibco-activematrix-service-bus,0,8,not migrated: retired 8,
+TIBCO ActiveMatrix® Service Gateway,Missing on Stage,tibco-activematrix-service-gateway,0,1,not migrated: do_not_migrate 1,
+TIBCO ActiveMatrix® Service Grid,Available on Stage,tibco-activematrix-service-grid,2,9,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO ActiveMatrix® Service Grid - Container Edition,Missing on Stage,tibco-activematrix-service-grid-container-edition,0,2,not migrated: not eligible 2,
+TIBCO ActiveMatrix® Spotfire Enabler,Missing on Stage,tibco-activematrix-spotfire-enabler,0,1,not migrated: out of scope (scope_rule),
+TIBCO ActiveMatrix® Updater Tool for Java Runtime Environment (JRE),Missing on Stage,tibco-activematrix-updater-tool-for-java-runtime-environment-jre,0,2,not migrated: not eligible 2,
+TIBCO ActiveSpaces® - Enterprise Edition,Available on Stage,tibco-activespaces-enterprise-edition,8,49,migrated; listed on Products A-Z,en-us-tib-activespaces-userdocs;en-us-tib-activespaces-userdocs-resources
+TIBCO ActiveSpaces® Connector for Apache Kafka - Enterprise Edition,Missing on Stage,tibco-activespaces-connector-for-apache-kafka-enterprise-edition,0,1,not migrated: archived 1,
+TIBCO ActiveSpaces® Connector for Apache Pulsar - Enterprise Edition,Missing on Stage,tibco-activespaces-connector-for-apache-pulsar-enterprise-edition,0,1,not migrated: archived 1,
+TIBCO ActiveSpaces® Enterprise Edition Add-on,Missing on Stage,tibco-activespaces-enterprise-edition-add-on,0,1,not migrated: archived 1,
+TIBCO ActiveSpaces® Remote Client,Missing on Stage,tibco-activespaces-remote-client,0,7,not migrated: archived 7,
+TIBCO ActiveSpaces® Transactions,Missing on Stage,tibco-activespaces-transactions,0,26,not migrated: retired 26,
+Adapter Code for TIBCO® API Exchange and Joomla!,Available on Stage,adapter-code-for-tibco-api-exchange-and-joomla,2,2,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO Adapter™ for COM,Missing on Stage,tibco-adapter-for-com,0,1,not migrated: retired 1,
+TIBCO® Adapter for Files (IBM i),Available on Stage,tibco-adapter-for-files-ibm-i,1,3,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO Adapter™ for Files z/OS (MVS),Missing on Stage,tibco-adapter-for-files-z-os-mvs,0,1,not migrated: not eligible 1,
+TIBCO Adapter™ for Infranet 5.2.0,Missing on Stage,tibco-adapter-for-infranet-5-2-0,0,1,not migrated: not eligible 1,
+TIBCO Adapter™ for Oracle Applications,Missing on Stage,tibco-adapter-for-oracle-applications,0,1,not migrated: not eligible 1,
+TIBCO® Adapter Migration,Available on Stage,tibco-adapter-migration,3,3,migrated; listed on Products A-Z,en-us-tib-adapters-userdocs
+TIBCO® Adapter SDK,Available on Stage,tibco-adapter-sdk,1,2,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-adapters-userdocs
+TIBCO Administrator™ - Enterprise Edition,Available on Stage,tibco-administrator-enterprise-edition,3,17,migrated; listed on Products A-Z,en-us-tib-tra-userdocs;en-us-tib-tra-userdocs-resources
+TIBCO Administrator™ - Enterprise Edition Distribution for TIBCO Silver® Fabric,Missing on Stage,tibco-administrator-enterprise-edition-distribution-for-tibco-silver-fabric,0,1,not migrated: retired 1,
+TIBCO® Analytics,Missing on Stage,tibco-analytics,0,30,not migrated: out of scope (scope_rule),
+TIBCO® Analytics - Business Author Add-on,Missing on Stage,tibco-analytics-business-author-add-on,0,29,not migrated: out of scope (scope_rule),
+TIBCO® Analytics - Consumer Add-on,Missing on Stage,tibco-analytics-consumer-add-on,0,29,not migrated: out of scope (scope_rule),
+TIBCO® API Exchange Gateway,Available on Stage,tibco-api-exchange-gateway,1,13,migrated; listed on Products A-Z,en-us-tib-general-userdocs
+TIBCO® API Exchange Gateway Distribution for TIBCO Silver® Fabric,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO® API Exchange Manager,Missing on Stage,tibco-api-exchange-manager,0,8,"not migrated: do_not_migrate 4, archived 4",en-us-tib-general-userdocs-resources
+TIBCO® Application Integration B2B,Missing on Stage,tibco-application-integration-b2b,0,4,not migrated: do_not_migrate 4,
+TIBCO® AuditSafe,Missing on Stage,tibco-auditsafe,0,6,not migrated: retired 6,
+TIBCO® BPM Enterprise,Available on Stage,tibco-bpm-enterprise,4,16,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO® BPM Suite,Available on Stage,tibco-bpm-suite,4,6,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO Business Studio™ - Analyst Edition,Available on Stage,tibco-business-studio-analyst-edition,2,4,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO Business Studio™ - BPM Edition,Available on Stage,tibco-business-studio-bpm-edition,4,25,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs;en-us-tib-bpm-userdocs-resources
+TIBCO Business Studio™ - Community Edition,Available on Stage,tibco-business-studio-community-edition,1,1,migrated; listed on Products A-Z,en-us-tib-bpm-userdocs
+TIBCO Business Studio™ ActiveMatrix® Decisions Add-in,Missing on Stage,tibco-business-studio-activematrix-decisions-add-in,0,7,"not migrated: retired 5, not eligible 2",
+TIBCO Business Studio™ for Analysts,Missing on Stage,tibco-business-studio-for-analysts,0,3,not migrated: not eligible 3,
+TIBCO Business Studio™ iProcess® Add-in,Missing on Stage,tibco-business-studio-iprocess-add-in,0,1,not migrated: not eligible 1,
+TIBCO BusinessConnect™,Available on Stage,tibco-businessconnect,2,18,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ B2BPlugin for CMI,Missing on Stage,tibco-businessconnect-b2bplugin-for-cmi,0,1,not migrated: not eligible 1,
+TIBCO BusinessConnect™ ConfigStore Management Interface Protocol,Available on Stage,tibco-businessconnect-configstore-management-interface-protocol,1,3,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Container Edition,Available on Stage,tibco-businessconnect-container-edition,3,11,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Container Edition - ebXML Protocol,Available on Stage,tibco-businessconnect-container-edition-ebxml-protocol,2,5,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ Container Edition - EDI Protocol HIPAA Edition powered by Instream®,Available on Stage,tibco-businessconnect-container-edition-edi-protocol-hipaa-edition-powered-by-instream,2,4,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ Container Edition - EDI Protocol powered by Instream®,Available on Stage,tibco-businessconnect-container-edition-edi-protocol-powered-by-instream,3,8,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Container Edition - RosettaNet Protocol,Available on Stage,tibco-businessconnect-container-edition-rosettanet-protocol,2,8,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Container Edition - Services Plug-in,Available on Stage,tibco-businessconnect-container-edition-services-plug-in,2,8,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Container Edition - SOAP Protocol,Available on Stage,tibco-businessconnect-container-edition-soap-protocol,2,5,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ Container Edition ConfigStore Management Interface Protocol,Available on Stage,tibco-businessconnect-container-edition-configstore-management-interface-protocol,3,4,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ cXML Protocol,Available on Stage,tibco-businessconnect-cxml-protocol,1,3,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Distribution for TIBCO Silver® Fabric,Missing on Stage,tibco-businessconnect-distribution-for-tibco-silver-fabric,0,1,not migrated: retired 1,
+TIBCO BusinessConnect™ ebXML Protocol,Available on Stage,tibco-businessconnect-ebxml-protocol,2,6,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ EDI Protocol HIPAA Edition powered by Instream®,Available on Stage,tibco-businessconnect-edi-protocol-hipaa-edition-powered-by-instream,1,7,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ EDI Protocol powered by Instream®,Available on Stage,tibco-businessconnect-edi-protocol-powered-by-instream,2,14,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Palette,Available on Stage,tibco-businessconnect-palette,2,5,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Palette Distribution for TIBCO Silver® Fabric,Missing on Stage,tibco-businessconnect-palette-distribution-for-tibco-silver-fabric,0,1,not migrated: retired 1,
+TIBCO BusinessConnect™ Partner Management Portal,Available on Stage,tibco-businessconnect-partner-management-portal,3,3,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ Plug-in for FTP Server,Available on Stage,tibco-businessconnect-plug-in-for-ftp-server,1,1,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs
+TIBCO BusinessConnect™ Plug-in for SSH Server,Available on Stage,tibco-businessconnect-plug-in-for-ssh-server,1,3,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Remote,Missing on Stage,tibco-businessconnect-remote,0,1,not migrated: not eligible 1,
+TIBCO BusinessConnect™ RosettaNet Protocol,Available on Stage,tibco-businessconnect-rosettanet-protocol,1,2,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Services Plug-in,Available on Stage,tibco-businessconnect-services-plug-in,2,4,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ SOAP Protocol,Available on Stage,tibco-businessconnect-soap-protocol,2,6,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessConnect™ Trading Community Management,Available on Stage,tibco-businessconnect-trading-community-management,3,4,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO BusinessEvents® Data Modeling,Missing on Stage,tibco-businessevents-data-modeling,0,16,"not migrated: archived 15, not eligible 1",en-us-tib-businessevents-userdocs-resources
+TIBCO BusinessEvents® Decision Manager,Missing on Stage,tibco-businessevents-decision-manager,0,16,not migrated: archived 16,
+TIBCO BusinessEvents® Enterprise Edition,Available on Stage,tibco-businessevents-enterprise-edition,2,32,migrated; listed on Products A-Z,en-us-tib-businessevents-userdocs;en-us-tib-businessevents-userdocs-resources
+TIBCO BusinessEvents® Event Stream Processing,Missing on Stage,tibco-businessevents-event-stream-processing,0,16,"not migrated: archived 15, not eligible 1",en-us-tib-businessevents-userdocs-resources
+TIBCO BusinessEvents® Extreme,Missing on Stage,tibco-businessevents-extreme,0,20,not migrated: retired 20,
+TIBCO BusinessEvents® Plug-in for EDI Healthcare Edition,Missing on Stage,tibco-businessevents-plug-in-for-edi-healthcare-edition,0,1,not migrated: archived 1,en-us-tib-businessevents-userdocs-resources
+TIBCO BusinessEvents® Plug-in for EDI Standard Edition,Missing on Stage,tibco-businessevents-plug-in-for-edi-standard-edition,0,1,not migrated: archived 1,en-us-tib-businessevents-userdocs-resources
+TIBCO BusinessEvents® Process Orchestration,Missing on Stage,tibco-businessevents-process-orchestration,0,20,not migrated: archived 20,
+TIBCO BusinessEvents® Views,Missing on Stage,tibco-businessevents-views,0,19,not migrated: archived 19,
+TIBCO BusinessWorks™ COBOL Copybook Plug-in,Missing on Stage,tibco-businessworks-cobol-copybook-plug-in,0,1,not migrated: retired 1,
+TIBCO BusinessWorks™ Collaborator,Missing on Stage,tibco-businessworks-collaborator,0,5,"not migrated: retired 4, do_not_migrate 1",en-us-tib-businessworks-userdocs-resources
+TIBCO BusinessWorks™ Container Edition,Missing on Stage,tibco-businessworks-container-edition,1,39,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs;en-us-tib-businessworks-userdocs-resources
+TIBCO BusinessWorks™ Container Edition Buildpack for PCF,Missing on Stage,tibco-businessworks-container-edition-buildpack-for-pcf,0,1,not migrated: do_not_migrate 1,
+TIBCO BusinessWorks™ Enterprise,Available on Stage,tibco-businessworks-enterprise,3,30,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs;en-us-tib-businessworks-userdocs-resources
+TIBCO BusinessWorks™ FormBuilder,Available on Stage,tibco-businessworks-formbuilder,1,3,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs
+TIBCO BusinessWorks™ IntegrationManager Plug-in,Available on Stage,tibco-businessworks-integrationmanager-plug-in,1,1,migrated; listed on Products A-Z,
+TIBCO BusinessWorks™ Plug-in for AI,Available on Stage,tibco-businessworks-plug-in-for-ai,3,3,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-bw-plugin-userdocs
+TIBCO BusinessWorks™ Plug-in for MCP Client,Missing on Stage,,0,0,"MISSED: public on docs.tibco.com (bwpluginmcpclient/5.0.0), not in our catalog; added 23 Nov (delta3)",
+TIBCO BusinessWorks™ Plug-in for TIBCO® AuditSafe for TIBCO® Platform,Available on Stage,tibco-businessworks-plug-in-for-tibco-auditsafe-for-tibco-platform,1,1,migrated; listed on Products A-Z,en-us-tib-bw-plugin-userdocs
+TIBCO BusinessWorks™ ProcessMonitor,Missing on Stage,tibco-businessworks-processmonitor,0,10,not migrated: retired 10,
+TIBCO BusinessWorks™ XA Transaction Manager,Missing on Stage,tibco-businessworks-xa-transaction-manager,0,2,not migrated: retired 2,
+TIBCO® Clarity,Missing on Stage,tibco-clarity,0,14,"not migrated: archived 13, do_not_migrate 1",en-us-tib-general-userdocs-resources
+TIBCO® Clarity - Cloud Edition,Missing on Stage,tibco-clarity-cloud-edition,0,2,not migrated: archived 2,
+TIBCO® Clarity - Enterprise Edition,Missing on Stage,tibco-clarity-enterprise-edition,0,4,not migrated: retired 4,
+TIBCO Cloud™,Missing on Stage,tibco-cloud,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Administration,Missing on Stage,tibco-cloud-administration,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ API Modeler,Available on Stage,tibco-cloud-api-modeler,1,6,migrated; listed on Products A-Z,en-us-tib-cloud-userdocs
+TIBCO Cloud™ AuditSafe,Missing on Stage,tibco-cloud-auditsafe,0,3,not migrated: do_not_migrate 3,
+TIBCO Cloud Bus™,Missing on Stage,tibco-cloud-bus,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Data Streams,Missing on Stage,tibco-cloud-data-streams,0,1,not migrated: archived 1,
+TIBCO Cloud™ EBX®,Missing on Stage,tibco-cloud-ebx,0,1,not migrated: out of scope (scope_rule),
+TIBCO Cloud™ Events,Missing on Stage,tibco-cloud-events,0,1,not migrated: do_not_migrate 1,
+TIBCO® Cloud Integration (iPaaS),Missing on Stage,tibco-cloud-integration-ipaas,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Integration - BusinessWorks™ (PAYG),Available on Stage,tibco-cloud-integration-businessworks-payg,1,13,migrated; listed on Products A-Z,en-us-tib-cloud-userdocs
+TIBCO Cloud™ Integration - Flogo® (PAYG),Available on Stage,tibco-cloud-integration-flogo-payg,1,6,migrated; listed on Products A-Z,en-us-tib-cloud-userdocs
+TIBCO Cloud™ Integration - Hybrid,Available on Stage,tibco-cloud-integration-hybrid,1,33,migrated; listed on Products A-Z,en-us-tib-cloud-userdocs
+TIBCO Cloud™ Integration - Hybrid - Connectivity Add-On,Available on Stage,tibco-cloud-integration-hybrid-connectivity-add-on,1,33,migrated; listed on Products A-Z,en-us-tib-cloud-userdocs
+TIBCO Cloud™ Integration - Hybrid Plan,Missing on Stage,tibco-cloud-integration-hybrid-plan,0,27,"not migrated: archived 18, do_not_migrate 9",
+TIBCO Cloud™ Integration for Salesforce,Missing on Stage,tibco-cloud-integration-for-salesforce,0,2,not migrated: out of scope (manual),
+TIBCO Cloud™ Live Apps,Missing on Stage,tibco-cloud-live-apps,0,1,not migrated: do_not_migrate 1,
+TIBCO® Cloud MDM,Missing on Stage,tibco-cloud-mdm,0,4,"not migrated: archived 2, retired 2",
+TIBCO Cloud™ Messaging,Missing on Stage,tibco-cloud-messaging,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Metadata,Missing on Stage,tibco-cloud-metadata,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Nimbus® Essentials,Missing on Stage,tibco-cloud-nimbus-essentials,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Nimbus® Professional,Missing on Stage,tibco-cloud-nimbus-professional,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Passport,Missing on Stage,tibco-cloud-passport,0,1,not migrated: do_not_migrate 1,
+TIBCO Cloud™ Spotfire® 12.0.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.1,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.10,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.11,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.12,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.2,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.3,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.4,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.5,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.6,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.7,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.8,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.0.9,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.1.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.1.1,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.2.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.3.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.4.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 12.5.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.1,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.2,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.3,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.4,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.5,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.6,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.7,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.0.9,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.1.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.2.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.3.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.4.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.4.1,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.4.2,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.5.0,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.6.0,Missing on Stage,tibco-cloud-spotfire-14-6-0,0,1,not migrated: out of scope (scope_rule),
+TIBCO Cloud™ Spotfire® 14.6.1,Missing on Stage,,0,0,"Spotfire (TIBCO Cloud Spotfire, one line per release); not part of the TIBCO site",
+TIBCO Cloud™ Spotfire® 14.6.2,Missing on Stage,tibco-cloud-spotfire-14-6-2,0,1,not migrated: out of scope (scope_rule),
+TIBCO ComputeDB™ - Enterprise Edition,Missing on Stage,tibco-computedb-enterprise-edition,0,3,not migrated: archived 3,
+TIBCO Configuration Tool,Missing on Stage,tibco-configuration-tool,0,1,not migrated: not eligible 1,
+TIBCO® Control Plane,Available on Stage,tibco-control-plane,21,21,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-platform-userdocs
+TIBCO® Credit Union - ADMS Application - WebFOCUS® Add-on,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO® Credit Union Cloud - ADMS Application - WebFOCUS® Add-on,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO® Data Science - Package for Notebooks,Missing on Stage,tibco-data-science-package-for-notebooks,0,2,not migrated: Spotfire,
+TIBCO® Data Science - Team Studio,Missing on Stage,tibco-data-science-team-studio,0,8,not migrated: Spotfire,
+TIBCO® Data Science for TIBCO Spotfire® Analyst,Missing on Stage,tibco-data-science-for-tibco-spotfire-analyst,1,6,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO® Data Science Service for TIBCO Spotfire®,Missing on Stage,tibco-data-science-service-for-tibco-spotfire,1,5,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO® Data Virtualization,Missing on Stage,tibco-data-virtualization,3,26,"migrated and in the repos, NOT listed on Products A-Z",en-us-spotfire-data-virtualization-userdocs;en-us-tib-data-management-userdocs-resources
+TIBCO® Database Drivers Supplement,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO DataSynapse Federator™,Missing on Stage,tibco-datasynapse-federator,0,6,not migrated: out of scope (manual),
+TIBCO DataSynapse GridServer® LogViewer,Missing on Stage,tibco-datasynapse-gridserver-logviewer,0,1,not migrated: out of scope (manual),
+TIBCO DataSynapse GridServer® Manager,Missing on Stage,tibco-datasynapse-gridserver-manager,0,12,not migrated: out of scope (manual),
+TIBCO DataSynapse™ High-Performance Computing Cloud Adapter,Missing on Stage,tibco-datasynapse-high-performance-computing-cloud-adapter,0,9,not migrated: out of scope (manual),
+TIBCO Designer™,Missing on Stage,tibco-designer,0,7,not migrated: archived 7,en-us-tib-tra-userdocs-resources
+TIBCO Designer™ Add-in for TIBCO Business Studio™,Available on Stage,tibco-designer-add-in-for-tibco-business-studio,8,8,migrated; listed on Products A-Z,en-us-tib-tra-userdocs
+TIBCO® DQ Service Provider - DQS Add-on,Missing on Stage,tibco-dq-service-provider-dqs-add-on,0,1,not migrated: archived 1,
+TIBCO Drivers,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO EBX™,Missing on Stage,tibco-ebx,0,54,not migrated: out of scope (scope_rule),
+TIBCO EBX™ Add-ons,Missing on Stage,tibco-ebx-add-ons,0,69,not migrated: out of scope (scope_rule),
+TIBCO EBX® Cloud Enterprise,Missing on Stage,tibco-ebx-cloud-enterprise,0,1,not migrated: out of scope (scope_rule),
+TIBCO EBX™ GO for iOS,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO eFTL™ - Enterprise Edition,Available on Stage,tibco-eftl-enterprise-edition,6,42,migrated; listed on Products A-Z,en-us-tib-ftl-userdocs;en-us-tib-ftl-userdocs-resources
+TIBCO® EMS Client for IBM i,Available on Stage,tibco-ems-client-for-ibm-i,1,12,migrated; listed on Products A-Z,en-us-tib-ems-userdocs;en-us-tib-ems-userdocs-resources
+TIBCO® EMS Client for z/OS (CICS),Missing on Stage,tibco-ems-client-for-z-os-cics,0,9,"not migrated: retired 7, archived 2",
+TIBCO® EMS Client for z/OS (MVS),Missing on Stage,tibco-ems-client-for-z-os-mvs,0,10,"not migrated: retired 8, archived 2",
+TIBCO® EMS Transport Channel for WCF,Missing on Stage,tibco-ems-transport-channel-for-wcf,0,3,not migrated: archived 3,en-us-tib-ems-userdocs-resources
+TIBCO® Enterprise Administrator,Available on Stage,tibco-enterprise-administrator,2,11,migrated; listed on Products A-Z,en-us-tib-general-userdocs;en-us-tib-general-userdocs-resources
+TIBCO® Enterprise Administrator SDK,Missing on Stage,tibco-enterprise-administrator-sdk,0,7,not migrated: archived 7,
+TIBCO® Enterprise Foresight®,Available on Stage,tibco-enterprise-foresight,2,2,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO® Enterprise Foresight® Healthcare Add-on,Available on Stage,tibco-enterprise-foresight-healthcare-add-on,2,2,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO® Enterprise Fulfillment Orchestration Suite,Available on Stage,tibco-enterprise-fulfillment-orchestration-suite,1,1,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs
+TIBCO® Enterprise MDM,Available on Stage,tibco-enterprise-mdm,1,1,migrated; listed on Products A-Z,en-us-tib-data-management-userdocs
+TIBCO Enterprise Message Service™,Available on Stage,tibco-enterprise-message-service,6,35,migrated; listed on Products A-Z,en-us-tib-ems-userdocs;en-us-tib-ems-userdocs-resources
+TIBCO® Enterprise Streaming,Available on Stage,tibco-enterprise-streaming,5,5,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs
+TIBCO® Enterprise Streaming - High-Performance FIX Engine,Available on Stage,tibco-enterprise-streaming-high-performance-fix-engine,5,5,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs
+TIBCO® Event Processing,Missing on Stage,tibco-event-processing,0,2,not migrated: archived 2,
+TIBCO Flogo®,Available on Stage,tibco-flogo,7,53,migrated; listed on Products A-Z,en-us-tib-flogo-userdocs
+TIBCO Flogo® Connection for Microsoft Azure,Missing on Stage,tibco-flogo-connection-for-microsoft-azure,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connection for SAP,Missing on Stage,tibco-flogo-connection-for-sap,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector DB Service,Missing on Stage,tibco-flogo-connector-db-service,0,5,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon DynamoDB,Missing on Stage,tibco-flogo-connector-for-amazon-dynamodb,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon Elastic File System,Missing on Stage,tibco-flogo-connector-for-amazon-elastic-file-system,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon Glacier,Missing on Stage,tibco-flogo-connector-for-amazon-glacier,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon Kinesis,Missing on Stage,tibco-flogo-connector-for-amazon-kinesis,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon Redshift,Missing on Stage,tibco-flogo-connector-for-amazon-redshift,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon S3,Missing on Stage,tibco-flogo-connector-for-amazon-s3,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon SNS,Missing on Stage,tibco-flogo-connector-for-amazon-sns,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Amazon SQS,Missing on Stage,tibco-flogo-connector-for-amazon-sqs,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Apache Avro,Missing on Stage,tibco-flogo-connector-for-apache-avro,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Apache CouchDB,Missing on Stage,tibco-flogo-connector-for-apache-couchdb,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Apache Kafka,Missing on Stage,tibco-flogo-connector-for-apache-kafka,0,6,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Apache Pulsar,Missing on Stage,tibco-flogo-connector-for-apache-pulsar,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Apache Solr,Missing on Stage,tibco-flogo-connector-for-apache-solr,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Data Conversion,Missing on Stage,tibco-flogo-connector-for-data-conversion,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for DocuSign,Missing on Stage,tibco-flogo-connector-for-docusign,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for GitHub,Missing on Stage,tibco-flogo-connector-for-github,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Google Cloud Pub/Sub,Missing on Stage,tibco-flogo-connector-for-google-cloud-pub-sub,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Google Cloud SQL,Missing on Stage,tibco-flogo-connector-for-google-cloud-sql,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Google Cloud Storage,Missing on Stage,tibco-flogo-connector-for-google-cloud-storage,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Google Docs,Missing on Stage,tibco-flogo-connector-for-google-docs,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Google Sheets,Missing on Stage,tibco-flogo-connector-for-google-sheets,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Greenplum Database,Missing on Stage,tibco-flogo-connector-for-greenplum-database,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for HTTP,Missing on Stage,tibco-flogo-connector-for-http,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for HubSpot,Missing on Stage,tibco-flogo-connector-for-hubspot,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for IBM MQ,Missing on Stage,tibco-flogo-connector-for-ibm-mq,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Jira,Missing on Stage,tibco-flogo-connector-for-jira,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Magento,Missing on Stage,tibco-flogo-connector-for-magento,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for MailChimp,Missing on Stage,tibco-flogo-connector-for-mailchimp,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Marketo,Missing on Stage,tibco-flogo-connector-for-marketo,0,5,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Microsoft Azure Data Factory,Missing on Stage,tibco-flogo-connector-for-microsoft-azure-data-factory,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Microsoft Azure Service Bus,Missing on Stage,tibco-flogo-connector-for-microsoft-azure-service-bus,0,6,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Microsoft Azure Storage,Missing on Stage,tibco-flogo-connector-for-microsoft-azure-storage,0,5,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Microsoft SQL Server,Missing on Stage,tibco-flogo-connector-for-microsoft-sql-server,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for MongoDB,Missing on Stage,tibco-flogo-connector-for-mongodb,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for MQTT,Missing on Stage,tibco-flogo-connector-for-mqtt,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for OData,Missing on Stage,tibco-flogo-connector-for-odata,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Oracle Database,Missing on Stage,tibco-flogo-connector-for-oracle-database,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Oracle MySQL,Missing on Stage,tibco-flogo-connector-for-oracle-mysql,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for PostgreSQL,Missing on Stage,tibco-flogo-connector-for-postgresql,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Redis,Missing on Stage,tibco-flogo-connector-for-redis,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Riak,Missing on Stage,tibco-flogo-connector-for-riak,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Salesforce Pardot,Missing on Stage,tibco-flogo-connector-for-salesforce-pardot,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Salesforce.com,Missing on Stage,tibco-flogo-connector-for-salesforce-com,0,10,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Salesforce.com Einstein Analytics,Missing on Stage,tibco-flogo-connector-for-salesforce-com-einstein-analytics,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for SAP Cloud for Customer,Missing on Stage,tibco-flogo-connector-for-sap-cloud-for-customer,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for SAP HANA Database,Missing on Stage,tibco-flogo-connector-for-sap-hana-database,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for SAP S/4HANA Cloud,Missing on Stage,tibco-flogo-connector-for-sap-s-4hana-cloud,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for SAP SuccessFactors,Missing on Stage,tibco-flogo-connector-for-sap-successfactors,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for sFTP,Missing on Stage,tibco-flogo-connector-for-sftp,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Slack,Missing on Stage,tibco-flogo-connector-for-slack,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Snowflake,Missing on Stage,tibco-flogo-connector-for-snowflake,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Stripe,Missing on Stage,tibco-flogo-connector-for-stripe,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for SugarCRM,Missing on Stage,tibco-flogo-connector-for-sugarcrm,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for TIBCO Cloud™ AuditSafe,Missing on Stage,tibco-flogo-connector-for-tibco-cloud-auditsafe,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for TIBCO Cloud™ Messaging,Missing on Stage,tibco-flogo-connector-for-tibco-cloud-messaging,0,4,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for TIBCO® Data Virtualization,Missing on Stage,tibco-flogo-connector-for-tibco-data-virtualization,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for TIBCO Enterprise Message Service™,Missing on Stage,tibco-flogo-connector-for-tibco-enterprise-message-service,0,2,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Twilio,Missing on Stage,tibco-flogo-connector-for-twilio,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for WebSockets,Missing on Stage,tibco-flogo-connector-for-websockets,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Zoho CRM,Missing on Stage,tibco-flogo-connector-for-zoho-crm,0,3,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Connector for Zuora,Missing on Stage,tibco-flogo-connector-for-zuora,0,1,not migrated: out of scope (scope_rule),
+TIBCO Flogo® Extension for Visual Studio Code,Available on Stage,tibco-flogo-extension-for-visual-studio-code,1,11,migrated; listed on Products A-Z,en-us-tib-flogo-userdocs
+TIBCO Foresight™ Archive and Retrieval System,Available on Stage,tibco-foresight-archive-and-retrieval-system,3,8,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight BusinessConnect™ Insight,Missing on Stage,tibco-foresight-businessconnect-insight,0,1,not migrated: not eligible 1,
+TIBCO Foresight® Connect with FHIR,Available on Stage,tibco-foresight-connect-with-fhir,2,2,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® EDISIM®,Available on Stage,tibco-foresight-edisim,3,8,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® EDISIM® DocSuite,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO Foresight® HIPAA Validator® Desktop,Available on Stage,tibco-foresight-hipaa-validator-desktop,3,8,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® ICD-10 Conversion Adapter,Missing on Stage,tibco-foresight-icd-10-conversion-adapter,0,2,not migrated: not eligible 2,
+TIBCO Foresight™ Instream®,Available on Stage,tibco-foresight-instream,5,16,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® Instream® MAC Adapter,Missing on Stage,tibco-foresight-instream-mac-adapter,0,2,not migrated: archived 2,
+TIBCO Foresight® Operational Monitor,Available on Stage,tibco-foresight-operational-monitor,3,8,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® REST API,Available on Stage,tibco-foresight-rest-api,3,6,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight™ Studio,Available on Stage,tibco-foresight-studio,5,14,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® Transaction Insight®,Available on Stage,tibco-foresight-transaction-insight,3,8,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® Transaction Insight® Standard Edition,Missing on Stage,tibco-foresight-transaction-insight-standard-edition,0,1,not migrated: archived 1,
+TIBCO Foresight® Translator,Available on Stage,tibco-foresight-translator,3,13,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Foresight® Translator Attachment Adapter,Available on Stage,tibco-foresight-translator-attachment-adapter,2,4,migrated; listed on Products A-Z,en-us-tib-foresight-userdocs
+TIBCO Formvine®,Missing on Stage,tibco-formvine,0,9,not migrated: retired 9,
+TIBCO FTL® - Enterprise Edition,Available on Stage,tibco-ftl-enterprise-edition,6,51,migrated; listed on Products A-Z,en-us-tib-ftl-userdocs;en-us-tib-ftl-userdocs-resources
+TIBCO® Fulfillment Orchestration Suite,Missing on Stage,tibco-fulfillment-orchestration-suite,0,1,not migrated: not eligible 1,
+TIBCO® Fulfillment Provisioning,Available on Stage,tibco-fulfillment-provisioning,2,6,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO® Fulfillment Provisioning Client Adapter for BSCS,Missing on Stage,tibco-fulfillment-provisioning-client-adapter-for-bscs,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Client Adapter for Files,Missing on Stage,tibco-fulfillment-provisioning-client-adapter-for-files,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Client Adapter for HTTP,Missing on Stage,tibco-fulfillment-provisioning-client-adapter-for-http,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Load Balancer,Missing on Stage,tibco-fulfillment-provisioning-load-balancer,0,4,not migrated: not eligible 4,
+TIBCO® Fulfillment Provisioning Session Layer for Files,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-files,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for FTP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-ftp,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for HTTP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-http,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for LDAP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-ldap,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for ODBC,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-odbc,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for PAD,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-pad,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for RADIUS,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-radius,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for SMPP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-smpp,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for SNMP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-snmp,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for SSH,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-ssh,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for TELNET,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-telnet,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Provisioning Session Layer for TFTP,Missing on Stage,tibco-fulfillment-provisioning-session-layer-for-tftp,0,2,not migrated: not eligible 2,
+TIBCO® Fulfillment Studio,Missing on Stage,tibco-fulfillment-studio,0,1,not migrated: not eligible 1,
+TIBCO® Gemini - Powered by Apache Cassandra®,Missing on Stage,tibco-gemini-powered-by-apache-cassandra,1,5,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO GEMS™,Available on Stage,tibco-gems,0,2,"not migrated: ELIGIBLE, NOT PUBLISHED 1, not eligible 1",en-us-tib-messaging-userdocs
+TIBCO® General Interface - Enterprise Edition,Missing on Stage,tibco-general-interface-enterprise-edition,0,3,"not migrated: do_not_migrate 2, not eligible 1",
+TIBCO GeoAnalytics,Missing on Stage,tibco-geoanalytics,0,2,not migrated: archived 2,
+TIBCO GeoAnalytics Builder,Missing on Stage,tibco-geoanalytics-builder,0,1,not migrated: archived 1,
+TIBCO® Graph Database - Community Edition,Missing on Stage,tibco-graph-database-community-edition,0,2,not migrated: archived 2,
+TIBCO® Graph Database - Enterprise Edition,Missing on Stage,tibco-graph-database-enterprise-edition,0,8,not migrated: retired 8,
+TIBCO® Graphical ActiveSpaces®,Missing on Stage,tibco-graphical-activespaces,0,1,"not migrated: ELIGIBLE, NOT PUBLISHED 1",
+TIBCO® Graphical Rendezvous®,Available on Stage,tibco-graphical-rendezvous,0,1,not migrated: not eligible 1,en-us-tib-messaging-userdocs
+TIBCO® Grid Analytics,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO Hawk® - Container Edition,Missing on Stage,tibco-hawk-container-edition,0,2,not migrated: retired 2,
+TIBCO Hawk ActiveMatrix® Plug-in,Missing on Stage,tibco-hawk-activematrix-plug-in,0,2,not migrated: not eligible 2,
+TIBCO Hawk® Adapter for Tivoli,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO Hawk® Database Adapter,Available on Stage,tibco-hawk-database-adapter,2,6,migrated; listed on Products A-Z,en-us-tib-hawk-userdocs;en-us-tib-hawk-userdocs-resources
+TIBCO Hawk® JMX Plug-in,Missing on Stage,tibco-hawk-jmx-plug-in,0,3,"not migrated: not eligible 2, retired 1",en-us-tib-hawk-userdocs-resources
+TIBCO Hawk® Microagent for TIBCO Activematrix BusinessWorks™ 6,Available on Stage,tibco-hawk-microagent-for-tibco-activematrix-businessworks-6,2,8,migrated; listed on Products A-Z,en-us-tib-hawk-userdocs;en-us-tib-hawk-userdocs-resources
+TIBCO Hawk® Microagent for TIBCO BusinessWorks™ Container Edition,Available on Stage,tibco-hawk-microagent-for-tibco-businessworks-container-edition,1,5,migrated; listed on Products A-Z,en-us-tib-hawk-userdocs;en-us-tib-hawk-userdocs-resources
+TIBCO Hawk® Microagent for TIBCO FTL®/TIBCO eFTL™,Missing on Stage,tibco-hawk-microagent-for-tibco-ftl-tibco-eftl,0,2,"not migrated: not eligible 1, retired 1",en-us-tib-hawk-userdocs-resources
+TIBCO Hawk® SNMP Adapter,Missing on Stage,tibco-hawk-snmp-adapter,0,4,"not migrated: retired 3, archived 1",en-us-tib-hawk-userdocs-resources
+TIBCO® Health Essentials Cloud,Missing on Stage,tibco-health-essentials-cloud,0,1,not migrated: not eligible 1,
+TIBCO® Hybrid Integration,Missing on Stage,tibco-hybrid-integration,0,36,"not migrated: archived 25, do_not_migrate 11",
+TIBCO® Hybrid Integration Connectivity Add-on,Missing on Stage,tibco-hybrid-integration-connectivity-add-on,1,31,"migrated and in the repos, NOT listed on Products A-Z",
+ibi,Missing on Stage,,0,0,blank or BU-level row ('ibi'),
+ibi™ AI Assistant,Missing on Stage,ibi-ai-assistant,2,2,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ Data Intelligence,Missing on Stage,ibi-data-intelligence,5,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-di-ism-userdocs
+ibi™ Data Quality,Missing on Stage,ibi-data-quality,8,8,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-di-ism-userdocs
+ibi™ FOCUS®,Missing on Stage,ibi-focus,19,26,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-focus-userdocs
+ibi™ iWay® Service Manager,Missing on Stage,ibi-iway-service-manager,7,8,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-di-ism-userdocs
+ibi™ iWay® Service Manager EDI Add-on,Missing on Stage,ibi-iway-service-manager-edi-add-on,2,2,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-di-ism-userdocs
+ibi™ MDM Add-on for Global Data Synchronization,Available on Stage,ibi-mdm-add-on-for-global-data-synchronization,1,8,migrated; listed on Products A-Z,en-us-tib-data-management-userdocs;en-us-tib-data-management-userdocs-resources
+ibi™ Omni-Gen®,Missing on Stage,ibi-omni-gen,1,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi™ Omni-Gen® MDM,Missing on Stage,ibi-omni-gen-mdm,1,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi™ Omni-HealthData®,Missing on Stage,ibi-omni-healthdata,1,4,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi™ Omni-HealthData® Business Release,Missing on Stage,ibi-omni-healthdata-business-release,3,10,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi Omni-Insurance™,Missing on Stage,ibi-omni-insurance,1,4,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi™ Open Data Hub for Mainframe Connectors,Missing on Stage,ibi-open-data-hub-for-mainframe-connectors,15,15,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ Web Query for IBM i,Missing on Stage,ibi-web-query-for-ibm-i,5,14,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+ibi™ WebFOCUS® - Container Edition,Missing on Stage,ibi-webfocus-container-edition,23,23,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-container-editions-userdocs
+ibi™ WebFOCUS® App Studio,Missing on Stage,ibi-webfocus-app-studio,23,39,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ WebFOCUS® Client,Missing on Stage,ibi-webfocus-client,23,40,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ WebFOCUS® DSML Services,Missing on Stage,ibi-webfocus-dsml-services,10,15,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ WebFOCUS® DSML Services - Container Edition,Missing on Stage,ibi-webfocus-dsml-services-container-edition,9,12,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-container-editions-userdocs
+ibi™ WebFOCUS® Installer,Missing on Stage,ibi-webfocus-installer,19,36,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-webfocus-userdocs
+ibi™ WebFOCUS® Reporting Server,Missing on Stage,ibi-webfocus-reporting-server,23,40,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-wf-reporting-server-userdocs
+TIBCO InConcert®,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO® Integration,Available on Stage,tibco-integration,1,38,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-businessworks-userdocs;en-us-tib-businessworks-userdocs-resources
+TIBCO® Integration - Connectivity Add-on,Missing on Stage,tibco-integration-connectivity-add-on,0,32,not migrated: do_not_migrate 32,
+TIBCO® Integration Connectivity for TIBCO® Platform,Missing on Stage,tibco-integration-connectivity-for-tibco-platform,0,4,not migrated: do_not_migrate 4,
+TIBCO® Integration for TIBCO® Platform,Missing on Stage,tibco-integration-for-tibco-platform,0,7,not migrated: do_not_migrate 7,
+TIBCO IntegrationManager,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO iProcess® Analytics,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO iProcess® Analytics Export,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO iProcess® Client (ASP),Missing on Stage,tibco-iprocess-client-asp,0,1,not migrated: not eligible 1,
+TIBCO iProcess® Client (JSP),Missing on Stage,tibco-iprocess-client-jsp,0,1,not migrated: not eligible 1,
+TIBCO iProcess® Conductor,Missing on Stage,tibco-iprocess-conductor,0,1,not migrated: do_not_migrate 1,
+TIBCO iProcess® Decisions,Missing on Stage,tibco-iprocess-decisions,0,2,"not migrated: do_not_migrate 1, not eligible 1",
+TIBCO iProcess® Engine,Available on Stage,tibco-iprocess-engine,3,15,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Modeler,Missing on Stage,tibco-iprocess-modeler,0,4,not migrated: do_not_migrate 4,
+TIBCO iProcess® Objects,Missing on Stage,tibco-iprocess-objects,0,1,not migrated: not eligible 1,
+TIBCO iProcess® Plug-ins,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO iProcess® Server Objects (.Net),Available on Stage,tibco-iprocess-server-objects-net,2,5,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Server Objects (Java),Available on Stage,tibco-iprocess-server-objects-java,2,5,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Suite,Missing on Stage,tibco-iprocess-suite,0,1,not migrated: not eligible 1,
+TIBCO iProcess® Technology Plug-ins,Available on Stage,tibco-iprocess-technology-plug-ins,2,14,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Web Services Client Plug-in,Available on Stage,tibco-iprocess-web-services-client-plug-in,1,4,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Web Services Schema,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO iProcess® Web Services Server Plug-in,Available on Stage,tibco-iprocess-web-services-server-plug-in,1,5,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Workspace (Browser),Available on Stage,tibco-iprocess-workspace-browser,2,8,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Workspace (Windows),Available on Stage,tibco-iprocess-workspace-windows,2,14,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO iProcess® Workspace Lite,Missing on Stage,tibco-iprocess-workspace-lite,0,1,not migrated: not eligible 1,
+TIBCO iProcess® Workspace Plug-ins,Available on Stage,tibco-iprocess-workspace-plug-ins,2,14,migrated; listed on Products A-Z,en-us-tib-iprocess-userdocs;en-us-tib-iprocess-userdocs-resources
+TIBCO® IT Operations Analytics,Missing on Stage,tibco-it-operations-analytics,0,3,not migrated: archived 3,
+TIBCO iWay® Business Activity Monitor,Missing on Stage,tibco-iway-business-activity-monitor,1,1,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+TIBCO iWay® Trading Partner Manager,Missing on Stage,tibco-iway-trading-partner-manager,1,1,"migrated and in the repos, NOT listed on Products A-Z",en-us-ibi-legacy-userdocs
+TIBCO Kabira® Adapter Factory for CORBA,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO Kabira® Adapter Factory for JAVA,Missing on Stage,tibco-kabira-adapter-factory-for-java,0,1,not migrated: not eligible 1,
+TIBCO Kabira® Adapter Factory for Persistence,Missing on Stage,tibco-kabira-adapter-factory-for-persistence,0,1,not migrated: not eligible 1,
+TIBCO Kabira® Adapter Factory for SNMP,Missing on Stage,tibco-kabira-adapter-factory-for-snmp,0,1,not migrated: not eligible 1,
+TIBCO Kabira® Builder,Missing on Stage,tibco-kabira-builder,0,1,not migrated: not eligible 1,
+TIBCO® Live Datamart,Missing on Stage,tibco-live-datamart,0,21,not migrated: retired 21,
+TIBCO® Live Datamart Standard Edition,Missing on Stage,tibco-live-datamart-standard-edition,0,3,not migrated: archived 3,
+TIBCO® Live Visualization,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO LiveView™ Desktop,Missing on Stage,tibco-liveview-desktop,0,29,"not migrated: retired 20, archived 9",
+TIBCO LogLogic®,Missing on Stage,tibco-loglogic,0,1,not migrated: archived 1,
+TIBCO LogLogic® Compliance Manager,Missing on Stage,tibco-loglogic-compliance-manager,0,3,not migrated: retired 3,
+TIBCO LogLogic® Compliance Suite - FISMA Edition,Missing on Stage,tibco-loglogic-compliance-suite-fisma-edition,0,7,not migrated: retired 7,
+TIBCO LogLogic® Compliance Suite - GDPR Enterprise Edition,Missing on Stage,tibco-loglogic-compliance-suite-gdpr-enterprise-edition,0,2,not migrated: do_not_migrate 2,
+TIBCO LogLogic® Compliance Suite - GPG 13 Edition,Missing on Stage,tibco-loglogic-compliance-suite-gpg-13-edition,0,2,"not migrated: do_not_migrate 1, archived 1",
+TIBCO LogLogic® Compliance Suite - HIPAA Edition,Missing on Stage,tibco-loglogic-compliance-suite-hipaa-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Compliance Suite - ISO Edition,Missing on Stage,tibco-loglogic-compliance-suite-iso-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Compliance Suite - ITIL Edition,Missing on Stage,tibco-loglogic-compliance-suite-itil-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Compliance Suite - NERC Edition,Missing on Stage,tibco-loglogic-compliance-suite-nerc-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Compliance Suite - PCI Edition,Missing on Stage,tibco-loglogic-compliance-suite-pci-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Compliance Suite - Sarbanes-Oxley Edition,Missing on Stage,tibco-loglogic-compliance-suite-sarbanes-oxley-edition,0,9,not migrated: retired 9,
+TIBCO LogLogic® Database Security Manager - Server,Missing on Stage,tibco-loglogic-database-security-manager-server,0,1,not migrated: archived 1,
+TIBCO LogLogic® Database Security Manager Vulnerability Assessment,Missing on Stage,tibco-loglogic-database-security-manager-vulnerability-assessment,0,1,not migrated: archived 1,
+TIBCO LogLogic® Enterprise Virtual Appliance,Missing on Stage,tibco-loglogic-enterprise-virtual-appliance,0,18,"not migrated: retired 17, archived 1",
+TIBCO LogLogic® Enterprise Virtual Appliance - Container Edition,Missing on Stage,tibco-loglogic-enterprise-virtual-appliance-container-edition,0,2,not migrated: do_not_migrate 2,
+TIBCO LogLogic® Log Management Intelligence,Missing on Stage,tibco-loglogic-log-management-intelligence,0,20,not migrated: retired 20,
+TIBCO LogLogic® Log Source Packages,Missing on Stage,tibco-loglogic-log-source-packages,0,1,not migrated: archived 1,
+TIBCO LogLogic® Management Center,Missing on Stage,tibco-loglogic-management-center,0,3,not migrated: retired 3,
+TIBCO LogLogic® Unity,Missing on Stage,tibco-loglogic-unity,0,9,not migrated: retired 9,
+TIBCO LogLogic® Unity Plug-in for ActiveMatrix BusinessWorks™,Missing on Stage,tibco-loglogic-unity-plug-in-for-activematrix-businessworks,0,1,not migrated: archived 1,
+TIBCO LogLogic® Universal Collector,Missing on Stage,tibco-loglogic-universal-collector,0,8,not migrated: retired 8,
+TIBCO LogLogic® Visual Analytics,Missing on Stage,tibco-loglogic-visual-analytics,0,3,not migrated: retired 3,
+TIBCO® Mainframe RED,Available on Stage,tibco-mainframe-red,2,11,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-mainframe-userdocs
+TIBCO Mainframe Service Tracker™,Missing on Stage,tibco-mainframe-service-tracker,0,1,not migrated: not eligible 1,
+TIBCO® Mainframe TCP Library,Available on Stage,tibco-mainframe-tcp-library,2,3,migrated; listed on Products A-Z,en-us-tib-mainframe-userdocs
+TIBCO® Mainframe WebUI,Available on Stage,tibco-mainframe-webui,2,8,migrated; listed on Products A-Z,en-us-tib-mainframe-userdocs
+TIBCO® Managed File Transfer Command Center,Available on Stage,tibco-managed-file-transfer-command-center,3,36,migrated; listed on Products A-Z,en-us-tib-mft-userdocs;en-us-tib-mft-userdocs-resources
+TIBCO® Managed File Transfer Internet Server,Available on Stage,tibco-managed-file-transfer-internet-server,3,36,migrated; listed on Products A-Z,en-us-tib-mft-userdocs;en-us-tib-mft-userdocs-resources
+TIBCO® Managed File Transfer Internet Server with RocketStream® Accelerator,Missing on Stage,tibco-managed-file-transfer-internet-server-with-rocketstream-accelerator,0,5,"not migrated: retired 4, not eligible 1",en-us-tib-mft-userdocs-resources
+TIBCO® Managed File Transfer Platform Server Agent,Missing on Stage,tibco-managed-file-transfer-platform-server-agent,0,2,"not migrated: retired 1, do_not_migrate 1",
+TIBCO® Managed File Transfer Platform Server for IBM i,Missing on Stage,tibco-managed-file-transfer-platform-server-for-ibm-i,0,2,"not migrated: retired 1, archived 1",
+TIBCO® Managed File Transfer Platform Server for UNIX,Available on Stage,tibco-managed-file-transfer-platform-server-for-unix,3,9,migrated; listed on Products A-Z,en-us-tib-mft-userdocs;en-us-tib-mft-userdocs-resources
+TIBCO® Managed File Transfer Platform Server for Windows,Available on Stage,tibco-managed-file-transfer-platform-server-for-windows,2,7,migrated; listed on Products A-Z,en-us-tib-mft-userdocs;en-us-tib-mft-userdocs-resources
+TIBCO® Managed File Transfer Platform Server for Windows with RocketStream Accelerator,Missing on Stage,tibco-managed-file-transfer-platform-server-for-windows-with-rocketstream-accelerator,0,2,not migrated: not eligible 2,
+TIBCO® Managed File Transfer Platform Server for z/Linux,Available on Stage,tibco-managed-file-transfer-platform-server-for-z-linux,3,7,migrated; listed on Products A-Z,en-us-tib-mft-userdocs
+TIBCO® Managed File Transfer Platform Server for z/OS,Missing on Stage,tibco-managed-file-transfer-platform-server-for-z-os,0,4,not migrated: archived 4,en-us-tib-mft-userdocs-resources
+TIBCO MDM,Available on Stage,tibco-mdm,3,14,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-data-management-userdocs;en-us-tib-data-management-userdocs-resources
+TIBCO® MDM Administration Agent,Missing on Stage,tibco-mdm-administration-agent,0,1,not migrated: archived 1,
+TIBCO® MDM for Retail,Missing on Stage,tibco-mdm-for-retail,0,3,not migrated: archived 3,
+TIBCO® MDM Studio,Available on Stage,tibco-mdm-studio,5,14,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-data-management-userdocs;en-us-tib-data-management-userdocs-resources
+TIBCO® Messaging - Bridge for Apache Kafka - Enterprise Edition,Missing on Stage,tibco-messaging-bridge-for-apache-kafka-enterprise-edition,0,7,"not migrated: retired 4, do_not_migrate 2, not eligible 1",en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging - Bridge for Apache Pulsar - Enterprise Edition,Missing on Stage,tibco-messaging-bridge-for-apache-pulsar-enterprise-edition,0,1,not migrated: not eligible 1,
+TIBCO® Messaging - Eclipse Mosquitto Distribution - Bridge - Enterprise Edition,Missing on Stage,tibco-messaging-eclipse-mosquitto-distribution-bridge-enterprise-edition,1,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging - Eclipse Mosquitto Distribution - Core - Enterprise Edition,Missing on Stage,tibco-messaging-eclipse-mosquitto-distribution-core-enterprise-edition,1,5,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging - Enterprise Edition,Available on Stage,tibco-messaging-enterprise-edition,2,7,migrated; listed on Products A-Z,en-us-tib-messaging-userdocs;en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging - Schema Repository for Apache Kafka - Enterprise Edition,Available on Stage,tibco-messaging-schema-repository-for-apache-kafka-enterprise-edition,2,10,migrated; listed on Products A-Z,en-us-tib-messaging-userdocs;en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging Manager,Missing on Stage,tibco-messaging-manager,0,7,"not migrated: not eligible 4, retired 3",en-us-tib-messaging-userdocs-resources
+TIBCO® Messaging Monitor Core,Missing on Stage,tibco-messaging-monitor-core,0,3,not migrated: not eligible 3,
+TIBCO® Messaging Monitor for Apache Kafka,Missing on Stage,tibco-messaging-monitor-for-apache-kafka,0,2,not migrated: not eligible 2,
+TIBCO® Messaging Monitor for Apache Pulsar,Missing on Stage,tibco-messaging-monitor-for-apache-pulsar,0,2,not migrated: not eligible 2,
+TIBCO® Messaging Monitor for TIBCO Enterprise Message Service™,Missing on Stage,tibco-messaging-monitor-for-tibco-enterprise-message-service,0,2,not migrated: not eligible 2,
+TIBCO® Messaging Monitor for TIBCO FTL®,Missing on Stage,tibco-messaging-monitor-for-tibco-ftl,0,1,not migrated: not eligible 1,
+TIBCO Microflow™ Container Edition,Missing on Stage,tibco-microflow-container-edition,0,3,not migrated: retired 3,
+TIBCO® ModelOps,Available on Stage,tibco-modelops,0,4,"not migrated: retired 2, not eligible 1, archived 1",en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO® Monitoring 1.0.0,Missing on Stage,tibco-monitoring-1-0-0,0,1,not migrated: not eligible 1,
+TIBCO Nimbus®,Missing on Stage,tibco-nimbus,0,28,"not migrated: retired 23, not eligible 5",en-us-tib-bpm-userdocs-resources
+TIBCO Nimbus™ Player Desktop Edition,Missing on Stage,tibco-nimbus-player-desktop-edition,0,2,not migrated: archived 2,
+TIBCO Nimbus™ iPhone Edition,Missing on Stage,tibco-nimbus-iphone-edition,0,3,not migrated: not eligible 3,
+TIBCO Nimbus™ Maps,Missing on Stage,tibco-nimbus-maps,0,2,not migrated: not eligible 2,
+TIBCO Nimbus™ Storyboard Player,Missing on Stage,tibco-nimbus-storyboard-player,0,1,not migrated: not eligible 1,
+TIBCO® Object Service Broker,Missing on Stage,tibco-object-service-broker,0,2,not migrated: not eligible 2,
+TIBCO® Offer and Price Engine,Available on Stage,tibco-offer-and-price-engine,1,3,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO Omni-Gen® DQ Server,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO Omni-HealthData® Cohort Builder,Missing on Stage,tibco-omni-healthdata-cohort-builder,0,1,not migrated: archived 1,
+TIBCO Omni-HealthData® Healthviews,Missing on Stage,tibco-omni-healthdata-healthviews,0,1,not migrated: archived 1,
+TIBCO Omni-HealthData® Reference Data,Missing on Stage,tibco-omni-healthdata-reference-data,0,1,not migrated: archived 1,
+TIBCO Omni-Insurance™ Business Release,Missing on Stage,tibco-omni-insurance-business-release,0,1,not migrated: archived 1,
+TIBCO OpenSpirit® Adapter for Petrel,Missing on Stage,tibco-openspirit-adapter-for-petrel,0,19,"not migrated: retired 16, not eligible 2, do_not_migrate 1",
+TIBCO OpenSpirit® ArcGIS Extension,Missing on Stage,tibco-openspirit-arcgis-extension,0,4,not migrated: do_not_migrate 4,
+TIBCO OpenSpirit® Connect Sub-Surface Viewer,Missing on Stage,tibco-openspirit-connect-sub-surface-viewer,0,2,not migrated: retired 2,
+TIBCO OpenSpirit® Copy Manager,Missing on Stage,tibco-openspirit-copy-manager,0,8,"not migrated: retired 7, do_not_migrate 1",
+TIBCO OpenSpirit® Copy Rule Manager,Missing on Stage,tibco-openspirit-copy-rule-manager,0,7,"not migrated: do_not_migrate 4, not eligible 3",
+TIBCO OpenSpirit® Data Connector for Epos,Missing on Stage,tibco-openspirit-data-connector-for-epos,0,10,not migrated: retired 10,
+TIBCO OpenSpirit® Data Connector for GeoFrame,Missing on Stage,tibco-openspirit-data-connector-for-geoframe,0,3,not migrated: retired 3,
+TIBCO OpenSpirit® Data Connector for KINGDOM,Missing on Stage,tibco-openspirit-data-connector-for-kingdom,0,11,not migrated: retired 11,
+TIBCO OpenSpirit® Data Connector for OpenWorks,Missing on Stage,tibco-openspirit-data-connector-for-openworks,0,9,not migrated: retired 9,
+TIBCO OpenSpirit® Data Connector for Petra,Missing on Stage,tibco-openspirit-data-connector-for-petra,0,4,not migrated: retired 4,
+TIBCO OpenSpirit® Data Connector for PPDM,Missing on Stage,tibco-openspirit-data-connector-for-ppdm,0,4,not migrated: retired 4,
+TIBCO OpenSpirit® Data Connector for Recall,Missing on Stage,tibco-openspirit-data-connector-for-recall,0,3,not migrated: retired 3,
+TIBCO OpenSpirit® Data Connector for SEGY,Missing on Stage,tibco-openspirit-data-connector-for-segy,0,3,not migrated: retired 3,
+TIBCO OpenSpirit® Data Connector for Studio,Missing on Stage,tibco-openspirit-data-connector-for-studio,0,18,"not migrated: retired 16, not eligible 2",
+TIBCO OpenSpirit® Developer Kit,Missing on Stage,tibco-openspirit-developer-kit,0,3,not migrated: retired 3,
+TIBCO OpenSpirit® Extension for ArcGIS,Missing on Stage,tibco-openspirit-extension-for-arcgis,0,4,not migrated: retired 4,
+TIBCO OpenSpirit® Runtime,Missing on Stage,tibco-openspirit-runtime,0,11,not migrated: retired 11,
+TIBCO OpenSpirit® Scan for Studio,Missing on Stage,tibco-openspirit-scan-for-studio,0,9,"not migrated: retired 8, do_not_migrate 1",
+TIBCO OpenSpirit® Scan Utility,Missing on Stage,tibco-openspirit-scan-utility,0,7,not migrated: retired 7,
+TIBCO OpenSpirit® Web Server 2008,Missing on Stage,tibco-openspirit-web-server-2008,0,1,not migrated: not eligible 1,
+TIBCO OpenSpirit® Web Services,Missing on Stage,tibco-openspirit-web-services,0,1,not migrated: do_not_migrate 1,
+TIBCO® Operational Intelligence Hawk® RedTail,Available on Stage,tibco-operational-intelligence-hawk-redtail,2,25,migrated; listed on Products A-Z,en-us-tib-hawk-userdocs;en-us-tib-hawk-userdocs-resources
+TIBCO® Orchestra Networks,Missing on Stage,tibco-orchestra-networks,0,1,not migrated: not eligible 1,
+TIBCO® Order Management,Available on Stage,tibco-order-management,4,16,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO PartnerExpress™,Missing on Stage,tibco-partnerexpress,0,5,not migrated: out of scope (manual),
+TIBCO® Patterns,Available on Stage,tibco-patterns,2,15,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-general-userdocs;en-us-tib-general-userdocs-resources
+TIBCO® Platform,Missing on Stage,tibco-platform,2,2,migrated; listed on Products A-Z,en-us-tib-platform-userdocs
+TIBCO® Platform Add-on for Business Process Management,Available on Stage,tibco-platform-add-on-for-business-process-management,1,1,migrated; listed on Products A-Z,en-us-tib-platform-userdocs
+TIBCO® Platform Add-on for Event Processing,Available on Stage,tibco-platform-add-on-for-event-processing,1,6,migrated; listed on Products A-Z,en-us-tib-platform-userdocs
+TIBCO® Platform Command Line Interface,Available on Stage,tibco-platform-command-line-interface,2,2,migrated; listed on Products A-Z,en-us-tib-platform-userdocs
+Premium Subscription for TIBCO BusinessWorks™ Container Edition and Plug-ins for AWS Marketplace,Available on Stage,premium-subscription-for-tibco-businessworks-container-edition-and-plug-ins-for-aws-marketplace,1,1,migrated; listed on Products A-Z,en-us-tib-businessworks-userdocs
+TIBCO® Product and Service Catalog,Available on Stage,tibco-product-and-service-catalog,1,14,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO® Product and Service Catalog powered by TIBCO EBX®,Available on Stage,tibco-product-and-service-catalog-powered-by-tibco-ebx,2,5,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO® Product and Service Inventory,Available on Stage,tibco-product-and-service-inventory,1,4,migrated; listed on Products A-Z,en-us-tib-fulfillment-userdocs;en-us-tib-fulfillment-userdocs-resources
+TIBCO® RED Enabled for zIIP,Available on Stage,tibco-red-enabled-for-ziip,2,7,migrated; listed on Products A-Z,en-us-tib-mainframe-userdocs
+TIBCO Rendezvous®,Available on Stage,tibco-rendezvous,3,21,migrated; listed on Products A-Z,en-us-tib-messaging-userdocs;en-us-tib-messaging-userdocs-resources
+TIBCO Rendezvous® Network Service,Available on Stage,tibco-rendezvous-network-service,2,3,migrated; listed on Products A-Z,en-us-tib-messaging-userdocs;en-us-tib-messaging-userdocs-resources
+TIBCO® Reward,Available on Stage,tibco-reward,2,42,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-general-userdocs;en-us-tib-general-userdocs-resources
+TIBCO® RTView®,Available on Stage,tibco-rtview,2,11,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-general-userdocs
+TIBCO® RTView® for ActiveMatrix BusinessWorks™,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO® RTView® for TIBCO ActiveSpaces®,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO® RTView® for TIBCO BusinessEvents®,Missing on Stage,tibco-rtview-for-tibco-businessevents,0,4,not migrated: retired 4,
+TIBCO® RTView® for TIBCO Enterprise Message Service™,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO Runtime Agent™,Available on Stage,tibco-runtime-agent,4,22,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-tra-userdocs;en-us-tib-tra-userdocs-resources
+TIBCO Scribe®,Available on Stage,tibco-scribe,1,1,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-scribe-userdocs
+TIBCO Service Gateway™ for Files,Missing on Stage,tibco-service-gateway-for-files,0,4,not migrated: out of scope (manual),
+TIBCO® Service Performance Manager,Missing on Stage,tibco-service-performance-manager,0,10,"not migrated: not eligible 6, retired 3, do_not_migrate 1",
+TIBCO Silver® Fabric,Missing on Stage,tibco-silver-fabric,0,12,not migrated: retired 12,
+TIBCO Silver® Fabric Asset Manager for Cloud,Missing on Stage,tibco-silver-fabric-asset-manager-for-cloud,0,1,not migrated: not eligible 1,
+TIBCO Silver® Fabric Continuity,Missing on Stage,tibco-silver-fabric-continuity,0,1,not migrated: not eligible 1,
+TIBCO Silver® Fabric Enabler for ActiveMatrix® BPM,Missing on Stage,tibco-silver-fabric-enabler-for-activematrix-bpm,0,7,not migrated: retired 7,
+TIBCO Silver® Fabric Enabler for ActiveMatrix BusinessWorks™,Missing on Stage,tibco-silver-fabric-enabler-for-activematrix-businessworks,0,10,not migrated: retired 10,
+TIBCO Silver® Fabric Enabler for ActiveMatrix® Service Grid,Missing on Stage,tibco-silver-fabric-enabler-for-activematrix-service-grid,0,4,not migrated: retired 4,
+TIBCO Silver® Fabric Enabler for ActiveSpaces® Enterprise Edition,Available on Stage,tibco-silver-fabric-enabler-for-activespaces-enterprise-edition,1,4,migrated; listed on Products A-Z,en-us-tib-activespaces-userdocs;en-us-tib-activespaces-userdocs-resources
+TIBCO Silver® Fabric Enabler for Adapter for Database,Missing on Stage,tibco-silver-fabric-enabler-for-adapter-for-database,0,3,not migrated: retired 3,
+TIBCO Silver® Fabric Enabler for Adapter for Files (Unix/Win),Missing on Stage,tibco-silver-fabric-enabler-for-adapter-for-files-unix-win,0,3,not migrated: retired 3,
+TIBCO Silver® Fabric Enabler for Adapter for LDAP,Missing on Stage,tibco-silver-fabric-enabler-for-adapter-for-ldap,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for Adapter for SAP,Missing on Stage,tibco-silver-fabric-enabler-for-adapter-for-sap,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for Apache Tomcat,Missing on Stage,tibco-silver-fabric-enabler-for-apache-tomcat,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for BEA WebLogic,Missing on Stage,tibco-silver-fabric-enabler-for-bea-weblogic,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for BusinessConnect™,Missing on Stage,tibco-silver-fabric-enabler-for-businessconnect,0,1,not migrated: retired 1,
+TIBCO Silver® Fabric Enabler for Docker,Missing on Stage,tibco-silver-fabric-enabler-for-docker,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for Generic Adapter,Missing on Stage,tibco-silver-fabric-enabler-for-generic-adapter,0,1,not migrated: retired 1,
+TIBCO Silver® Fabric Enabler for IBM WebSphere,Missing on Stage,tibco-silver-fabric-enabler-for-ibm-websphere,0,3,not migrated: retired 3,
+TIBCO Silver® Fabric Enabler for Microsoft IIS,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO Silver® Fabric Enabler for RedHat JBoss,Missing on Stage,tibco-silver-fabric-enabler-for-redhat-jboss,0,3,"not migrated: retired 2, not eligible 1",
+TIBCO Silver® Fabric Enabler for Spotfire® Web Player,Missing on Stage,tibco-silver-fabric-enabler-for-spotfire-web-player,0,6,not migrated: out of scope (scope_rule),
+TIBCO Silver® Fabric Enabler for TIBCO Administrator™ - Enterprise Edition,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-administrator-enterprise-edition,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for TIBCO® API Exchange Gateway,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-api-exchange-gateway,0,2,not migrated: retired 2,
+TIBCO Silver® Fabric Enabler for TIBCO BusinessEvents®,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-businessevents,0,7,not migrated: retired 7,
+TIBCO Silver® Fabric Enabler for TIBCO® Enterprise Administrator,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-enterprise-administrator,0,1,not migrated: retired 1,
+TIBCO Silver® Fabric Enabler for TIBCO Enterprise Message Service™,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-enterprise-message-service,0,4,not migrated: retired 4,
+TIBCO Silver® Fabric Enabler for TIBCO Hawk®,Missing on Stage,tibco-silver-fabric-enabler-for-tibco-hawk,0,4,not migrated: retired 4,
+TIBCO Silver® Mobile Core for Android,Missing on Stage,tibco-silver-mobile-core-for-android,0,2,not migrated: do_not_migrate 2,
+TIBCO Silver® Mobile Core For iOS,Missing on Stage,tibco-silver-mobile-core-for-ios,0,2,not migrated: do_not_migrate 2,
+TIBCO Silver® Mobile Server,Missing on Stage,tibco-silver-mobile-server,0,4,not migrated: do_not_migrate 4,
+TIBCO Slingshot™,Missing on Stage,tibco-slingshot,0,8,"not migrated: retired 7, archived 1",
+Spotfire®,Missing on Stage,spotfire,0,1,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Advanced Data Services,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+Spotfire Analytics,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+TIBCO Spotfire® Analytics Server,Missing on Stage,tibco-spotfire-analytics-server,0,3,not migrated: out of scope (scope_rule),
+Spotfire Application,Missing on Stage,spotfire-application,0,102,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Automation Services,Missing on Stage,tibco-spotfire-automation-services,0,12,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Business Author,Missing on Stage,tibco-spotfire-business-author,0,2,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Capability Matrix,Missing on Stage,tibco-spotfire-capability-matrix,0,18,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Clinical,Missing on Stage,tibco-spotfire-clinical,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Clinical Graphics,Missing on Stage,tibco-spotfire-clinical-graphics,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Cisco Information Server,Missing on Stage,tibco-spotfire-connector-for-cisco-information-server,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Cloudera Hive,Missing on Stage,tibco-spotfire-connector-for-cloudera-hive,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Cloudera Impala,Missing on Stage,tibco-spotfire-connector-for-cloudera-impala,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Hortonworks,Missing on Stage,tibco-spotfire-connector-for-hortonworks,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire Connector for HP Vertica,Missing on Stage,tibco-spotfire-connector-for-hp-vertica,0,2,not migrated: out of scope (scope_rule),
+TIBCO Spotfire Connector for IBM DB2,Missing on Stage,tibco-spotfire-connector-for-ibm-db2,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for IBM Netezza,Missing on Stage,tibco-spotfire-connector-for-ibm-netezza,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Oracle Essbase,Missing on Stage,tibco-spotfire-connector-for-oracle-essbase,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Oracle MySQL,Missing on Stage,tibco-spotfire-connector-for-oracle-mysql,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Pipeline Pilot,Missing on Stage,tibco-spotfire-connector-for-pipeline-pilot,0,1,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for Pivotal Greenplum,Missing on Stage,tibco-spotfire-connector-for-pivotal-greenplum,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire Connector for Pivotal HAWQ,Missing on Stage,tibco-spotfire-connector-for-pivotal-hawq,0,2,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for PostgreSQL,Missing on Stage,tibco-spotfire-connector-for-postgresql,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for SAP BW,Missing on Stage,tibco-spotfire-connector-for-sap-bw,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connector for SAP HANA,Missing on Stage,tibco-spotfire-connector-for-sap-hana,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire Connector for Teradata Aster,Missing on Stage,tibco-spotfire-connector-for-teradata-aster,0,2,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Connectors,Missing on Stage,tibco-spotfire-connectors,0,4,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Consumer,Missing on Stage,tibco-spotfire-consumer,0,2,not migrated: out of scope (scope_rule),
+Spotfire® Data Science - Author,Missing on Stage,spotfire-data-science-author,5,9,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire® Data Science - Operations,Missing on Stage,spotfire-data-science-operations,5,9,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire® Data Science - Workbench,Missing on Stage,spotfire-data-science-workbench,3,8,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire® Data Science for Life Science - Author,Missing on Stage,spotfire-data-science-for-life-science-author,5,6,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire® Data Science for Life Science - Operations,Missing on Stage,spotfire-data-science-for-life-science-operations,5,6,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO Spotfire® Data Science Package for Notebooks,Missing on Stage,tibco-spotfire-data-science-package-for-notebooks,0,2,not migrated: Spotfire,
+TIBCO Spotfire® Data Source for ActiveSpaces®,Missing on Stage,tibco-spotfire-data-source-for-activespaces,0,2,not migrated: out of scope (scope_rule),
+Spotfire® Data Streams,Available on Stage,spotfire-data-streams,2,18,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO Spotfire DecisionSite®,Missing on Stage,tibco-spotfire-decisionsite,0,1,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Deployment Kit,Missing on Stage,tibco-spotfire-deployment-kit,0,44,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Deployment Kit for Apple iOS,Missing on Stage,tibco-spotfire-deployment-kit-for-apple-ios,0,29,not migrated: out of scope (scope_rule),
+Spotfire® Desktop,Missing on Stage,spotfire-desktop,0,64,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Developer,Missing on Stage,tibco-spotfire-developer,0,1,not migrated: out of scope (scope_rule),
+Spotfire® Enterprise Runtime for R,Missing on Stage,spotfire-enterprise-runtime-for-r,0,31,not migrated: out of scope (scope_rule),
+Spotfire Enterprise Runtime for R - Server Edition,Missing on Stage,spotfire-enterprise-runtime-for-r-server-edition,0,83,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Extension for OpenSpirit®,Missing on Stage,tibco-spotfire-extension-for-openspirit,0,3,not migrated: out of scope (scope_rule),
+Spotfire® for Android,Missing on Stage,spotfire-for-android,0,15,not migrated: out of scope (scope_rule),
+Spotfire® for Apple iOS,Missing on Stage,spotfire-for-apple-ios,0,13,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® for Apple iPad,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+TIBCO Spotfire® General,Missing on Stage,tibco-spotfire-general,0,1,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Lead Discovery,Missing on Stage,tibco-spotfire-lead-discovery,0,4,not migrated: out of scope (scope_rule),
+Spotfire LiveView™ Web Enterprise Edition,Available on Stage,spotfire-liveview-web-enterprise-edition,2,18,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO Spotfire® Metrics Modeler,Missing on Stage,tibco-spotfire-metrics-modeler,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Metrics Services,Missing on Stage,tibco-spotfire-metrics-services,0,3,not migrated: out of scope (scope_rule),
+TIBCO Spotfire Miner™,Missing on Stage,tibco-spotfire-miner,0,1,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Network Analytics,Missing on Stage,tibco-spotfire-network-analytics,0,3,not migrated: out of scope (scope_rule),
+Spotfire on Kubernetes,Missing on Stage,spotfire-on-kubernetes,0,9,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Operations Analytics,Missing on Stage,tibco-spotfire-operations-analytics,0,1,not migrated: out of scope (scope_rule),
+Spotfire® Platform,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+TIBCO Spotfire® Professional,Missing on Stage,tibco-spotfire-professional,0,19,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® Qualification,Missing on Stage,tibco-spotfire-qualification,0,12,not migrated: out of scope (scope_rule),
+TIBCO Spotfire® S+,Missing on Stage,tibco-spotfire-s,0,1,not migrated: out of scope (scope_rule),
+Spotfire® Server,Missing on Stage,spotfire-server,0,142,not migrated: out of scope (scope_rule),
+Spotfire® Service for Python,Missing on Stage,spotfire-service-for-python,0,74,not migrated: out of scope (scope_rule),
+Spotfire® Service for R,Missing on Stage,spotfire-service-for-r,0,31,not migrated: out of scope (scope_rule),
+Spotfire® Service for Statistica®,Missing on Stage,spotfire-service-for-statistica,0,4,not migrated: out of scope (scope_rule),
+Spotfire Statistica®,Missing on Stage,spotfire-statistica,3,11,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire Statistica® - All Servers,Missing on Stage,spotfire-statistica-all-servers,4,6,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire Statistica® - Estore Edition,Missing on Stage,spotfire-statistica-estore-edition,0,3,not migrated: Spotfire,
+Spotfire Statistica® Integration,Missing on Stage,spotfire-statistica-integration,2,4,"migrated and in the repos, NOT listed on Products A-Z",
+Spotfire Statistica® Language Packs,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+Spotfire® Statistics Services,Missing on Stage,spotfire-statistics-services,0,60,not migrated: out of scope (manual),
+Spotfire Statistics Services 12.0.5,Missing on Stage,,0,0,Spotfire product; handled by Spotfire's own team,
+TIBCO Spotfire® Web Player,Missing on Stage,tibco-spotfire-web-player,0,34,not migrated: out of scope (scope_rule),
+TIBCO Statistica® Document Management System,Missing on Stage,tibco-statistica-document-management-system,0,5,not migrated: Spotfire,
+TIBCO Statistica® Language Packs,Missing on Stage,tibco-statistica-language-packs,1,3,"migrated and in the repos, NOT listed on Products A-Z",
+TIBCO StreamBase®,Missing on Stage,tibco-streambase,0,21,not migrated: archived 21,
+TIBCO StreamBase® Adapter for Apache Flume,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO StreamBase® Add-in for Microsoft Excel,Missing on Stage,tibco-streambase-add-in-for-microsoft-excel,0,5,"not migrated: retired 4, archived 1",
+TIBCO StreamBase® CEP Connectivity Package,Missing on Stage,tibco-streambase-cep-connectivity-package,0,8,not migrated: archived 8,
+TIBCO StreamBase® High-Performance FIX Engine,Available on Stage,tibco-streambase-high-performance-fix-engine,11,37,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO StreamBase® Standard Edition,Missing on Stage,tibco-streambase-standard-edition,0,1,not migrated: archived 1,
+TIBCO® Streaming,Available on Stage,tibco-streaming,7,23,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO® Streaming for 3GPP™,Available on Stage,tibco-streaming-for-3gpp,1,2,migrated; listed on Products A-Z,en-us-tib-streaming-userdocs;en-us-tib-streaming-userdocs-resources
+TIBCO Substation ES™,Available on Stage,tibco-substation-es,1,12,"migrated and in the repos, NOT listed on Products A-Z",en-us-tib-mainframe-userdocs
+tibbr® for iOS,Missing on Stage,tibbr-for-ios,0,3,not migrated: archived 3,
+tibbr® for Microsoft Outlook,Missing on Stage,tibbr-for-microsoft-outlook,0,1,not migrated: archived 1,
+tibbr® for Microsoft SharePoint,Missing on Stage,tibbr-for-microsoft-sharepoint,0,1,not migrated: archived 1,
+tibbr® for Salesforce.com App,Missing on Stage,tibbr-for-salesforce-com-app,0,4,not migrated: archived 4,
+tibbr® Ideas,Missing on Stage,tibbr-ideas,0,2,not migrated: archived 2,
+tibbr® Pages,Missing on Stage,tibbr-pages,0,4,not migrated: archived 4,
+tibbr® Tasks,Missing on Stage,tibbr-tasks,0,3,not migrated: archived 3,
+"tibbr®, tibbr® Service, tibbr® Community, and tibbr®Community Service",Missing on Stage,"tibbr,-tibbr-service,-tibbr-community,-and-tibbrcommunity-service",0,10,"not migrated: archived 9, do_not_migrate 1",
+Tibco Scribe Insight,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+TIBCO® Trading Partner Management REST API,Available on Stage,tibco-trading-partner-management-rest-api,1,3,migrated; listed on Products A-Z,en-us-tib-businessconnect-userdocs;en-us-tib-businessconnect-userdocs-resources
+TIBCO Transaction Interface™ for CICS,Available on Stage,tibco-transaction-interface-for-cics,1,8,migrated; listed on Products A-Z,en-us-tib-mainframe-userdocs
+TIBCO Transaction Interface™ for IMS,Available on Stage,tibco-transaction-interface-for-ims,1,6,migrated; listed on Products A-Z,en-us-tib-mainframe-userdocs
+TIBCO Transaction Interface™ for RED,Missing on Stage,,0,0,"not public on docs.tibco.com (product feed: public=false), so not in our catalog",
+TIBCO® Vault,Missing on Stage,tibco-vault,0,6,not migrated: retired 6,
+TIBCO® Web Messaging for TIBCO Enterprise Message Service™,Missing on Stage,,0,0,retired per the end-of-support report (9 Oct),
+-,Not in Production,,0,0,blank or BU-level row ('ibi'),
+-,Not in Production,,0,0,blank or BU-level row ('ibi'),
