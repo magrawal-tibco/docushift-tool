@@ -51,7 +51,7 @@ jira_owner:
 bu_health:
   IBI:
     status: at risk
-    reason: "All 202 versions checked in English, every finding understood (WebFOCUS finished 27 Nov); all 7 ibi guide repos on the production list. Open with Digital Platform: some pictures not in the picture library (WebFOCUS, UAT row 22). Translated help (27 versions): brought up to date 27 Nov, checks paused 30 Nov."
+    reason: "All 202 versions checked in English, every finding understood; all 7 ibi guide repositories ready for production. Open with Digital Platform: some pictures not in the picture library (UAT). Translated help goes live 14 Dec as it is, then moves to the English layout one language and version at a time (French, German and Spanish WebFOCUS 9.3.8 done 1-2 Dec)."
 
 areas:
   - id: migration
@@ -69,10 +69,10 @@ areas:
     name: Publishing to the new site
     team: TechDocs
     status: on track
-    note: "Every pending fix is on wip. 26 Nov: text and pictures the converter dropped put back on 28 pages in 8 repos (21 versions), all built and re-checked by 27 Nov morning. Production list v3 drafted per Digital Platform's rule (a repo is ready unless a content problem is open); after the re-checks BPM, BusinessWorks, BW plug-ins and Platform moved to ready (27 Nov); Flogo, Foresight, Fulfillment and General still have a content finding open; 3 repos wait on a decision about empty pages."
+    note: "All 30 repositories are ready for production under Digital Platform's rule (no major content problem open; checked 30 Nov and 1 Dec): the last findings on Flogo, Foresight and General were checked on staging and needed no page change. Production list v4 to be sent."
     plan: "§3, §2"
-    next: 2026-11-27
-    next_step: Fix the 29 pages where a heading inside a list empties the rest of the page; then send production list v3
+    next: 2026-12-03
+    next_step: "Send production list v4 (30 repositories) to Digital Platform"
     jira: [DOCOPS-313]
     measure: publishing
 
@@ -80,10 +80,10 @@ areas:
     name: Checking the new site (staging)
     team: TechDocs
     status: on track
-    note: "Checks now run in English only and re-read only pages rebuilt since the last check (WebFOCUS Client: 3 h instead of 6). TIBCO: every version with online help checked, every finding understood (27 Nov 06:38); the 94 left have only PDFs. ibi: all 202 checked (WebFOCUS finished 27 Nov 16:12), every WebFOCUS finding understood; Reporting Server 9.3.3 has 1 page to look at."
+    note: "Every published version is checked on staging (725 of 725). The 94 versions earlier shown as not checked were all switched off on purpose (not migrated) and are no longer counted."
     plan: "§3, §4"
-    next: 2026-11-30
-    next_step: Re-check DI/ISM and Reporting Server for production; look at the Reporting Server 9.3.3 page
+    next: 2026-12-09
+    next_step: "Re-check what changed since the last checks, before the go / no-go on Fri 11 Dec"
     jira: [DOCOPS-338, DOCOPS-257, DOCOPS-10, DOCOPS-149]
     measure: staging_checks
 
@@ -91,10 +91,10 @@ areas:
     name: Problems found by the checks
     team: TechDocs
     status: on track
-    note: "Found on staging 26 Nov: a heading split over two lines in a table empties the page (EDISIM, fixed and live); a heading inside a list item drops the rest of the page (test on Activation Service confirmed 27 Nov; 29 more pages in 8 repos); pictures answer 404 in the picture library on 10 TIBCO repos, FOCUS and WebFOCUS (UAT rows); the converter dropped text on 28 pages (put back). Empty pages logged per repo in the UAT sheet."
+    note: "The last content findings holding repositories back were cleared 30 Nov. Translated help checks (French, German, Spanish, Japanese) sorted 30 Nov: the converter lost the text of 420 notes, and links to Japanese and accented headings missed; both fixed 1 Dec and going out with the translated layout change."
     plan: "§7a, §8"
-    next: 2026-11-27
-    next_step: Heading-in-list fix on the 29 pages; then the converter fixes for the dropped-text shapes
+    next: 2026-12-11
+    next_step: "Go / no-go: every finding logged, explained or fixed"
     jira_labels: [verify-issue]
     measure: problems
     waiting_on:
@@ -106,10 +106,10 @@ areas:
     name: Go-live blockers on the new site
     team: Digital Platform
     status: at risk
-    note: "Product folder names cut at 50 characters: 114 of 116 renamed and served (BW plug-ins and Product and Service Catalog EBX 1.0.0 included). Versions not served on staging: 2, down from 61 (MCP Client 5.0.0 and Product and Service Catalog EBX 1.1.0, whose landing page shows but none of its pages; both reported to Digital Platform 27 Nov). Still open with Digital Platform: pages under a heading row are left out of the staging menu (seen in about 115 versions); the pages are served, readers cannot reach them from the menu. Per Digital Platform's rule these AEM-side issues do not hold repos back from production."
+    note: "Pages placed under a heading row in the menu are left out of the staging menu, and some are not served at all (Patterns 6.1.2 Query Commands answers 404): 1,236 pages in 18 repositories listed for Digital Platform (UAT row 22, updated 30 Nov). Per Digital Platform's rule these do not hold repositories back from production."
     plan: "§4"
-    next: 2026-11-30
-    next_step: "Digital Platform: serve the last 4 versions and answer the heading-row menu question, or we lift those pages one level in our menus"
+    next: to confirm
+    next_step: "Digital Platform answers on pages under heading rows (UAT row 22)"
     jira: [DOCOPS-346, DOCOPS-351]
     waiting_on:
       - team: Digital Platform
@@ -193,10 +193,10 @@ areas:
     name: Translated help
     team: TechDocs
     status: on track
-    note: Checks of the translated help are planned after go-live (14 Dec).
+    note: "Translated help goes live on 14 Dec as it is; each language of each version then moves to the same layout as English, newest first, one at a time to keep the load on the site low. WebFOCUS Client 9.3.8 French, German and Spanish are done (1-2 Dec); Japanese 9.3.8 and the 9.3.7 languages are prepared."
     plan: "§5"
-    next: after 14 Dec
-    next_step: Check the translated help on the new site
+    next: 2026-12-04
+    next_step: "Japanese 9.3.8, then WebFOCUS Client 9.3.7 in each language, one at a time"
     jira: [DOCOPS-148, DOCOPS-253]
 
   - id: writer-checks

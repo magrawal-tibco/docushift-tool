@@ -9,6 +9,8 @@
 
 *Rewritten each morning. Never more than three decisions.*
 
+**Wed 2 Dec.** Phase 97 rollout (translated ibi help in the English layout, DOCOPS-414): WebFOCUS Client 9.3.8 fr, de, es merged (PRs #2–#4); ja 9.3.8 PR #5 open; 9.3.7 fr/de/es/ja committed locally and validated, pushed one per merge. Staging not yet confirming translated 9.3.8 (asked of Digital Platform). Pick-up file: `reports/handoff-2026-12-02-phase97.md`.
+
 **Mon 30 Nov.**
 
 - **Production readiness: all 30 repos ready** under Digital Platform's rule (no major content issue; AEM-side issues do not hold a repo back): `reports/production-readiness-2026-11-30.csv`. The last 17 findings (Flogo, Foresight, General) were checked on staging by the user and needed no page change (DOCOPS-370/336/351/366 notes).

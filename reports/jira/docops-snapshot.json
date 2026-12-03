@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-25",
+ "fetched": "2026-12-02",
  "issues": [
   {
    "key": "DOCOPS-5",
@@ -342,8 +342,8 @@
    "summary": "Full-corpus scale run (performance, resumability)",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -351,7 +351,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.5
@@ -361,8 +361,8 @@
    "summary": "Generate a per-file conversion report",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -370,7 +370,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.5
@@ -790,8 +790,8 @@
    "summary": "Git branch, commit, and push to AEM Guides repos",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -799,7 +799,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 1.0
@@ -809,8 +809,8 @@
    "summary": "Conversion-status report as a CLI command",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -818,7 +818,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.25
@@ -828,8 +828,8 @@
    "summary": "Docushift: hardening and release engineering",
    "type": "Story",
    "parent": "DOCOPS-74",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Resolved",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -866,8 +866,8 @@
    "summary": "Integration tests beyond the pipeline smoke test",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -875,7 +875,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 1.0
@@ -885,8 +885,8 @@
    "summary": "Measure test coverage against the 90% target",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -894,7 +894,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.25
@@ -904,8 +904,8 @@
    "summary": "CI pipeline and CONTRIBUTING guide",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -913,7 +913,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 1.0
@@ -923,8 +923,8 @@
    "summary": "Resolve 37 deferred review findings",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -932,7 +932,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 1.0
@@ -942,8 +942,8 @@
    "summary": "Handle doxia and mixed-engine versions",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -951,7 +951,7 @@
     "docushift"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.5
@@ -1081,8 +1081,8 @@
    "summary": "Reframe: rollout and value measurement",
    "type": "Story",
    "parent": "DOCOPS-75",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Resolved",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -1119,8 +1119,8 @@
    "summary": "Writer review of Reframe review queues (optional pilot sign-off)",
    "type": "Sub-task",
    "parent": "DOCOPS-114",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -1128,7 +1128,7 @@
     "reframe"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.5
@@ -1138,8 +1138,8 @@
    "summary": "Before/after file-count and word-count report per family",
    "type": "Sub-task",
    "parent": "DOCOPS-114",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -1147,7 +1147,7 @@
     "reframe"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.25
@@ -1399,8 +1399,8 @@
    "summary": "Frontmatter and taxonomy alignment after family review",
    "type": "Sub-task",
    "parent": "DOCOPS-8",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -1409,7 +1409,7 @@
     "tibco"
    ],
    "created": "2026-10-07",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "",
    "assignee": "Mayur Agrawal",
    "sp": 0.25
@@ -2917,8 +2917,8 @@
    "summary": "Follow-ups from BusinessConnect run warnings",
    "type": "Sub-task",
    "parent": "DOCOPS-101",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -2926,7 +2926,7 @@
     "docushift"
    ],
    "created": "2026-10-09",
-   "resolved": "",
+   "resolved": "2026-11-25",
    "due": "2026-10-30",
    "assignee": "Mayur Agrawal",
    "sp": 0.25
@@ -3353,8 +3353,8 @@
    "summary": "Spotfire Data Virtualization: convert 3 versions, error report for the team",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -3975,8 +3975,8 @@
    "summary": "Note labels fixed in published TIBCO docs: all families (R001)",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -4334,8 +4334,8 @@
    "summary": "Verify issue: broken anchor names cut EMS pages short on staging",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4460,8 +4460,8 @@
    "summary": "Verify issue: converter drops real topics named default.htm / index.htm",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4564,8 +4564,8 @@
    "summary": "FTL and eFTL 7.1.3 301.yml has no page rows",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4690,8 +4690,8 @@
    "summary": "Text in angle brackets disappears: written unescaped into Markdown",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4732,8 +4732,8 @@
    "summary": "Links to headings containing code are written as dashes",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4753,8 +4753,8 @@
    "summary": "Links to anchors the converter did not keep (figure bookmarks, renamed headings)",
    "type": "Sub-task",
    "parent": "DOCOPS-96",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "AI & Content Intelligence"
    ],
@@ -4774,8 +4774,8 @@
    "summary": "Integration: apply Karan's migrate decisions (27 add, 80 remove)",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [
     "Content Migration"
    ],
@@ -5030,8 +5030,8 @@
    "summary": "Streaming: convert the Model Management Server guide (11.2.0, 11.2.1)",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [],
    "labels": [
     "docushift",
@@ -5078,8 +5078,8 @@
    "summary": "Data Virtualization: one AI-drafted structure for its five help systems (Phase 87)",
    "type": "Sub-task",
    "parent": "DOCOPS-7",
-   "status": "In Progress",
-   "category": "indeterminate",
+   "status": "Done",
+   "category": "done",
    "components": [],
    "labels": [],
    "created": "2026-11-19",
@@ -5130,8 +5130,8 @@
    "summary": "API reference links written as repo paths (R007)",
    "type": "Sub-task",
    "parent": "DOCOPS-10",
-   "status": "Backlog",
-   "category": "new",
+   "status": "Done",
+   "category": "done",
    "components": [],
    "labels": [
     "docushift",
@@ -5142,6 +5142,59 @@
    "due": "",
    "assignee": "",
    "sp": 0.5
+  },
+  {
+   "key": "DOCOPS-398",
+   "summary": "Writer onboarding: training plan, branch model, handbook",
+   "type": "Sub-task",
+   "parent": "DOCOPS-7",
+   "status": "Backlog",
+   "category": "new",
+   "components": [],
+   "labels": [
+    "docushift",
+    "ibi",
+    "tibco"
+   ],
+   "created": "2026-11-25",
+   "resolved": "",
+   "due": "2026-12-11",
+   "assignee": "",
+   "sp": 2.0
+  },
+  {
+   "key": "DOCOPS-414",
+   "summary": "Translated ibi help in the English layout, one version at a time (Phase 97)",
+   "type": "Sub-task",
+   "parent": "DOCOPS-96",
+   "status": "In Progress",
+   "category": "indeterminate",
+   "components": [],
+   "labels": [],
+   "created": "2026-12-01",
+   "resolved": "",
+   "due": "2026-12-14",
+   "assignee": "",
+   "sp": 5.0
+  },
+  {
+   "key": "DOCOPS-415",
+   "summary": "DocuPress: review Arctera/InfoScale support (v1.3.0, round 4)",
+   "type": "Sub-task",
+   "parent": "DOCOPS-96",
+   "status": "Done",
+   "category": "done",
+   "components": [
+    "AI & Content Intelligence"
+   ],
+   "labels": [
+    "docushift"
+   ],
+   "created": "2026-12-02",
+   "resolved": "2026-12-02",
+   "due": "",
+   "assignee": "Mayur Agrawal",
+   "sp": 0.75
   }
  ]
 }

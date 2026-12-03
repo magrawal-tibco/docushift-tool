@@ -133,7 +133,8 @@ The file name is part of the web address, so the old address needs a redirect.
 1. GitHub Pull Requests view → **Create Pull Request** from the same branch → target branch
    **`main`**. (If VS Code only shows the `wip` pull request, open the branch on GitHub →
    **Compare & pull request** → base `main`.) **[SHOT-08]**
-2. Ask a teammate (or Mayur) to approve. A new commit after the approval cancels it.
+2. Mayur is asked to review automatically; wait for his approval. A new commit after the
+   approval cancels it.
 3. **Merge Pull Request.** Merged = live at the next build. Then delete the branch when
    VS Code offers it.
 

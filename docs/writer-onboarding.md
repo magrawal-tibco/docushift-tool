@@ -4,6 +4,73 @@
 > **Target:** rehearsal (§7) right after go-live; sessions in early December once it exits,
 > or one to two weeks later if go-live moves.
 
+## 0. Where it stands — read first in a new session (2026-12-03)
+
+**Files:** this plan; the writer guide [`writer-quick-reference.md`](writer-quick-reference.md)
+(draft, no screenshots yet); Jira DOCOPS-398 (log line in [`jira.md`](jira.md)).
+
+**Training repo** `tibco/techdocs-workflow-training` (private), clone at `C:/tmp/training-sandbox`
+(`core.autocrlf false`; use the `magrawal-tibco` gh account). `main` and `wip` carry the same
+setup, all merged by PR (#2–#9; Mayur merges, Claude only opens PRs):
+
+- Content: Redis and Pub/Sub plug-in docs copied exactly from bw-plugin `main`; the Flare
+  original is under tag `flare-original`.
+- Setup: `.github/CODEOWNERS` (`*` → Mayur only), `.github/workflows/no-wip-into-main.yml`
+  (check `not-from-wip`), shared AI rules `.github/copilot-instructions.md` (imported by
+  `CLAUDE.md`), three prompts in `.github/prompts/` mirrored as Claude commands in
+  `.claude/commands/`, MCP servers in `.mcp.json` and `.vscode/mcp.json`, VS Code guard in
+  `.vscode/settings.json` and `extensions.json`.
+- Rulesets as in §5 (set by the user in the GitHub UI).
+
+**Decisions so far:** Markdown-only sandbox; rulesets per branch, not the org property;
+approvals on `main` only; Mayur is the only code owner (a team emailed all 11 members);
+writers already have Copilot and Claude Code, only the MCP sign-in is new; all Git steps in
+VS Code, GitHub Desktop only as a fallback; release teams add the new version to
+`version.yml` with the planned month.
+
+**Rehearsal:** Ankit Wagh (`awagh-tibco`) ran a first change, PRs #6 (`wip`) and #7
+(`main`), on 2026-12-01, before the VS Code settings and the single code owner were merged.
+His task log (`Docs Workflow Rehearsal Task Log.xlsx`, received 2026-12-03): 13 of 16 steps
+done, 0 issues logged, about 45 min. He used GitHub Desktop because he followed the older
+handbook; he will repeat the Git steps in VS Code. Open from the log: step 3.2 tested a
+direct commit to `wip`, not the planned `wip` → `main` PR check, so it is untested; step 2.6
+says "merged" for the PR into `main`, to confirm on GitHub that Mayur approved it; steps 4.3
+(`/check-page`), 4.4 (AI rename test) and 5.1 (send back) not started; tasks 6, 9, 10, 12
+and 13 not covered.
+
+**Open decisions (resume here, 2026-12-03):**
+
+- **Protection and shared files across ~30 docs repos.** The org ruleset is ruled out: the
+  org holds other teams' repos. Options:
+  - Rulesets set by script through the repository rulesets API, one run for all docs repos
+    (Mayur is admin of each).
+  - A template repo with the shared files (`CLAUDE.md`, Copilot instructions, MCP files,
+    Claude commands, `.vscode/`, CODEOWNERS, the `not-from-wip` workflow) plus a sync script
+    that opens one PR per existing repo.
+  - The `not-from-wip` check as a reusable workflow in one shared repo, with a short caller
+    file in each docs repo.
+  - A GitHub App was considered and deferred: it needs an org owner to create and install
+    it, and a sync or rulesets run does not need one. Revisit if the org wants a bot
+    identity or event-driven checks.
+  - Still to confirm: whether the scripts run from Mayur's token or from a workflow in one
+    admin repo (token scope: admin on each repo).
+- **Plan approval:** not yet given. §5 and §6 need the options above written in before
+  approval; Jira DOCOPS-398 stays in Backlog until then.
+
+**Next:**
+
+1. Collect Ankit's friction notes and timings (log received; rerun in VS Code pending);
+   fix the guide from them.
+2. Ankit re-checks with the new settings: the protected-branch prompt on `main`, the
+   extension offer, and whether the extension opens the second PR (into `main`) from the
+   same branch.
+3. Run the rest of §7 (new release, urgent fix, `version.yml` conflict with two people,
+   AI commands, staging build time on bw-plugin, rename recipe).
+4. Take screenshots SHOT-01…13 (`docs/writer-quick-reference/SHOT-nn.png`) and add them.
+5. Open points in §9 and at the end of the guide (outdated "do not edit by hand" headers in
+   every repo, final home for the guide).
+6. Then roll the setup out to the real docs repos, bw-plugin first, and schedule sessions (§8).
+
 ## 1. Who and what
 
 - **Audience:** TIBCO and ibi technical writers who author in MadCap Flare and already use
@@ -113,16 +180,18 @@ where their build could be affected.
     on drafts (pilot; switch on if writers miss it).
   - Set up and verified on the training repo 2026-11-27.
   - Check first that Digital Platform's build account never pushes to `main` or `wip`.
-- **CODEOWNERS points at GitHub teams, not people,** one team per family:
+- **CODEOWNERS: Mayur reviews everything** (decided 2026-12-01, for simplicity):
 
   ```
-  *                               @org/docs-leads
-  /en-us/tibco-bw-sftp-plugin/    @org/docs-bw-plugin
+  *                               @magrawal-tibco
   ```
 
-  A writer joining or leaving changes the team's members, not the file. GitHub uses the last line that matches, so the catch-all goes
-  first; it sends any PR to the leads team, so nothing waits on an empty team. Teams need write
-  access. Rulesets cannot restrict who edits a folder; this is the workaround.
+  Every PR into `main` waits for Mayur's approval; his own PRs go through the admin bypass.
+  A team as code owner was tried first: GitHub requested the whole team, so all 11
+  techcomm-pune members got the email on every PR (training repo, 2026-12-01).
+  If review load grows, move to one small team per product family; then set each team's
+  code review settings (team page › Settings › Code review) to auto assignment for 1
+  reviewer and "Only notify requested team members".
 - **Check against `wip` → `main`:** a small workflow in each repo that fails any PR into
   `main` whose source is `wip`.
 - **`main` as the default branch,** so new pull requests default to it. Ask Digital
@@ -213,7 +282,7 @@ should work.
 | Setup | Clone in VS Code; GitHub Pull Requests extension; GitHub and Atlassian MCP sign-in in both tools; team membership and repo access |
 | Git in VS Code | Branch from an up-to-date `main`; commit on `main` stopped by the protected-branch prompt; second PR (into `main`) from the same branch in the extension, or on GitHub if it cannot; weekly update from `origin/main` |
 | Flows (§3) | Routine fix; preview on `wip` for engineering; new release with weekly update from `main`; release day; urgent fix |
-| Protection (§5) | Direct push refused; PR from `wip` into `main` fails the check; CODEOWNERS routes a bw-plugin PR, `version.yml` included, to its team; the catch-all with an empty team |
+| Protection (§5) | Direct push refused; PR from `wip` into `main` fails the check; a writer's PR into `main` asks Mayur for review and cannot merge without his approval |
 | Things that go wrong | `version.yml` conflict between two versions; branch started from `wip` by mistake; `wip` merged into a branch; a skipped heading level or broken link caught by the PR check |
 | AI (§6) | Each ready-made command in both tools; fix across versions; release notes from Jira; AI asked to change a file name or page header (does the rules file stop it?); Copilot review on a small and on a large PR |
 | Staging | How long a build takes after a merge into `wip`, and what a writer sees while it runs |
@@ -249,7 +318,7 @@ the handbook settles.
 |---|---|
 | Does making `main` the default branch, or resetting `wip`, affect the builds? | Digital Platform |
 | Rulesets, teams, CODEOWNERS, `wip` → `main` check; sandbox repo reshaped (§7) | Mayur (admin) |
-| Family teams and the leads team: who goes in each, bw-plugin first | Mayur + writing leads |
+| Family teams as code owners, only if review load outgrows Mayur (§5) | Mayur |
 | PR content check in scope for December? (recommended: heading levels and links at least) | Mayur |
 | How often `wip` is reset to `main` plus open previews | Mayur |
 | What replaces Flare snippets and variables for content reused across pages | Mayur |

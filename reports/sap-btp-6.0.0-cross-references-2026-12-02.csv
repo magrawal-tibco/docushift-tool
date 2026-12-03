@@ -1,0 +1,64 @@
+﻿#,From topic (in TOC),Line,Link type,Link text,Link target,Resolved target file,Target exists
+1,installation.md,11,Other topic,Installing by Using the TIBCO Universal Installer,installation/installation-requirements.md#installing-by-using-the-tibco-universal-installer,installation/installation-requirements.md,Yes
+2,installation.md,13,Other topic,Installation Modes and Procedures,installation/installation-requirements.md#installation-modes-and-procedures,installation/installation-requirements.md,Yes
+3,installation.md,15,Other topic,Installing by Using an Update Site,installation/installing-by-using-an-update-site.md#installing-by-using-an-update-site,installation/installing-by-using-an-update-site.md,Yes
+4,installation/installation-requirements.md,50,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+5,installation/installation-requirements.md,61,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+6,installation/installation-requirements.md,97,Same-page section,Installation Requirements,#installation-requirements,installation/installation-requirements.md,Yes
+7,installation/installation-requirements.md,155,Same-page section,Installation Requirements,#installation-requirements,installation/installation-requirements.md,Yes
+8,installation/installation-requirements.md,162,Same-page section,Installing in GUI Mode,#installing-in-gui-mode,installation/installation-requirements.md,Yes
+9,installation/installation-requirements.md,163,Same-page section,Installing in Console Mode,#installing-in-console-mode,installation/installation-requirements.md,Yes
+10,installation/installation-requirements.md,164,Same-page section,Installing in Silent Mode,#installing-in-silent-mode,installation/installation-requirements.md,Yes
+11,installation/installation-requirements.md,173,Web link,TIBCO eDelivery,https://edelivery.tibco.com,,
+12,installation/installation-requirements.md,173,Web link,TIBCO Support,http://www.tibco.com/services/support,,
+13,installation/installation-requirements.md,183,Same-page section,Installation Environment,#installation-environment,installation/installation-requirements.md,Yes
+14,installation/installation-requirements.md,184,Same-page section,Installation Components and Profiles,#installation-components-and-profiles,installation/installation-requirements.md,Yes
+15,installation/installation-requirements.md,197,Web link,TIBCO eDelivery,https://edelivery.tibco.com,,
+16,installation/installation-requirements.md,197,Web link,TIBCO Support,http://www.tibco.com/services/support,,
+17,installation/installation-requirements.md,213,Same-page section,Installing in GUI Mode,#installing-in-gui-mode,installation/installation-requirements.md,Yes
+18,installation/installation-requirements.md,229,Web link,TIBCO eDelivery,https://edelivery.tibco.com,,
+19,installation/installation-requirements.md,229,Web link,TIBCO Support,http://www.tibco.com/services/support,,
+20,installation/installing-by-using-an-update-site.md,13,Same-page section,Installing the Plug-in by Using the Public Update Site,#installing-the-plug-in-by-using-the-public-update-site,installation/installing-by-using-an-update-site.md,Yes
+21,installation/installing-by-using-an-update-site.md,14,Same-page section,Installing the Plug-in by Using a Local Update Site or Directory,#installing-the-plug-in-by-using-a-local-update-site-or-directory,installation/installing-by-using-an-update-site.md,Yes
+22,installation/installing-by-using-an-update-site.md,15,Same-page section,Installing the Plug-in by Using BusinessWorks Plug-ins Manager,#installing-the-plug-in-by-using-businessworks-plug-ins-manager,installation/installing-by-using-an-update-site.md,Yes
+23,installation/installing-by-using-an-update-site.md,32,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+24,installation/installing-by-using-an-update-site.md,71,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+25,installation/installing-by-using-an-update-site.md,122,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+26,installation/installing-by-using-an-update-site.md,154,Web link,TIBCO eDelivery,https://edelivery.tibco.com/,,
+27,installation/installing-by-using-an-update-site.md,206,Same-page section,previous step,#uninstalling-in-gui-mode,installation/installing-by-using-an-update-site.md,Yes
+28,installation/installing-by-using-an-update-site.md,236,Same-page section,Uninstalling in GUI Mode,#uninstalling-in-gui-mode,installation/installing-by-using-an-update-site.md,Yes
+29,installation/installing-by-using-an-update-site.md,295,Same-page section,Uninstalling the Plug-in by Using the Public Update Site or Local Update Site,#uninstalling-the-plug-in-by-using-the-public-update-site-or-local-update-site,installation/installing-by-using-an-update-site.md,Yes
+30,installation/installing-by-using-an-update-site.md,296,Same-page section,Uninstalling the Plug-in by Using BusinessWorks Plug-ins Manager,#uninstalling-the-plug-in-by-using-businessworks-plug-ins-manager,installation/installing-by-using-an-update-site.md,Yes
+31,installation/installing-by-using-an-update-site.md,314,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+32,installation/installing-by-using-an-update-site.md,346,Web link,Readme,https://docs.tibco.com/dyno/bwpluginsapcp/6.0.0/TIB_bwpluginsapcp_6.0.0_readme.txt,,
+33,user-guide.md,11,Other topic,SAP BTP Configuration,user-guide/getting-started.md#sap-btp-configuration-resource,user-guide/getting-started.md,Yes
+34,user-guide.md,11,Other topic,a SAP BTP Palette,user-guide/sap-btp-palette.md#sap-btp-palette,user-guide/sap-btp-palette.md,Yes
+35,user-guide/getting-started.md,131,Same-page section,Creating a Project,#creating-a-project,user-guide/getting-started.md,Yes
+36,user-guide/getting-started.md,140,Same-page section,SAP BTP Configuration Resource,#sap-btp-configuration-resource,user-guide/getting-started.md,Yes
+37,user-guide/getting-started.md,148,Same-page section,Creating a Project,#creating-a-project,user-guide/getting-started.md,Yes
+38,user-guide/getting-started.md,160,Other topic,SAP BTP Palette,sap-btp-palette.md#sap-btp-palette,user-guide/sap-btp-palette.md,Yes
+39,user-guide/getting-started.md,170,Same-page section,Configuring a Process,#configuring-a-process,user-guide/getting-started.md,Yes
+40,user-guide/getting-started.md,182,Other topic,Managing Logs,managing-logs.md#managing-logs,user-guide/managing-logs.md,Yes
+41,user-guide/getting-started.md,193,Same-page section,Checking Output of an Activity,#checking-output-of-an-activity,user-guide/getting-started.md,Yes
+42,user-guide/getting-started.md,193,Same-page section,Getting Started,#getting-started,user-guide/getting-started.md,Yes
+43,user-guide/getting-started.md,207,Other topic,Managing Logs,managing-logs.md#managing-logs,user-guide/managing-logs.md,Yes
+44,user-guide/getting-started.md,213,Same-page section,Creating a Project,#creating-a-project,user-guide/getting-started.md,Yes
+45,user-guide/getting-started.md,236,Same-page section,Creating a Project,#creating-a-project,user-guide/getting-started.md,Yes
+46,user-guide/getting-started.md,237,Same-page section,Generating an EAR File,#generating-an-ear-file,user-guide/getting-started.md,Yes
+47,user-guide/working-with-sample-projects/running-the-project.md,11,Other topic,Setting Up a Project,importing-sample-projects.md#setting-up-a-project,user-guide/working-with-sample-projects/importing-sample-projects.md,Yes
+48,user-guide/working-with-sample-projects/working-sap-business-technology-platform-sample.md,11,Other topic,Importing Sample Projects,importing-sample-projects.md#importing-sample-projects,user-guide/working-with-sample-projects/importing-sample-projects.md,Yes
+49,user-guide/managing-logs.md,11,Same-page section,set up log levels,#setting-up-log-levels,user-guide/managing-logs.md,Yes
+50,user-guide/managing-logs.md,11,Same-page section,export logs to a file,#exporting-logs-to-a-file,user-guide/managing-logs.md,Yes
+51,user-guide/managing-logs.md,13,Same-page section,Log Levels,#log-levels,user-guide/managing-logs.md,Yes
+52,user-guide/managing-logs.md,48,Same-page section,Log Levels,#log-levels,user-guide/managing-logs.md,Yes
+53,tibco-documentation-and-support-services.md,13,Web link,TIBCO Product Documentation,https://docs.tibco.com/,,
+54,tibco-documentation-and-support-services.md,15,Web link,TIBCO Product Documentation,https://docs.tibco.com/,,
+55,tibco-documentation-and-support-services.md,19,Web link,TIBCO ActiveMatrix BusinessWorks™ Plug-in for SAP Business Technology Platform Product Documentation,https://docs.tibco.com/products/tibco-activematrix-businessworks-plug-in-for-sap-business-technology-platform,,
+56,tibco-documentation-and-support-services.md,27,Web link,TIBCO Support,http://www.tibco.com/services/support,,
+57,tibco-documentation-and-support-services.md,29,Web link,TIBCO Support,https://support.tibco.com/s/,,
+58,tibco-documentation-and-support-services.md,30,Web link,TIBCO Support,https://support.tibco.com/s/,,
+59,tibco-documentation-and-support-services.md,34,Web link,TIBCO Ideas Portal,https://ideas.tibco.com/,,
+60,tibco-documentation-and-support-services.md,34,Web link,TIBCO Community,https://community.tibco.com,,
+61,legal-and-third-party-notices.md,19,Web link,https://scripts.sil.org/OFL,https://scripts.sil.org/OFL,,
+62,legal-and-third-party-notices.md,23,Web link,https://www.cloud.com/legal,https://www.cloud.com/legal,,
+63,legal-and-third-party-notices.md,33,Web link,https://www.tibco.com/patents,https://www.tibco.com/patents,,
