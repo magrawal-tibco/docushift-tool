@@ -51,7 +51,7 @@ jira_owner:
 bu_health:
   IBI:
     status: at risk
-    reason: "All 202 versions checked in English, every finding understood; all 7 ibi guide repositories ready for production. Open with Digital Platform: some pictures not in the picture library (UAT). Translated help goes live 14 Dec as it is, then moves to the English layout one language and version at a time (French, German and Spanish WebFOCUS 9.3.8 done 1-2 Dec)."
+    reason: "All 202 versions checked in English, every finding understood; all 7 ibi guide repositories ready for production. Open with Digital Platform: some pictures not in the picture library (UAT). Translated help goes live 14 Dec as it is, then moves to the English layout one language and version at a time (all translated WebFOCUS Client, App Studio and Reporting Server units done 1-4 Dec)."
 
 areas:
   - id: migration
@@ -69,9 +69,9 @@ areas:
     name: Publishing to the new site
     team: TechDocs
     status: on track
-    note: "All 30 repositories are ready for production under Digital Platform's rule (no major content problem open; checked 30 Nov and 1 Dec): the last findings on Flogo, Foresight and General were checked on staging and needed no page change. Production list v4 to be sent."
+    note: "All 30 repositories are ready for production under Digital Platform's rule (no major content problem open; checked 30 Nov and 1 Dec): the last findings on Flogo, Foresight and General were checked on staging and needed no page change. Production list v4 ready to send."
     plan: "§3, §2"
-    next: 2026-12-03
+    next: 2026-12-04
     next_step: "Send production list v4 (30 repositories) to Digital Platform"
     jira: [DOCOPS-313]
     measure: publishing
@@ -123,10 +123,10 @@ areas:
     name: Which Integration versions to publish (Karan's list)
     team: TechDocs
     status: on track
-    note: Engineering's list is final for 1,166 Integration versions; the 80 removals and 26 of the 27 additions are going out with release 2; one PDF-only addition has no site repository yet.
+    note: Engineering's list is final for 1,166 Integration versions; the 80 removals and 26 of the 27 additions are in the repositories (checked 4 Dec); one PDF-only addition has no site repository yet.
     plan: "§6"
-    next: 2026-11-19
-    next_step: Out with release 2 (Thu 19); a repository for the Integration Platform family, or drop that one addition
+    next: to confirm
+    next_step: A repository for the Integration Platform family, or drop that one addition
     jira: [DOCOPS-364]
     measure: karan
     waiting_on:
@@ -193,10 +193,10 @@ areas:
     name: Translated help
     team: TechDocs
     status: on track
-    note: "Translated help goes live on 14 Dec as it is; each language of each version then moves to the same layout as English, newest first, one at a time to keep the load on the site low. WebFOCUS Client 9.3.8 French, German and Spanish are done (1-2 Dec); Japanese 9.3.8 and the 9.3.7 languages are prepared."
+    note: "Translated help goes live on 14 Dec as it is; each language of each version then moves to the same layout as English, newest first, one at a time to keep the load on the site low. Moved so far (1-4 Dec): WebFOCUS Client in all four languages (9.3.0 Japanese only; 9.3.5 to 9.3.8 in all), App Studio Japanese 9.3.5 to 9.3.8 and Reporting Server Japanese 9.3.0 to 9.3.8. App Studio Japanese 9.3.0 stays as it is. Old page addresses to take down are listed per unit for Digital Platform."
     plan: "§5"
-    next: 2026-12-04
-    next_step: "Japanese 9.3.8, then WebFOCUS Client 9.3.7 in each language, one at a time"
+    next: 2026-12-07
+    next_step: "Send Digital Platform the old-address lists; confirm on staging that the translated pages show"
     jira: [DOCOPS-148, DOCOPS-253]
 
   - id: writer-checks

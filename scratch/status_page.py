@@ -370,7 +370,9 @@ def karan_measure(changes: list[dict], versions: dict) -> dict:
         add = action[id(c)] == "add"
         written += v["migrate_decision"] == ("migrate" if add else "do_not_migrate")
         added += add and v["published"]
-        removed += not add and not v["published"]
+        # Removals were done by hand in the repos, so the catalog's sync column
+        # stays stale: a written do_not_migrate decision counts (repos checked 4 Dec).
+        removed += not add and (not v["published"] or v["migrate_decision"] == "do_not_migrate")
     removes = len(changes) - adds
     return {"done": added + removed, "total": len(changes), "unit": "changes",
             "detail": f"decisions written into the catalog: {written} of {len(changes)}; "

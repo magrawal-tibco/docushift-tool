@@ -3,7 +3,26 @@
 Start here in the next session. Also read: `docs/planning.md` Phase 97 (approved plan), `docs/closeout-plan.md`
 Today, `docs/jira.md` Handoff and Log. Jira: **DOCOPS-414** (In Progress, due 14 Dec).
 
-## Resume here (saved 3 Dec before a system restart)
+## Resume here (updated 3 Dec, night)
+
+Client 9.3.8, 9.3.7 and 9.3.6 are merged in all four languages (PRs #2–#13). Night 3–4 Dec (user handed over merges for that night, 30 min apart): de 9.3.5 #15 merged; chain
+`scratch/p97_merge_chain.sh` pushes, opens and merges es 9.3.5, ja 9.3.5, ja 9.3.0 (`555e4afe2`); log
+`reports/p97-overnight-2026-12-04.log`. After that night: back to push + PR only, the user merges.
+- Client 9.3.0 ja: source menu covers ~360 of 1,415 pages, so 970 stay unfiled (as before); compare clean.
+- App Studio 9.3.8 ja trial (`C:/tmp/p97/out/as-ja-jp-9.3.8`): identical to the repo after relayout, 259/260
+  pages to English names. Not committed; waits for the user's go.
+- Merged overnight: Client 9.3.5 de/es/ja (#15–#17), Client 9.3.0 ja (#18), App Studio 9.3.8 ja (#19);
+  Reporting Server 9.3.7/9.3.6/9.3.5/9.3.0 ja (RS repo #3–#6, last 04:07). Merge handover ended with the night. App Studio 9.3.7 `337cb7c79`, 9.3.6
+  `dc8fa769e`, 9.3.5 `c978937a2` committed, validated, unpublish lists 4 Dec; **not pushed** (push + PR in the morning).
+- App Studio 9.3.0 ja held: 138 function pages would move from `using-functions/` to
+  `unfiled/ibi-webfocus-app-studio-online-help/…`. User to decide. Built tree: `C:/tmp/p97/out/as-ja-jp-9.3.0`.
+- Reporting Server ja: packages re-downloaded and re-extracted (ja-jp present). 9.3.7 `7005a2b1f`, 9.3.6
+  `86b155b2e`, 9.3.5 `8c6d5bb0c`, 9.3.0 `9e7442b83` merged (PRs #3–#6).
+  **9.3.8:** the repo copy was English (0.1% Japanese). Japanese build committed locally `b849a8073` (not pushed);
+  654 redirect/help-ID targets repointed to `unfiled/…`; validate 0 errors. User OK'd 4 Dec; RS repo PR #7 merged 12:07.
+- 4 Dec: App Studio ja 9.3.7/9.3.6/9.3.5 merged (#20–#22). App Studio 9.3.0 left as is (my call). After RS 9.3.8, all Phase 97 units are done.
+
+## Earlier resume notes (saved 3 Dec before a system restart)
 
 1. **Check PR #7** (de 9.3.7, opened 3 Dec; #6 merged): if merged, push the next unit by commit (es 9.3.7 `5e4327c9`, then
    ja `f7cba9e6`, then 9.3.6 fr `e0a9de42`, de `49261524`, es `aca6bf9b`, ja `0707e17a`), one PR at a time.
